@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "pmc_structures:buggy",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "berezka_api:berezkas_structure_placement",
+    "spacing": 60,
+    "separation": 40,
+    "salt": 21042615
+  }
+}

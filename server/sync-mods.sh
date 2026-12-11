@@ -75,3 +75,14 @@ fi
 if [ -d "$REPO_DIR/defaultconfigs" ]; then
   cp -r "$REPO_DIR/defaultconfigs/." "$SERVER_DIR/defaultconfigs/"
 fi
+
+# Ship datapacks into world/datapacks when world exists (else stage for first boot)
+if [ -d "$REPO_DIR/datapacks" ]; then
+  if [ -d "$SERVER_DIR/world" ]; then
+    mkdir -p "$SERVER_DIR/world/datapacks"
+    cp -r "$REPO_DIR/datapacks/." "$SERVER_DIR/world/datapacks/"
+  else
+    mkdir -p "$SERVER_DIR/datapacks-pending"
+    cp -r "$REPO_DIR/datapacks/." "$SERVER_DIR/datapacks-pending/"
+  fi
+fi

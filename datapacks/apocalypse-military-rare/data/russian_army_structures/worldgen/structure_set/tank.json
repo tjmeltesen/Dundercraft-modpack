@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "russian_army_structures:tank",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "berezka_api:berezkas_structure_placement",
+    "spacing": 60,
+    "separation": 40,
+    "salt": 25042647
+  }
+}
