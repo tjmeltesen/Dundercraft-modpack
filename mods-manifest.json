@@ -953,6 +953,36 @@
                      "size":  41044,
                      "side":  "both",
                      "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "terralith",
+                     "file":  "Terralith_1.20.x_v2.5.4.jar",
+                     "url":  "https://cdn.modrinth.com/data/8oi3bsk5/versions/WeYhEb5d/Terralith_1.20.x_v2.5.4.jar",
+                     "sha512":  "885e171d8b34aae7e142f082d0364285ec5a8e8342f11c60d341f7a94083d5a42c4e30612fe4f9f64d57b484396a3dff3a224e2a2497d4ced8d22f2ad6cd561d",
+                     "sha1":  "79e1409b8db4ce86df9d6d6730f09c4bd8860a30",
+                     "size":  3156901,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "incendium",
+                     "file":  "Incendium_1.20.x_v5.3.5.jar",
+                     "url":  "https://cdn.modrinth.com/data/ZVzW5oNS/versions/uUqarp2H/Incendium_1.20.x_v5.3.5.jar",
+                     "sha512":  "04944dcbf3aa7ee8ea8785549e00f74a417ca17aa5760593e39090733ab0a9e38ebce078e4f5af544030759a5459c371003601ff5a7feebbc09765f8c712bb25",
+                     "sha1":  "484556937b1b2dde2682144e7953e79bff717104",
+                     "size":  4638945,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "nullscape",
+                     "file":  "Nullscape_1.20.x_v1.2.8.jar",
+                     "url":  "https://cdn.modrinth.com/data/LPjGiSO4/versions/QsRKydVt/Nullscape_1.20.x_v1.2.8.jar",
+                     "sha512":  "fcd11f20ab1b374a219e915156c8439f2d6fcabb060406f4d0a11392f945228e1c6e375f8e9e3048ac01c3a351c88bde4327e1f958bfd5ef4ab81c178f9e35da",
+                     "sha1":  "e4afd980e788f1861d8a8263bc700312667df977",
+                     "size":  399214,
+                     "side":  "both",
+                     "source":  "modrinth"
                  }
              ]
 }

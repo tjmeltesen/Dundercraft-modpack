@@ -52,3 +52,7 @@ Download `Apocalypse-Survival-1.20.1.mrpack` from the [Releases](../../releases)
 - Armor: Marbled's Arsenal (+ Miscellaneous Metals)
 - Horde visuals: More Zombie Variants + ETF (client)
 - Server perf adds: ServerCore, Noisium, Clumps, Alternate Current, Placebo+FastFurnace+FastSuite, Smooth Boot Reloaded
+
+## Biomes (v1.0.4+)
+
+Vanilla-block overhauls (Stardust Labs Forge jars): **Terralith** (Overworld), **Incendium** (Nether), **Nullscape** (End). Best on a **new world**; already-generated chunks keep old biomes.
