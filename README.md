@@ -45,3 +45,10 @@ Download `Apocalypse-Survival-1.20.1.mrpack` from the [Releases](../../releases)
 
 - TaCZ: defaultconfigs/tacz-server.toml — DamageBaseMultiplier = 0.60, HeadShotBaseMultiplier = 1.35
 - Cataclysm: config/cataclysm-common.toml — all boss health_multiplier = 2.0 (AttributeFix lifts vanilla 1024 HP cap)
+
+## Faction structures & server perf (v1.0.3+)
+
+- TaCZ faction structures (CurseForge): Russian / US / PMC Army Structures via Berezka library + The Lost City + TaCZ plugin
+- Armor: Marbled's Arsenal (+ Miscellaneous Metals)
+- Horde visuals: More Zombie Variants + ETF (client)
+- Server perf adds: ServerCore, Noisium, Clumps, Alternate Current, Placebo+FastFurnace+FastSuite, Smooth Boot Reloaded

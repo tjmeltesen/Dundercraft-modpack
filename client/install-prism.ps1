@@ -87,7 +87,10 @@ foreach ($entry in $wanted.GetEnumerator()) {
   }
   if (-not $ok) {
     Write-Output "Downloading [$($m.side)]: $fname"
-    Invoke-WebRequest -Uri $m.url -OutFile $dest -UseBasicParsing -TimeoutSec 180
+    Invoke-WebRequest -Uri $m.url -OutFile $dest -UseBasicParsing -TimeoutSec 300 -MaximumRedirection 8 -Headers @{
+      'User-Agent' = 'Mozilla/5.0 (compatible; apocalypse-prism-install/1.0)'
+      'Accept' = '*/*'
+    }
     if ($m.sha512) {
       $hash = (Get-FileHash -Path $dest -Algorithm SHA512).Hash.ToLower()
       if ($hash -ne $m.sha512.ToLower()) { throw "SHA-512 mismatch for $fname" }

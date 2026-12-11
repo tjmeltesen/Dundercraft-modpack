@@ -44,7 +44,13 @@ for fname, m in wanted.items():
         if h.hexdigest().lower() == expected_sha:
             continue
     print(f"Downloading [{m['side']}]: {fname}")
-    req = urllib.request.Request(m["url"], headers={"User-Agent": "apocalypse-modpack-sync/1.0"})
+    req = urllib.request.Request(
+        m["url"],
+        headers={
+            "User-Agent": "Mozilla/5.0 (compatible; apocalypse-modpack-sync/1.0)",
+            "Accept": "*/*",
+        },
+    )
     with urllib.request.urlopen(req, timeout=300) as r, open(dest, "wb") as out:
         while True:
             chunk = r.read(65536)

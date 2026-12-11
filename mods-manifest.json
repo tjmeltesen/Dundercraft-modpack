@@ -773,6 +773,186 @@
                      "size":  36033850,
                      "side":  "both",
                      "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "berezka-library",
+                     "file":  "berezka_api-1.2.9.8-forge-1.20.1.jar",
+                     "url":  "https://www.curseforge.com/api/v1/mods/1160598/files/9920249/download",
+                     "sha512":  "92223d0025a65690767e327ec8a706f88321e2e53e1b1d6ffa407abf622c72f7332e650b7310b99458564d32800db54fc1e672d859372e2b01b030d92c018fbf",
+                     "sha1":  "ca6d57c881bc794708818df07dec6a3dd8d3ab83",
+                     "size":  192542,
+                     "side":  "both",
+                     "source":  "curseforge"
+                 },
+                 {
+                     "slug":  "the-lost-city",
+                     "file":  "the_lost_city-1.5.2-forge-1.20.1.jar",
+                     "url":  "https://www.curseforge.com/api/v1/mods/1159207/files/9347193/download",
+                     "sha512":  "ea3ee3b325edabbf8bd34410682430c14bd4af9c12b72df63706e519cdfb19805d166ceb72284165106e7c6dba6d1d61ea6d89c048a766d02db61b5fb54c8212",
+                     "sha1":  "cf1946b37460edbb02e50c3cce61c91ddab11429",
+                     "size":  3911063,
+                     "side":  "both",
+                     "source":  "curseforge"
+                 },
+                 {
+                     "slug":  "the-lost-city-and-tacz",
+                     "file":  "the_lost_city_tacz_plugin-1.1.1.jar",
+                     "url":  "https://www.curseforge.com/api/v1/mods/1211516/files/10147387/download",
+                     "sha512":  "7369ca5449ee538f9f2b54103b940dc3a6281574e96447a2f81bf1d37b5a51e2686b6234938723c039b02da86cb546cd659e3bfa10411a64a0761ddf5a513ae2",
+                     "sha1":  "9d4de71e8dd11b62dfb2c059e893bd8598322c83",
+                     "size":  6878,
+                     "side":  "both",
+                     "source":  "curseforge"
+                 },
+                 {
+                     "slug":  "russian-army-structures",
+                     "file":  "russian_army_structures-1.0.0-forge-1.20.1.jar",
+                     "url":  "https://www.curseforge.com/api/v1/mods/1525376/files/7986554/download",
+                     "sha512":  "b39211350bffa7fc00df2058373a9e095bbbb8bf26b932d27b0a7738affa725a603c3baf1c526bc0658271ee3a4e2397debe2bcb48935901945326875d0558dd",
+                     "sha1":  "499fb6efacd946dd24fef8bca80cd51e459b0f87",
+                     "size":  27734,
+                     "side":  "both",
+                     "source":  "curseforge"
+                 },
+                 {
+                     "slug":  "us-army-structures",
+                     "file":  "us_army_structures-1.0.0-forge-1.20.1.jar",
+                     "url":  "https://www.curseforge.com/api/v1/mods/1519996/files/7957093/download",
+                     "sha512":  "ec2fa3a9d3e113f728a4d6fb42cc6588cb1b1e6c9dbc1d01950f3e4951b3d9e9f8596ffe38885f45bcf0aa39f5d35421209b3b9726e1de205471f140d730efa0",
+                     "sha1":  "aa00c5db4a994fee6df08c0fa59a7f5089769bcf",
+                     "size":  25350,
+                     "side":  "both",
+                     "source":  "curseforge"
+                 },
+                 {
+                     "slug":  "pmc-structures",
+                     "file":  "pmc_structures-1.0.0-forge-1.20.1.jar",
+                     "url":  "https://www.curseforge.com/api/v1/mods/1520860/files/7961477/download",
+                     "sha512":  "10cd4ca21a2c7551f637c06971c1592d1cf314c28f24242174f90f78998c5e482c841e0825a57312669c3f32eae7362ec8f56e82637d96fd8c447786e24eece0",
+                     "sha1":  "ffca3967670927c91d679304df828499de6798a4",
+                     "size":  30751,
+                     "side":  "both",
+                     "source":  "curseforge"
+                 },
+                 {
+                     "slug":  "miscellaneous-metals",
+                     "file":  "mcore-1.20.1-1.0.3.0.jar",
+                     "url":  "https://cdn.modrinth.com/data/DH83K7CS/versions/EMSvlCcx/mcore-1.20.1-1.0.3.0.jar",
+                     "sha512":  "16f9cccf4367a74356a687764e28f70747f13bf9d2b11143f4522fcb25e3e2720a15624c6545e5fac9ef06fdfbfc464816f30dcffb00dfcc2426cbe55e7f6dbc",
+                     "sha1":  "9296ede0ee8e975cb7ded4a449d16b76eca8420b",
+                     "size":  121205,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "marbleds-arsenal",
+                     "file":  "marbledsarsenal-1.20.1forge-2.4.0.0.jar",
+                     "url":  "https://cdn.modrinth.com/data/GBB5TIXx/versions/H1zTw3ka/marbledsarsenal-1.20.1forge-2.4.0.0.jar",
+                     "sha512":  "f41610ed9a73efdd16bfbe9749d6972536338f1b1a4fe3a48d839072bc112a63b3d1c1c739ec33cefea915ce69cbb4ded38a01780abae762925e8895815864be",
+                     "sha1":  "905ffdbbbcae950618110a2cda1e8fcb70e7dd62",
+                     "size":  389987,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "more-zombie-variants",
+                     "file":  "more_zombie_variants-1.0.0_1.20.1_forge_byLeonHaller.jar",
+                     "url":  "https://cdn.modrinth.com/data/gYkpMZqO/versions/MPPCeVTK/more_zombie_variants-1.0.0_1.20.1_forge_byLeonHaller.jar",
+                     "sha512":  "50f8c7b6c97e93e305d4c266f2522e03ab97ee266299077e7e028a0292bc06beae66000a800aca1b624054d0e00e8f98496db2f1dfe6410531bc36034bfb2d41",
+                     "sha1":  "d76819a3bb82e2808e66969e6f41b28ac371b143",
+                     "size":  139132,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "entitytexturefeatures",
+                     "file":  "entity_texture_features-7.2.9-1.20.1-forge.jar",
+                     "url":  "https://cdn.modrinth.com/data/BVzZfTc1/versions/yls43rF8/entity_texture_features-7.2.9-1.20.1-forge.jar",
+                     "sha512":  "2e5e485d2b772725128c4e4ef53bdc4ffb2d1ce06f7c8a499fbd441094523943721f2068d795241c87e1f8ac9d1e421c2f8ad6b2aa79a83eb91895dab5e0c112",
+                     "sha1":  "c5b919fcd5fff1ef5aa9e83d0a8824c24332a81a",
+                     "size":  1012373,
+                     "side":  "client-only",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "clumps",
+                     "file":  "Clumps-forge-1.20.1-12.0.0.4.jar",
+                     "url":  "https://cdn.modrinth.com/data/Wnxd13zP/versions/nAHGB5ls/Clumps-forge-1.20.1-12.0.0.4.jar",
+                     "sha512":  "ffd8ff2438e9f9d260d3926ccdd0cccc4772c6f99f29715690aed4f6e97a76035f3aeaa78168e2a458bc4cccf521e97ebdb6e0b61c819facb04af9ebb3638383",
+                     "sha1":  "8809c7aa6c71389e9c59abfe5def52c1cb8d4f1c",
+                     "size":  20300,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "noisium",
+                     "file":  "noisium-forge-2.3.0+mc1.20-1.20.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/KuNKN7d2/versions/gbYUKrDP/noisium-forge-2.3.0%2Bmc1.20-1.20.1.jar",
+                     "sha512":  "5bc43bc1b748edcd63d074a8bb14d393d986c51e1933e1f38cd7a2dd2fd70dba5a46a6415f46d4a52c68e7e1e9ce101e54376ad04273df958608e2fdb43db502",
+                     "sha1":  "7da1cdf00c0ae5cad31e17f765f6ea021c8ac808",
+                     "size":  218152,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "servercore",
+                     "file":  "servercore-forge-1.5.2+1.20.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/4WWQxlQP/versions/rx1c7m6q/servercore-forge-1.5.2%2B1.20.1.jar",
+                     "sha512":  "650f54dcf6d44e26cbc180ca5779857574692f02ff2a55146ed085db1665dde7fb578c75d655e3de064ed56599bc6d38dd547f5f123381c0a54867b98f805b0c",
+                     "sha1":  "75c6418edc76da55ec89f417e8c43c9d1873fceb",
+                     "size":  1508496,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "alternate-current",
+                     "file":  "alternate_current-mc1.20-1.7.0.jar",
+                     "url":  "https://cdn.modrinth.com/data/r0v8vy1s/versions/kC6SY4Zp/alternate_current-mc1.20-1.7.0.jar",
+                     "sha512":  "d9ae21a3a389c63466bf22b36d4a78c859f30c901397622f1f1438737901a2c67e4d911c83831e0d4f1edabf0b86b58f4192d9980ecef8278393fd4af64a9585",
+                     "sha1":  "02def44a2c416459ee5daecbe1caa6d78571e205",
+                     "size":  36703,
+                     "side":  "server-only",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "placebo",
+                     "file":  "Placebo-1.20.1-8.6.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/tCkE8p2N/versions/6SkuAGoz/Placebo-1.20.1-8.6.3.jar",
+                     "sha512":  "c23990465e26336f476c3b05a897bcf0c8660ae7338756b325f6bf81d0dee34b609474c62293f394acac818637ab03f92c776d104c8b8e86f3786395f5c4d623",
+                     "sha1":  "e85f53de2e582a79ce25ff1df1e7b5b5fc08440f",
+                     "size":  282474,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "fastfurnace",
+                     "file":  "FastFurnace-1.20.1-8.0.2.jar",
+                     "url":  "https://cdn.modrinth.com/data/9X0318ev/versions/EYjcGdw1/FastFurnace-1.20.1-8.0.2.jar",
+                     "sha512":  "4f11c4871ba88d10c07a295b84632e97ce417489c091c69873bc749dd11947413e907a55125e1529bd3a7a859dd8b8ba44857693fbbef74154ff14fb8d3d1c2e",
+                     "sha1":  "b144b8599acd3fac3f8f9d31fa217a4a5b942f61",
+                     "size":  6170,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "fastsuite",
+                     "file":  "FastSuite-1.20.1-5.1.2.jar",
+                     "url":  "https://cdn.modrinth.com/data/roccmqou/versions/nhk4VpGm/FastSuite-1.20.1-5.1.2.jar",
+                     "sha512":  "5c41292a26c7a42ba462d92005afef0df80ce62714d3d47034be4a488c4632dcbf41d647a7825980008bf3970a14dd3cf181063f511231a8d55c235be0db1729",
+                     "sha1":  "32ea4495b0e646f8f060e4e97d17044dd9fdefbd",
+                     "size":  26600,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "smooth-boot-reloaded",
+                     "file":  "smoothboot(reloaded)-mc1.20.1-0.0.4.jar",
+                     "url":  "https://cdn.modrinth.com/data/z53V2L4P/versions/HkfL3iGO/smoothboot%28reloaded%29-mc1.20.1-0.0.4.jar",
+                     "sha512":  "1cf706491339f3efae0d48d0dd596f27a74fcfa8e94008d7ef55e18be8c6f3c437bb74020e48910e1cc724ad35894bffce94788fe8f765c37048d4cc532ba261",
+                     "sha1":  "3fd79132dba444bd109b5de4ad75dee06a48e130",
+                     "size":  41044,
+                     "side":  "both",
+                     "source":  "modrinth"
                  }
              ]
 }
