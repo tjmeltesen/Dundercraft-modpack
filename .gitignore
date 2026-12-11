@@ -1,0 +1,4 @@
+*.mrpack
+*.zip
+tmp/
+.DS_Store

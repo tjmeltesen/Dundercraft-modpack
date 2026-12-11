@@ -1,0 +1,38 @@
+# Apocalypse Survival 1.20.1 Modpack (Forge 47.4.28)
+
+Common GitHub source of truth for the Minecraft **1.20.1 Forge (47.4.28)** modpack — designed to sync automatically to an **Oracle server** and install cleanly in **PrismLauncher**.
+
+## 1. Oracle Server Setup (Auto-Download from GitHub)
+
+Run on your Oracle Linux / Ubuntu VM:
+
+```bash
+git clone https://github.com/tjmeltesen/apocalypse-1.20.1-modpack.git ~/apocalypse-mc-repo
+cd ~/apocalypse-mc-repo
+bash server/install-oracle.sh ~/apocalypse-server
+```
+
+This automatically:
+- Ensures **Java 17** (installs Eclipse Temurin 17 JRE locally if missing)
+- Installs **Minecraft Forge 1.20.1-47.4.28** dedicated server
+- Downloads & SHA-512 verifies all `server-only` and `both` mods from `mods-manifest.json`
+- Applies `config/`, `eula.txt`, `user_jvm_args.txt`, and `server.properties`
+- Creates `~/apocalypse-server/start.sh` and `~/apocalypse-server/update.sh` (`git pull` + mod sync)
+
+To update mods later after editing `mods-manifest.json` on GitHub:
+
+```bash
+~/apocalypse-server/update.sh
+```
+
+## 2. PrismLauncher Client Install
+
+### Option A: One-Command PowerShell Auto-Sync (Recommended)
+Creates or updates the `Apocalypse-1.20.1` instance in PrismLauncher (`%APPDATA%\PrismLauncher\instances\Apocalypse-1.20.1`) and installs Temurin 17 + all client mods + `config/`:
+
+```powershell
+irm https://raw.githubusercontent.com/tjmeltesen/apocalypse-1.20.1-modpack/main/client/install-prism.ps1 | iex
+```
+
+### Option B: Import `.mrpack` in PrismLauncher
+Download `Apocalypse-Survival-1.20.1.mrpack` from the [Releases](../../releases) page and drag-and-drop it into PrismLauncher (**Add Instance → Import**).

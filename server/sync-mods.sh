@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SERVER_DIR="${1:-$HOME/apocalypse-server}"
+MANIFEST="$REPO_DIR/mods-manifest.json"
+
+mkdir -p "$SERVER_DIR/mods" "$SERVER_DIR/config"
+
+if command -v python3 >/dev/null 2>&1; then
+  PY=python3
+elif command -v python >/dev/null 2>&1; then
+  PY=python
+else
+  echo "ERROR: python3 is required to parse mods-manifest.json" >&2
+  exit 1
+fi
+
+"$PY" - "$MANIFEST" "$SERVER_DIR/mods" <<'PYEOF'
+import hashlib, json, os, sys, urllib.request
+
+manifest_path, mods_dir = sys.argv[1], sys.argv[2]
+with open(manifest_path, "r", encoding="utf-8") as f:
+    data = json.load(f)
+
+wanted = {}
+for m in data["mods"]:
+    if m["side"] in ("both", "server-only"):
+        wanted[m["file"]] = m
+
+for existing in os.listdir(mods_dir):
+    if existing.endswith(".jar") and existing not in wanted:
+        print(f"Removing stale mod: {existing}")
+        os.remove(os.path.join(mods_dir, existing))
+
+for fname, m in wanted.items():
+    dest = os.path.join(mods_dir, fname)
+    expected_sha = m.get("sha512", "").lower()
+    if os.path.exists(dest) and expected_sha:
+        h = hashlib.sha512()
+        with open(dest, "rb") as df:
+            for chunk in iter(lambda: df.read(65536), b""):
+                h.update(chunk)
+        if h.hexdigest().lower() == expected_sha:
+            continue
+    print(f"Downloading [{m['side']}]: {fname}")
+    req = urllib.request.Request(m["url"], headers={"User-Agent": "apocalypse-modpack-sync/1.0"})
+    with urllib.request.urlopen(req, timeout=120) as r, open(dest, "wb") as out:
+        while True:
+            chunk = r.read(65536)
+            if not chunk:
+                break
+            out.write(chunk)
+    if expected_sha:
+        h = hashlib.sha512()
+        with open(dest, "rb") as df:
+            for chunk in iter(lambda: df.read(65536), b""):
+                h.update(chunk)
+        if h.hexdigest().lower() != expected_sha:
+            raise RuntimeError(f"SHA-512 mismatch for {fname}")
+
+print(f"Synced {len(wanted)} server mods into {mods_dir}")
+PYEOF
+
+if [ -d "$REPO_DIR/config" ]; then
+  cp -r "$REPO_DIR/config/." "$SERVER_DIR/config/"
+fi

@@ -1,0 +1,698 @@
+﻿{
+    "name":  "Apocalypse Survival 1.20.1",
+    "minecraft":  "1.20.1",
+    "loader":  "forge",
+    "forge_version":  "47.4.28",
+    "mods":  [
+                 {
+                     "slug":  "weather-storms-tornadoes",
+                     "file":  "weather2-1.20.1-2.8.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/dv5SFk5T/versions/ZKVtwI5D/weather2-1.20.1-2.8.3.jar",
+                     "sha512":  "240bd2eadfb47c6f8e201105e0d69f4ffe6957ec97d95200c01904edd6eca6b42cb61c67b58492a5fd0b0c306108519980f89c5382d168c5c71dbae95e72bb49",
+                     "sha1":  "4ec7a372945874dd734a20fa61574f08d2b6763a",
+                     "size":  6852245,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "coroutil",
+                     "file":  "coroutil-forge-1.20.1-1.3.7.jar",
+                     "url":  "https://cdn.modrinth.com/data/rLLJ1OZM/versions/6rPDKAT8/coroutil-forge-1.20.1-1.3.7.jar",
+                     "sha512":  "37a13eaa68579dd45204ebdfa43b2909123a2e5e875a2ca51da0d0882d4c524be1e95fce4bb26db21901b7d100ad9363968814e3566d44b5afce8fb8e8088057",
+                     "sha1":  "7f5f0b62a638b6053c95919cbe8c2bea2e0c93d0",
+                     "size":  64187,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "ars-nouveau",
+                     "file":  "ars_nouveau-1.20.1-4.12.7-all.jar",
+                     "url":  "https://cdn.modrinth.com/data/TKB6INcv/versions/Hw2aD01e/ars_nouveau-1.20.1-4.12.7-all.jar",
+                     "sha512":  "f3e3abf260fb3ef4c5b6b7324c055802135f82f4c550986f4e93b1a186c9b495cd8b6396ed89ab088b95e6176c0b9e290ccc69a528c521cd1bff19935ac36836",
+                     "sha1":  "6c23a97d771ea7ad43bee9bd71d2f2a1f2084170",
+                     "size":  12430237,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "geckolib",
+                     "file":  "geckolib-forge-1.20.1-4.8.6.jar",
+                     "url":  "https://cdn.modrinth.com/data/8BmcQJ2H/versions/l8N3pwg6/geckolib-forge-1.20.1-4.8.6.jar",
+                     "sha512":  "48492c749e3ef4ed12ee4211430e51b67c4aa05ac022fe18b498686769b430b2de925966b6739d6f277fa8c25dc92028892e4e4259d90f1816ce1415cd37113e",
+                     "sha1":  "ca68c29d37e658d25e4281194b2b94d980268d89",
+                     "size":  1045192,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "patchouli",
+                     "file":  "Patchouli-1.20.1-85-FORGE.jar",
+                     "url":  "https://cdn.modrinth.com/data/nU0bVIaL/versions/94dtOLgZ/Patchouli-1.20.1-85-FORGE.jar",
+                     "sha512":  "15aedda4efcc553d5e3c83aa867b62554bc2fab298b43f55ed324e10507a3605f0ec2c59c01476e6d80b2a49275ef080142e43a6e663f9463b62f520960fc203",
+                     "sha1":  "d4614507d6e4c7cb464bba5eca891978272062ef",
+                     "size":  642732,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "curios",
+                     "file":  "curios-forge-5.14.1+1.20.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/vvuO3ImH/versions/IPQlZkz1/curios-forge-5.14.1%2B1.20.1.jar",
+                     "sha512":  "1373f95fd111c977db2f6adcef8e4eb486a2d926a3e17374692dee4ac3d65857de6446c16922b531aa5ace2c23c666a7fcc28c720b2917c1e04808d15648ba87",
+                     "sha1":  "452175b95ad3db6ff58bb8968f6bf7a9d1e0f480",
+                     "size":  398066,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "timeless-and-classics-zero",
+                     "file":  "tacz-forge-1.20.1-1.2.0-hotfix2.jar",
+                     "url":  "https://cdn.modrinth.com/data/SzzJttH8/versions/AZ6eoM0j/tacz-forge-1.20.1-1.2.0-hotfix2.jar",
+                     "sha512":  "1b44bcf7a6ffd6d2b4b48c2933ae0c290c5c6f127a7b92d6496f934daf1681cfd4d96b050b7632aa07a283e3aa10dc5f70b0e0f35e1f830f511b9a4643a9d81f",
+                     "sha1":  "8a92d49ebb38c53eb463a1662997e33e886c7d01",
+                     "size":  68743903,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "turret-tacz",
+                     "file":  "turret-tacz-0.8.7-beta.jar",
+                     "url":  "https://cdn.modrinth.com/data/DUgN72O9/versions/nerBhm3y/turret-tacz-0.8.7-beta.jar",
+                     "sha512":  "49cd8f06efe5762a40f1e0c9ffde91ea7f147ecbde9c6af48c9c37acb1a31846f13bd7dc310e574c4cf50850f89a75d0c07c5246566cb7b646b7a6439cb95f51",
+                     "sha1":  "9ec1500b0e7ebf231fb607466c3f199179e03c1c",
+                     "size":  1648700,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "simple-enemy",
+                     "file":  "simpleenemymod-1.20.1-0.1.7-beta.jar",
+                     "url":  "https://cdn.modrinth.com/data/nXACETjw/versions/K4eLX2lV/simpleenemymod-1.20.1-0.1.7-beta.jar",
+                     "sha512":  "5be08e15fa55220bee5dff0bda27317bc1c2b5473af399d4b75a4e405a9429cad5eb5fdad358e4e159bd1b38de3db5dbfff6967e423518e44b9c44dfdc19d324",
+                     "sha1":  "a890c29b2e3b17d5e4c12a9eb244bd27b37acdc6",
+                     "size":  1333719,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "simply-swords",
+                     "file":  "simplyswords-forge-neoforge-1.70.2-1.20.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/bK3Ubu9p/versions/Na6e94J1/simplyswords-forge-neoforge-1.70.2-1.20.1.jar",
+                     "sha512":  "f4ba377dc5a3cfa99859933c45746f2c730e5fa2b7a0af40fc3b93a396fa3f671799231af0286e9766e5629a334105f1ede63668a3aa9fff72fbf5f97a76ac61",
+                     "sha1":  "7e8b9cc255f57df9ed00b507435308d600aebc24",
+                     "size":  15765792,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "simply-tooltips",
+                     "file":  "SimplyTooltips-forge-0.1.5-1.20.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/6avVoBVB/versions/s87jNabF/SimplyTooltips-forge-0.1.5-1.20.1.jar",
+                     "sha512":  "802790a630344de51c74f30e02ac1a2454b6dbc8450e7ea0101495a9196a7d320ad746b4a4628fa43f6e615b6bf15acd9574791c69c4ce5caea756e71dfc5895",
+                     "sha1":  "6f437b9269a171bf88eb6215f0dfab6e614f9f00",
+                     "size":  5418741,
+                     "side":  "client-only",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "fzzy-config",
+                     "file":  "fzzy_config-0.7.7+1.20.1+forge.jar",
+                     "url":  "https://cdn.modrinth.com/data/hYykXjDp/versions/53kg5uoF/fzzy_config-0.7.7%2B1.20.1%2Bforge.jar",
+                     "sha512":  "d082b2fcdd2411312f0ce096c35e6167c453f85c979c4273cc92cf246cd0855d825865d79d47933a1bf3f1caaaf17b5a9415d4cb58ace26582434843380e3c1d",
+                     "sha1":  "1a4f550dea4fb6316a96591dc46a463ee1f6602b",
+                     "size":  2397175,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "kotlin-for-forge",
+                     "file":  "kotlinforforge-4.13.0-all.jar",
+                     "url":  "https://cdn.modrinth.com/data/ordsPcFz/versions/mgARHmaN/kotlinforforge-4.13.0-all.jar",
+                     "sha512":  "1a49bac34deb37bb21f8238deb121ab0bcd3dd03c4232da7fb49d7f9e14823c622f70c782d32069b85528371c534ae81dbdc17be5a578a8fcc635709e1792f90",
+                     "sha1":  "f751c96d858698ddf944cdf45badd0065ddf7e8d",
+                     "size":  8131545,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "spartan-weaponry",
+                     "file":  "SpartanWeaponry-1.20.1-forge-3.2.1-all.jar",
+                     "url":  "https://cdn.modrinth.com/data/icU5P2Mk/versions/4U6gwadt/SpartanWeaponry-1.20.1-forge-3.2.1-all.jar",
+                     "sha512":  "3dd17f56dea15a1dd87b433612876fd0ebb426eca5dc2311f5cd7098cad549243ac25fe872bae28b0a18f0d7ae4a35070df2ec5c3be392cb916b8fbb44b38dfb",
+                     "sha1":  "187977cf09972df5773c92b8af5fd342a9d726cb",
+                     "size":  2834011,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "undead-nights",
+                     "file":  "UndeadNights-2.3.0-Forge-mc1.20.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/g0mmcQV2/versions/EMzeC0pU/UndeadNights-2.3.0-Forge-mc1.20.1.jar",
+                     "sha512":  "d75850dd00cbb75f0b367e0ce06f774eebf0ad65fb0e455ca0eb64085dbdd41130ee1bed7358a474ddf79bd54ca36da6f628e15c8556465d76f9869d4c09a673",
+                     "sha1":  "0780b0c9b591922c6a376ea7d50901e6a19deb26",
+                     "size":  394331,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "zombie-awareness",
+                     "file":  "zombieawareness-1.20.1-1.13.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/mMTOWOaA/versions/vmo9rLxO/zombieawareness-1.20.1-1.13.1.jar",
+                     "sha512":  "16f33ffaa52c208c4239a35bc2ce268e0b56bec81d37a6120aa7708e64d806399c115d54d915f03c88bf9e44fdea01b0dc201816cd0ffd2f96601ae2ba3db337",
+                     "sha1":  "173c30c8918da57be9398b3687ea19a81455c2c1",
+                     "size":  291139,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "enhanced-celestials",
+                     "file":  "Enhanced-Celestials-forge-1.20.1-5.0.3.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/2rL16t1O/versions/FU1k4KeY/Enhanced-Celestials-forge-1.20.1-5.0.3.3.jar",
+                     "sha512":  "29f2d480fad633b6ea2d5b0910ba320a646ec5aa0fd241e68fa89e5e3278703bd6a2f47f0dc9c130d4077ee7f44f5336f8db43db131ee49e0bd804019c0aa384",
+                     "sha1":  "3a7ac29b6e3561b34fd68d9c140de89319462213",
+                     "size":  1638200,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "horde-moon",
+                     "file":  "ZombieMoon-1.20.1-1.0.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/ir4RqbYg/versions/vS3hDN8s/ZombieMoon-1.20.1-1.0.1.jar",
+                     "sha512":  "a99db6e04e43622eaf2871af2cbc753ad5d02091d781271ef0f347b39688340db199759f8289a4b7d29222615a5fa0e32cf0e7b2528456e1a06a48ecd50c8b35",
+                     "sha1":  "e6f1c832881c41c5b5f41d54be7719b9d037c727",
+                     "size":  4682,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "corgilib",
+                     "file":  "Corgilib-Forge-1.20.1-4.0.3.6.jar",
+                     "url":  "https://cdn.modrinth.com/data/ziOp6EO8/versions/OtJzHtsl/Corgilib-Forge-1.20.1-4.0.3.6.jar",
+                     "sha512":  "877085c2cab93fe23b09b3e52063fee0c2cfa83dfcd40c62c3c130b8a721e68b1b46bd7cda0b15b86e5d00aae7f0132c8438c9a3287846db2b2a1c489d20cf0b",
+                     "sha1":  "dc26327631fa34c25139e2d3c95b3274e8978336",
+                     "size":  318788,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "data-anchor",
+                     "file":  "Data_Anchor-forge-1.20.1-1.0.0.24.jar",
+                     "url":  "https://cdn.modrinth.com/data/z2XEADmE/versions/UPPnQC1K/Data_Anchor-forge-1.20.1-1.0.0.24.jar",
+                     "sha512":  "cc3fbca7812047ff45508ed875ff437e73c871ceae534234122e31d0052ddef87fb5efa02289e35c8ad31a4e2f31621e51281c5d1be3d923b3aefd9922ddfe17",
+                     "sha1":  "bb841e6ae8ff537f7a568adfd1a3411e190fd494",
+                     "size":  117737,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "farmers-delight",
+                     "file":  "FarmersDelight-1.20.1-1.3.4.jar",
+                     "url":  "https://cdn.modrinth.com/data/R2OftAxM/versions/SiIpcZzM/FarmersDelight-1.20.1-1.3.4.jar",
+                     "sha512":  "932ae0ab95fa0755bb5a79fbf1d1e31d0e86f3c0f5186796ed06973a3019a618ee8c66a4eae5b901909aed6232abb2bd3b1ff0e1905f74fc70644fada94a80b5",
+                     "sha1":  "26f615fd35f652021f5b0f1cba68afa7d578fe15",
+                     "size":  3311051,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "chipped",
+                     "file":  "chipped-forge-1.20.1-3.0.7.jar",
+                     "url":  "https://cdn.modrinth.com/data/BAscRYKm/versions/pi3f4er3/chipped-forge-1.20.1-3.0.7.jar",
+                     "sha512":  "be1871655e213cf488d5049058200e03655f63b5922b6031af142d79d8958dca6653e7fa501f1aa2fda5544ad44a4f593521a7927a516e99579406a23a187045",
+                     "sha1":  "25ee2a0846059d8f21d28b94b7e0229b60cb5499",
+                     "size":  15060263,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "athena-ctm",
+                     "file":  "athena-forge-1.20.1-3.1.2.jar",
+                     "url":  "https://cdn.modrinth.com/data/b1ZV3DIJ/versions/DULOQFj7/athena-forge-1.20.1-3.1.2.jar",
+                     "sha512":  "5a71a1c220eafbfbdb570fa204454352b48d55f238db1a5b398a8c40f6b0fbd8c09a2f6c10def330abdf3daadaa24dfa52471f8de931a93fd99dc7d85b60960b",
+                     "sha1":  "2acee24454af859988a691f0506271a465f68f7b",
+                     "size":  91808,
+                     "side":  "client-only",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "resourceful-lib",
+                     "file":  "resourcefullib-forge-1.20.1-2.1.29.jar",
+                     "url":  "https://cdn.modrinth.com/data/G1hIVOrD/versions/OhsHaCcW/resourcefullib-forge-1.20.1-2.1.29.jar",
+                     "sha512":  "8dbe951d431545a7d18081a8b11a52a248e6d8ff9862ae6462b0f5a6f57ff523af12704c3adb071ae99a7c5c1dd895bd7875dea59f9c4956c1597a668b6e8820",
+                     "sha1":  "6fc590a7c56a720fec57e290cbb0a106efbb3ffa",
+                     "size":  432753,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "macaws-roofs",
+                     "file":  "mcw-roofs-2.3.2-mc1.20.1forge.jar",
+                     "url":  "https://cdn.modrinth.com/data/B8jaH3P1/versions/31e80GhE/mcw-roofs-2.3.2-mc1.20.1forge.jar",
+                     "sha512":  "ff7d8be7efb2c427dba8898ed181804b93d2d7523227a190a4c100370f485e5e734c83930b6888652c9469bf01b89a3c7fd2cd00e37c5b6021ec9bd3aa6ea3e3",
+                     "sha1":  "2b02beb2bd177aa695dc6fc030fc3bb230ca96b1",
+                     "size":  1864023,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "macaws-bridges",
+                     "file":  "mcw-bridges-3.1.2-mc1.20.1forge.jar",
+                     "url":  "https://cdn.modrinth.com/data/GURcjz8O/versions/KImk0Oo1/mcw-bridges-3.1.2-mc1.20.1forge.jar",
+                     "sha512":  "931fa9077b5a7b286de7c08bf885e393c5632ebb499b0ff5a8d0dfe8b39edd42f6705f51e5755af7dc6a74eb08023ebf2001fe87d064aa9584057d52714815ce",
+                     "sha1":  "24f30313977ec61520a2adab321188b51c208d16",
+                     "size":  693579,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "macaws-windows",
+                     "file":  "mcw-mcwwindows-2.4.2-mc1.20.1forge.jar",
+                     "url":  "https://cdn.modrinth.com/data/C7I0BCni/versions/SSIlzrPf/mcw-mcwwindows-2.4.2-mc1.20.1forge.jar",
+                     "sha512":  "904a1aba082944f14dd012704b5867e1da2ba51e0139c209c7dcd0303bb170f05d78626027dceec2a2d6cf607f6f1324646637d32d12bc085617d9e60fd9072c",
+                     "sha1":  "214da89b2153d496343bde8626283975e358edbd",
+                     "size":  1320692,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "macaws-doors",
+                     "file":  "mcw-doors-1.1.5-mc1.20.1forge.jar",
+                     "url":  "https://cdn.modrinth.com/data/kNxa8z3e/versions/n8BlIUm3/mcw-doors-1.1.5-mc1.20.1forge.jar",
+                     "sha512":  "dc9180f0cfb049907be62a3d6429b7c469b4d7a44c1c5a8b9617aa673843f880c354febf22a22d4a995ea2ec9e5a75bb4628dc499bfb4a199b2b9e6a9ba39e26",
+                     "sha1":  "fe6a9eb2fbc78300a6286fd25854c9f087e689a6",
+                     "size":  1246753,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "macaws-fences-and-walls",
+                     "file":  "mcw-mcwfences-1.2.1-mc1.20.1forge.jar",
+                     "url":  "https://cdn.modrinth.com/data/GmwLse2I/versions/HnyfcyJ9/mcw-mcwfences-1.2.1-mc1.20.1forge.jar",
+                     "sha512":  "092afb73ed251fb4261c537bebe1a01bb3e6a96775f4a2244ec21927486955fe240e053ec23b6b575a994ef80e70a27130beb92f3de6ddf71b1d06ddeeba53ef",
+                     "sha1":  "d24bc6e1ba7f04e058db019ae5ca3d10edd9510a",
+                     "size":  708634,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "macaws-lights-and-lamps",
+                     "file":  "mcw-lights-1.1.5-mc1.20.1forge.jar",
+                     "url":  "https://cdn.modrinth.com/data/w4an97C2/versions/H1a9Tx4h/mcw-lights-1.1.5-mc1.20.1forge.jar",
+                     "sha512":  "7da79e0c8fd7e0ac75aaf27a67b02f5d828b1d16d0c7536b65c9e0937f692b500bf90ea18ba8912d375d94fc271ba31897c0fa58e29dad4b76be67cb9a525d95",
+                     "sha1":  "76dde38745ad436f2784f71939dc0941d7d51c6e",
+                     "size":  547779,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "framedblocks",
+                     "file":  "FramedBlocks-9.4.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/wbgfS34j/versions/lSiHA1qU/FramedBlocks-9.4.3.jar",
+                     "sha512":  "19a098bbf9ee7ee39f6b785bbce5f87b9dca58a491fa16eba2f38cfa106f37ee90c1ce56686a50adef8f5d3086e3c22a6127ed02bdf3f80d57297c8f7c1b49fc",
+                     "sha1":  "740c0feaab75455f32df7e137389f77c83fb490c",
+                     "size":  4251314,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "every-compat",
+                     "file":  "everycomp-1.20-2.9.30-forge.jar",
+                     "url":  "https://cdn.modrinth.com/data/eiktJyw1/versions/Umhk0BTp/everycomp-1.20-2.9.30-forge.jar",
+                     "sha512":  "cb9fa949c3fcc08460ac582140feb4d788f841dfd793fd71b539bcd5b52215da1c867521fbcd3d09a6625c0475feeaea29c578954dc7503a29cfc9ed7b823293",
+                     "sha1":  "6d209b0c15f8c6f4aa14deb32ce08f58e293ba9f",
+                     "size":  3211871,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "moonlight",
+                     "file":  "moonlight-1.20-2.16.39-forge.jar",
+                     "url":  "https://cdn.modrinth.com/data/twkfQtEc/versions/rF6052yd/moonlight-1.20-2.16.39-forge.jar",
+                     "sha512":  "972d18375a4d028e421d755c111d0a523787b831fabb3160d5c5eced0df9b863f2fb515582b6fc117995c2abf908e17eb6fd17e88cf62e0c8f6adcbd777a3f17",
+                     "sha1":  "12405de298c0d6c8ba53effdc5c8f28edee3aadc",
+                     "size":  1423451,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "journeymap",
+                     "file":  "journeymap-forge-1.20.1-6.0.9.jar",
+                     "url":  "https://cdn.modrinth.com/data/lfHFW1mp/versions/qzSNw4XG/journeymap-forge-1.20.1-6.0.9.jar",
+                     "sha512":  "c86f9d9f1d7fbb49347c3a5820f97083865373e5fbc946e894b143c2a9fae920871af133ff74f17565e6729a6d7ab01745438a3a9e78ceb87471b5c8c22fabd6",
+                     "sha1":  "8737fdd0c2c2b569c55593fa8480c29e2ef947f9",
+                     "size":  4374406,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "waystones",
+                     "file":  "waystones-forge-1.20.1-14.1.21.jar",
+                     "url":  "https://cdn.modrinth.com/data/LOpKHB2A/versions/Y0IgdaoP/waystones-forge-1.20.1-14.1.21.jar",
+                     "sha512":  "3798eef2f81c2f6066d9dc2dc22bbe9d1c4b62d5aa494c592ffe67ee7f4fb8021361505b3c0b1358d4f9af27e50b1f12d29afb3b4b0b362b5ab227e8be171047",
+                     "sha1":  "61952fb248a9689fe46d5ffb223fcc41e31fef1a",
+                     "size":  536782,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "balm",
+                     "file":  "balm-forge-1.20.1-7.3.44.jar",
+                     "url":  "https://cdn.modrinth.com/data/MBAkmtvl/versions/dDN38ae7/balm-forge-1.20.1-7.3.44.jar",
+                     "sha512":  "bdabc656c7f60d6476a7d8c3d1f7a3d174854c9c4a466a9ff9b220737b717bc8069229471f7cf7eac574ba15e1263b76da8fef2ed1a5273d53e1c9cbf041ad9b",
+                     "sha1":  "dae7e647fc54609e66e4f910931be65776352b72",
+                     "size":  561741,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "natures-compass",
+                     "file":  "NaturesCompass-1.20.1-1.12.0-forge.jar",
+                     "url":  "https://cdn.modrinth.com/data/fPetb5Kh/versions/eRSDvCjN/NaturesCompass-1.20.1-1.12.0-forge.jar",
+                     "sha512":  "885671553f322c3125557343a66260b0723e6ad474d6786b1f252712162fee6175666f6ec640969dd9e0e09a26e95a69c3ab3626d78341644d3c0c86a244939c",
+                     "sha1":  "a8589de59cdd8fed9c29610e624063a2990e422b",
+                     "size":  227495,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "jei",
+                     "file":  "jei-1.20.1-forge-15.75.0.244.jar",
+                     "url":  "https://cdn.modrinth.com/data/u6dRKJwZ/versions/8v3RFqan/jei-1.20.1-forge-15.75.0.244.jar",
+                     "sha512":  "dcb04b804b8bda623708f7740714ddec55d5e6bc5a657f79268c2880216f4cf2911141f61d998bb78ca5d121646a9fb5c122c686f64f2a1084ed751c3bf33910",
+                     "sha1":  "b937806f542099faf1b8df9b88ab425158a55183",
+                     "size":  6629966,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "mezzconfig",
+                     "file":  "mezz_config-1.20.1-forge-0.7.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/7tEfOcA7/versions/eqVRAF1i/mezz_config-1.20.1-forge-0.7.3.jar",
+                     "sha512":  "5971a36de0622ded63b9eebe9baffbfb5ff61b1e6eb4461159cdaaa5e31aaf8da055643e044b8f931e75322012cf4e5ed422c5dfcfd6c4bcc5681a47c4d67113",
+                     "sha1":  "343f826f385ba3b2cddf77a4ecff964dc142fc9b",
+                     "size":  387068,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "jade",
+                     "file":  "Jade-1.20.1-Forge-11.13.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/nvQzSEkH/versions/xJQHCmWJ/Jade-1.20.1-Forge-11.13.3.jar",
+                     "sha512":  "72025c4ad6d26522bafe3d5d6ac9d4702c006a868312cb34df8a7a2398a4618205839607b129c167fd176e58cb7655f08e3afbf1993925c80d4fcc559c45a037",
+                     "sha1":  "d08e64e66521d69e083c8525f1fc507f1c202384",
+                     "size":  553487,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "polymorph",
+                     "file":  "polymorph-forge-0.49.11+1.20.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/tagwiZkJ/versions/5lNATnbO/polymorph-forge-0.49.11%2B1.20.1.jar",
+                     "sha512":  "807b830ece5f2569682b16471263fdc589db41403ba49ec1b92d6c88043ec3cdc5b912be5e112fb1f1933654b428d26d9f707b64c2c3abf00480dd4611e4905f",
+                     "sha1":  "4f464a183a2df82978c3f6cf55e714bde694af68",
+                     "size":  301935,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "controlling",
+                     "file":  "Controlling-forge-1.20.1-12.0.2.jar",
+                     "url":  "https://cdn.modrinth.com/data/xv94TkTM/versions/LH6Bi6Am/Controlling-forge-1.20.1-12.0.2.jar",
+                     "sha512":  "3945bf3f6d843957f13584dfc70bede253d1e48f0dcb96f647fbcc6fcd3d1748a0dd9c6ca5c882e07a41f98eb84057934f51e43ab6023ed0a19695de2e6fe9f5",
+                     "sha1":  "6195a3d1464f8fb641d7e165163aea1a857ce08e",
+                     "size":  115280,
+                     "side":  "client-only",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "searchables",
+                     "file":  "Searchables-forge-1.20.1-1.0.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/fuuu3xnx/versions/PM9yAW1G/Searchables-forge-1.20.1-1.0.3.jar",
+                     "sha512":  "185617d6d446f3d4ef6c7d5c6ee4e2fb731a89f7495157313b21292ec6b8e3dbcc10c0379ab49ecb2d0c64d0a78df74750d7f7336d5e6c43516a7c92f278c0a2",
+                     "sha1":  "5b976f6e76ec74cdef21865e31f56bcb11558db7",
+                     "size":  77732,
+                     "side":  "client-only",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "architectury-api",
+                     "file":  "architectury-9.2.14-forge.jar",
+                     "url":  "https://cdn.modrinth.com/data/lhGA9TYQ/versions/1MKTLiiG/architectury-9.2.14-forge.jar",
+                     "sha512":  "cf67f2050cafa00f0bee42e6d7bef77fdb808ac4f71742f7b4d6d5c1e6ffb49561a5a252f332d2b78a9767bdb5faa284611790dba303fbdc736ae36d794f61c7",
+                     "sha1":  "a52918a500ff421180a1cbd1a0cabee712134ec4",
+                     "size":  580602,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "cloth-config",
+                     "file":  "cloth-config-11.1.136-forge.jar",
+                     "url":  "https://cdn.modrinth.com/data/9s6osm5g/versions/t8TXrZvZ/cloth-config-11.1.136-forge.jar",
+                     "sha512":  "137c4af99c53d77317cbfb1cc8c49fc2761708b49d1992f51fd846960df41dde3a83519c987e081508d4ed90c603566f3d5a6cb620ad9d85b8f4de59aa9115ef",
+                     "sha1":  "c65d07748acc57ceb45d53b3964368b84f34d54f",
+                     "size":  1181413,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "modernfix",
+                     "file":  "modernfix-forge-5.28.9+mc1.20.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/nmDcB62a/versions/bN1zN6sT/modernfix-forge-5.28.9%2Bmc1.20.1.jar",
+                     "sha512":  "3030c924c9b059fe7154c06d4c6c061eb152c5c543207cdf1e884775aac34842b8c2d279abf13e97a077a2835b845efddc717f11d6f134c99d5335d120754026",
+                     "sha1":  "3bc9424f39067142bea6852c33cd6e88d8e9adf9",
+                     "size":  1045690,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "ferrite-core",
+                     "file":  "ferritecore-6.0.1-forge.jar",
+                     "url":  "https://cdn.modrinth.com/data/uXXizFIs/versions/DG5Fn9Sz/ferritecore-6.0.1-forge.jar",
+                     "sha512":  "a1960a7c03dc32d4ccaccaf28afdd9b078758bbd62d15a91d4039a83fa9397a098e89b69591f6bd5190254d9ee97e502504154b9aec764adb8c65f000b75ba2c",
+                     "sha1":  "417fb6ce8f52abf40bd9d0390371790f9576f8ba",
+                     "size":  123034,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "radium",
+                     "file":  "radium-mc1.20.1-0.12.4+git.26c9d8e.jar",
+                     "url":  "https://cdn.modrinth.com/data/2gvRmQXx/versions/n947JjJH/radium-mc1.20.1-0.12.4%2Bgit.26c9d8e.jar",
+                     "sha512":  "7b59c491d72801257c740626faab8c14ed580db28493c474147341531bca3de5ea822d4042d3786ae619449b6f6ffc1001a1cdc1b9276ec900e57ab17dd8989a",
+                     "sha1":  "f5f5f792473bb7b85ec221f75c5afb3740afb13a",
+                     "size":  713454,
+                     "side":  "server-only",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "ai-improvements",
+                     "file":  "AI-Improvements-1.20-0.5.2.jar",
+                     "url":  "https://cdn.modrinth.com/data/DSVgwcji/versions/eJihmpNQ/AI-Improvements-1.20-0.5.2.jar",
+                     "sha512":  "eb932308aceb30f5157e967f1bd4b57eb1a1b2093886cbfaef6524b780337b8b0e2bd41c5103694c3a275827ceb7d63e7c55637a7a46f8e21f0a6770346b757d",
+                     "sha1":  "11ad483d1fd1f7ebd84b4940b1dc0926b3e9daa8",
+                     "size":  29553,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "chunky",
+                     "file":  "Chunky-1.3.146.jar",
+                     "url":  "https://cdn.modrinth.com/data/fALzjamp/versions/4FTDk9wv/Chunky-1.3.146.jar",
+                     "sha512":  "13ef9d5bfea1895118eec45aa3071e2d79408241f29990624f67e157d4c525391753b0a1539ff3359dad79a6e5ab5e0b84fffbe528bdefcaaefd579ec794d9c9",
+                     "sha1":  "0b782d12b4ac3b03a94c28f32e9b2d5587d1dd50",
+                     "size":  341451,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "spark",
+                     "file":  "spark-1.10.53-forge.jar",
+                     "url":  "https://cdn.modrinth.com/data/l6YH9Als/versions/4FXHDE9F/spark-1.10.53-forge.jar",
+                     "sha512":  "15c6a3753dcba380624643a1e19c856240e8f6bed280f908e1be12c6154a86284ac86405c806273842975e0b7270af93ea9b1db5cf575a3853e54e1088cf7343",
+                     "sha1":  "231fb325368c0660954f47bfb03493f5246fa4d1",
+                     "size":  3114590,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "thermal-foundation",
+                     "file":  "thermal_foundation-1.20.1-11.0.6.70.jar",
+                     "url":  "https://cdn.modrinth.com/data/Xvg6q5Wp/versions/44ilyZbi/thermal_foundation-1.20.1-11.0.6.70.jar",
+                     "sha512":  "721908e776fa037c6b4e7a229f453b7e50efb62a935bfa67d4ee3ac68fbdf860e615b5cf54b0d2221504dd7c736e3d70659c3ea4a0abaa7e688ce5acdb98f87f",
+                     "sha1":  "7c1fbd79c9bda7478560faa886eaadf0dd8d181f",
+                     "size":  4549423,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "thermal-expansion",
+                     "file":  "thermal_expansion-1.20.1-11.0.1.29.jar",
+                     "url":  "https://cdn.modrinth.com/data/hmD6rrUJ/versions/Ux2Z0ow1/thermal_expansion-1.20.1-11.0.1.29.jar",
+                     "sha512":  "cce9e05126064aa60d8c10955c8bcfef92b4080d042dfb663054565fefc9de8268c28b4cb025ed8e3bc9c3da1a9f1266e640c9ea9b799868b6ab4b758de6f3d0",
+                     "sha1":  "c79fe5b922653d109cdcee45f4bca24c86daf6c0",
+                     "size":  574141,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "thermal-dynamics",
+                     "file":  "thermal_dynamics-1.20.1-11.0.1.23.jar",
+                     "url":  "https://cdn.modrinth.com/data/t8bmWGI2/versions/KaJ5ADIU/thermal_dynamics-1.20.1-11.0.1.23.jar",
+                     "sha512":  "c670bd8ca004342561b40eefa9f7b35232c6fa725c5d4b23eafc3ba5dd9980f71debad1bb02f1d551a6d42011ab693d62796402d0630542a8a68455105d3224c",
+                     "sha1":  "7a9b3691dfca81e52d3e34738c6bc0a98b58bf93",
+                     "size":  622948,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "thermal-integration",
+                     "file":  "thermal_integration-1.20.1-11.0.1.27.jar",
+                     "url":  "https://cdn.modrinth.com/data/Ro7yiyD4/versions/hFWGuy24/thermal_integration-1.20.1-11.0.1.27.jar",
+                     "sha512":  "955d6820b0e73f860e6aab805c2e169e3a17c3b5939d48b656740a62758418340d08d34e815de5f3d4d6f9bfa49b4047b8abdd3b3f153adeb5e9037ea32164f0",
+                     "sha1":  "8d6ecb5e6c8b7dc0a95eeaba012c6bcd1b75e77d",
+                     "size":  333350,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "cofh-core",
+                     "file":  "cofh_core-1.20.1-11.0.2.56.jar",
+                     "url":  "https://cdn.modrinth.com/data/OWSRM4vD/versions/kglS53Hd/cofh_core-1.20.1-11.0.2.56.jar",
+                     "sha512":  "5a62bc6dcaaf3cf77234f3e0559eb6d2ec7db05b39feeba56dbdd46f3378aec6d97bd2078e220fe33891384abc40e1a705affe9d77ae4e35cf60185e07c11a73",
+                     "sha1":  "6f7c0056fece31bf393df450d79482810ed444af",
+                     "size":  1509649,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "immersiveengineering",
+                     "file":  "ImmersiveEngineering-1.20.1-10.2.0-183.jar",
+                     "url":  "https://cdn.modrinth.com/data/tIm2nV03/versions/WUzj4tgJ/ImmersiveEngineering-1.20.1-10.2.0-183.jar",
+                     "sha512":  "fdb52fb1faf5522c97820480e436216114c931672d3b0ff1c26c64a5bfd350d3599df31dcb14a5dba49236d8fac3d99b4bb96b0a84d55443e282754d687536f7",
+                     "sha1":  "b6e403e0e5be1802268be366ad1a7791f07fb793",
+                     "size":  12129396,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "immersivepetroleum",
+                     "file":  "ImmersivePetroleum-1.20.1-4.3.1-36b.jar",
+                     "url":  "https://cdn.modrinth.com/data/MOw5TN6u/versions/iOSlao7R/ImmersivePetroleum-1.20.1-4.3.1-36b.jar",
+                     "sha512":  "36918f2371ac4e2b64e408caf997c08eb3407bffec864266adddcd00ff3dffcc4e75b68783e1cc7fd9eb3a7bd570ad34c1b2dede5f907efc5aeb1bad99775149",
+                     "sha1":  "c45153bc169fbff68c9321367f6788ebd84e1584",
+                     "size":  1975671,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "ae2",
+                     "file":  "appliedenergistics2-forge-15.4.12.jar",
+                     "url":  "https://cdn.modrinth.com/data/XxWD5pD3/versions/QRpVsqDI/appliedenergistics2-forge-15.4.12.jar",
+                     "sha512":  "16c00668c82fc77d166f2917e38e940ef85bb80b05307c0da5d8ecd9f1de9dfb01c7d8fab32da84df1707c4eb3b5993634e794143243694ab66ae59289530457",
+                     "sha1":  "4e81984691e35c729880a11f72deb52dcc74d41f",
+                     "size":  8501298,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "guideme",
+                     "file":  "guideme-20.1.15.jar",
+                     "url":  "https://cdn.modrinth.com/data/Ck4E7v7R/versions/i7Tp1AHw/guideme-20.1.15.jar",
+                     "sha512":  "c08f2ab76b4442a5fcdd19c7ddc6e2a4c74469fd96844d2f868f2fb18517aced97bf40032c3036f7ca4b094de1ded9e3dab57924a49f3a3d499b61a0ecc2a9cc",
+                     "sha1":  "3d432fc99cefcfd17a12635d2d220f09a069f1c7",
+                     "size":  9414827,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "enderio",
+                     "file":  "EnderIO-1.20.1-6.2.18-beta-all.jar",
+                     "url":  "https://cdn.modrinth.com/data/49ZofO4f/versions/nJnmg29v/EnderIO-1.20.1-6.2.18-beta-all.jar",
+                     "sha512":  "343b5b06a5dd2d8c0d08743229a153d75d19f6587f6a6b4d3a26873cf754d24c2f9e8a113e168f4b1258a10f132d9f820feb6a030bd111ab5377916a64dcb9dc",
+                     "sha1":  "33587f98f2d96507de0e9d2f57f5ab35328ace7d",
+                     "size":  8086393,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "almostunified",
+                     "file":  "almostunified-forge-1.20.1-0.11.0.jar",
+                     "url":  "https://cdn.modrinth.com/data/sdaSaQEz/versions/9qc7KIeg/almostunified-forge-1.20.1-0.11.0.jar",
+                     "sha512":  "fcd7da643e84d7779e32af6916c6f8e808559d4724d565cc6d23fc96527f3bf50ea0b686eca1916c5dfeac146d836cf593a85374b6f04b60215f748aa00e3824",
+                     "sha1":  "24943e5efe95c10367259a7bbd13874ca56ebf0a",
+                     "size":  218740,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "ftb-library",
+                     "file":  "ftb-library-forge-2001.2.13.jar",
+                     "url":  "https://edge.forgecdn.net/files/8226/927/ftb-library-forge-2001.2.13.jar",
+                     "sha512":  "433c890fc64b31f140cdb92c6f03f78400bcc105229d1026dbbecb027ff75a8e2f94af5b1eef083d7cf3d37a9afa176731bc59cfeb771d01738353f9f1c113bf",
+                     "sha1":  "a5427d5ff07eb044144ed0b54308370d88bce17e",
+                     "size":  780558,
+                     "side":  "both",
+                     "source":  "curseforge-cdn"
+                 },
+                 {
+                     "slug":  "ftb-teams",
+                     "file":  "ftb-teams-forge-2001.3.2.jar",
+                     "url":  "https://edge.forgecdn.net/files/7499/810/ftb-teams-forge-2001.3.2.jar",
+                     "sha512":  "45f8980fa1cfcb7cd772f6a03abb0ac680f7c502dc569839e325553dcaa9105148a2c27a214cd1f1131f6b06bca957f8dd01dfb4a1ccb8e13d49502513480cae",
+                     "sha1":  "c49023f5d471aa1ba7fc624d2565fe9e82b7117e",
+                     "size":  252579,
+                     "side":  "both",
+                     "source":  "curseforge-cdn"
+                 },
+                 {
+                     "slug":  "ftb-chunks",
+                     "file":  "ftb-chunks-forge-2001.3.9.jar",
+                     "url":  "https://edge.forgecdn.net/files/10218/557/ftb-chunks-forge-2001.3.9.jar",
+                     "sha512":  "5efbb6dd2d44365bdb7250611a4b38e4868fd040b89bb3e3351845b8c43f9341c7d743b45802e4e07731e1547f08b14187e74606be1dad8296e0c105ca33d9b7",
+                     "sha1":  "f825a9f97817c7d918f4b35078919c59bfbe7123",
+                     "size":  1160817,
+                     "side":  "both",
+                     "source":  "curseforge-cdn"
+                 },
+                 {
+                     "slug":  "ftb-essentials",
+                     "file":  "ftb-essentials-forge-2001.2.4.jar",
+                     "url":  "https://edge.forgecdn.net/files/7609/948/ftb-essentials-forge-2001.2.4.jar",
+                     "sha512":  "8c06ff74bc922d4b48c4ef30245ce2d6f608219b62eb56d793419aee3db27cfd4c0f3d2c0324a9985933ac1d4e327d06bbb380cc0362b5a144e209c21269b3d6",
+                     "sha1":  "4f898578e3cc321397dbc59a0c44e2927000bd32",
+                     "size":  157732,
+                     "side":  "both",
+                     "source":  "curseforge-cdn"
+                 },
+                 {
+                     "slug":  "ftb-ranks",
+                     "file":  "ftb-ranks-forge-2001.1.7.jar",
+                     "url":  "https://edge.forgecdn.net/files/6522/73/ftb-ranks-forge-2001.1.7.jar",
+                     "sha512":  "deadd14f32e6a256cd81febaa49e377316c3d33851e584937eeb164f2e826adebeb855c83d80045b8524a4dd020f4bc9c41574cb58ed9f5961db2a1ed803658d",
+                     "sha1":  "1ef101b4c5991cc239d9b56a95500e3b404228f7",
+                     "size":  87362,
+                     "side":  "both",
+                     "source":  "curseforge-cdn"
+                 },
+                 {
+                     "slug":  "ftb-backups-2",
+                     "file":  "ftbbackups2-forge-1.20-1.0.23.jar",
+                     "url":  "https://edge.forgecdn.net/files/4834/403/ftbbackups2-forge-1.20-1.0.23.jar",
+                     "sha512":  "90243464bb9c8384af316e1462de0b71b4e6fc307c5c2b54d6c9c195da6e9d5e9d15104120b501d7520aa26ff4590663694713eed6f6acf480f221d969c12ae5",
+                     "sha1":  "4b100de40338247a3fbf4d1fd1846257c5338189",
+                     "size":  1954591,
+                     "side":  "server-only",
+                     "source":  "curseforge-cdn"
+                 },
+                 {
+                     "slug":  "polylib",
+                     "file":  "polylib-forge-2000.0.3-build.143.jar",
+                     "url":  "https://cdn.modrinth.com/data/6lvkzFFj/versions/boXcy1fH/polylib-forge-2000.0.3-build.143.jar",
+                     "sha512":  "1ffce7fff08e63002effa2b8fe4aa63e1efe2717ed062644693c084194610cd24e3001e2b81824c218380c5bd5c7bd78de99882bac35c325879c1fa1f09c5c00",
+                     "sha1":  "bf49919adc9e9109196762ff20030f823790e2db",
+                     "size":  1343694,
+                     "side":  "server-only",
+                     "source":  "modrinth"
+                 }
+             ]
+}
