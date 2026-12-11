@@ -1,6 +1,6 @@
-# Apocalypse Survival 1.20.1 Modpack (Forge 47.4.28)
+# Dundercraft 1.20.1 Modpack (Forge 47.4.28)
 
-Common GitHub source of truth for the Minecraft **1.20.1 Forge (47.4.28)** modpack — designed to sync automatically to an **Oracle server** and install cleanly in **PrismLauncher**.
+Common GitHub source of truth for the Minecraft **1.20.1 Forge (47.4.28)** modpack **Dundercraft** — designed to sync automatically to an **Oracle server** and install cleanly in **PrismLauncher**.
 
 **Mods in pack:** 104 (see [Mod list](#mod-list) below).
 
@@ -9,7 +9,7 @@ Common GitHub source of truth for the Minecraft **1.20.1 Forge (47.4.28)** modpa
 Run on your Oracle Linux / Ubuntu VM:
 
 ```bash
-git clone https://github.com/tjmeltesen/apocalypse-1.20.1-modpack.git ~/apocalypse-mc-repo
+git clone https://github.com/tjmeltesen/Dundercraft-1.20.1-modpack.git ~/apocalypse-mc-repo
 cd ~/apocalypse-mc-repo
 bash server/install-oracle.sh ~/apocalypse-server
 ```
@@ -30,14 +30,14 @@ To update mods later after editing `mods-manifest.json` on GitHub:
 ## 2. PrismLauncher Client Install
 
 ### Option A: One-Command PowerShell Auto-Sync (Recommended)
-Creates or updates the `Apocalypse-1.20.1` instance in PrismLauncher (`%APPDATA%\PrismLauncher\instances\Apocalypse-1.20.1`) and installs Temurin 17 + all client mods + `config/`:
+Creates or updates the `Dundercraft-1.20.1` instance in PrismLauncher (`%APPDATA%\PrismLauncher\instances\Dundercraft-1.20.1`) and installs Temurin 17 + all client mods + `config/`:
 
 ```powershell
-irm https://raw.githubusercontent.com/tjmeltesen/apocalypse-1.20.1-modpack/main/client/install-prism.ps1 | iex
+irm https://raw.githubusercontent.com/tjmeltesen/Dundercraft-1.20.1-modpack/main/client/install-prism.ps1 | iex
 ```
 
 ### Option B: Import `.mrpack` in PrismLauncher
-Download `Apocalypse-Survival-1.20.1.mrpack` from the [Releases](../../releases) page and drag-and-drop it into PrismLauncher (**Add Instance → Import**).
+Download `Dundercraft-1.20.1.mrpack` from the [Releases](../../releases) page and drag-and-drop it into PrismLauncher (**Add Instance → Import**).
 
 ## Shaders (Iris → Oculus on Forge)
 

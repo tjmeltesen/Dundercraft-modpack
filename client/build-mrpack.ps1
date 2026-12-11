@@ -21,7 +21,7 @@ foreach ($m in $manifest.mods) {
       fileSize = [int64]$m.size
     }
   } elseif ($m.side -ne 'server-only') {
-    $localJar = "$env:APPDATA\PrismLauncher\instances\Apocalypse-1.20.1\minecraft\mods\$($m.file)"
+    $localJar = "$env:APPDATA\PrismLauncher\instances\Dundercraft-1.20.1\minecraft\mods\$($m.file)"
     if (Test-Path $localJar) {
       Copy-Item $localJar "$workDir\overrides\mods\$($m.file)" -Force
     } else {
@@ -48,7 +48,7 @@ $index = [pscustomobject]@{
 }
 $index | ConvertTo-Json -Depth 6 | Set-Content (Join-Path $workDir 'modrinth.index.json') -Encoding UTF8
 
-$outPack = Join-Path $repoRoot 'Apocalypse-Survival-1.20.1.mrpack'
+$outPack = Join-Path $repoRoot 'Dundercraft-1.20.1.mrpack'
 $tmpZip = Join-Path $repoRoot 'tmp\pack.zip'
 if (Test-Path $outPack) { Remove-Item $outPack -Force }
 if (Test-Path $tmpZip) { Remove-Item $tmpZip -Force }

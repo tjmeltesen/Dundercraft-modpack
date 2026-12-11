@@ -3,7 +3,7 @@ $ProgressPreference = 'SilentlyContinue'
 
 $RepoRaw = 'https://raw.githubusercontent.com/tjmeltesen/apocalypse-1.20.1-modpack/main'
 $PrismDir = if ($env:PRISM_DATA_DIR) { $env:PRISM_DATA_DIR } else { "$env:APPDATA\PrismLauncher" }
-$InstName = 'Apocalypse-1.20.1'
+$InstName$InstName = 'Dundercraft-1.20.1'
 $InstDir = Join-Path $PrismDir "instances\$InstName"
 $McDir = Join-Path $InstDir 'minecraft'
 $ModsDir = Join-Path $McDir 'mods'
@@ -51,7 +51,7 @@ $javaFwd = ($JavaDir -replace '\\', '/') + '/bin/javaw.exe'
 [General]
 ConfigVersion=1.2
 InstanceType=OneSix
-name=Apocalypse Survival 1.20.1
+name=Dundercraft 1.20.1
 AutomaticJava=false
 OverrideJavaLocation=true
 JavaPath=$javaFwd
@@ -88,7 +88,7 @@ foreach ($entry in $wanted.GetEnumerator()) {
   if (-not $ok) {
     Write-Output "Downloading [$($m.side)]: $fname"
     Invoke-WebRequest -Uri $m.url -OutFile $dest -UseBasicParsing -TimeoutSec 300 -MaximumRedirection 8 -Headers @{
-      'User-Agent' = 'Mozilla/5.0 (compatible; apocalypse-prism-install/1.0)'
+      'User-Agent' = 'Mozilla/5.0 (compatible; dundercraft-prism-install/1.0)'
       'Accept' = '*/*'
     }
     if ($m.sha512) {
