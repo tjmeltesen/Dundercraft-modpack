@@ -983,6 +983,66 @@
                      "size":  399214,
                      "side":  "both",
                      "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "yungs-api",
+                     "file":  "YungsApi-1.20-Forge-4.0.6.jar",
+                     "url":  "https://cdn.modrinth.com/data/Ua7DFN59/versions/PJOYAmAs/YungsApi-1.20-Forge-4.0.6.jar",
+                     "sha512":  "7d83d94a90e55a712f6508485c044ff202916e9b9b9166b75177cb8f2eb919543bbbe1547d11c41cfd4763820f934235f47c0b26dd9e89bc1030954afa9fb889",
+                     "sha1":  "af584b690f5646c6032002b58abc4591beed3833",
+                     "size":  370524,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "yungs-better-dungeons",
+                     "file":  "YungsBetterDungeons-1.20-Forge-4.0.4.jar",
+                     "url":  "https://cdn.modrinth.com/data/o1C1Dkj5/versions/kPiQ6v4q/YungsBetterDungeons-1.20-Forge-4.0.4.jar",
+                     "sha512":  "56bd11a7aca3bacb908381a668af8f5b574c5557c21370ace783d637c949802187110a4f5dc26afae4d9af74cdf64cee81d59fac3513a9bec3f921193fc938b8",
+                     "sha1":  "67a9e1c2ff126ab54cea8e0709d178915243039e",
+                     "size":  792381,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "yungs-better-nether-fortresses",
+                     "file":  "YungsBetterNetherFortresses-1.20-Forge-2.0.6.jar",
+                     "url":  "https://cdn.modrinth.com/data/Z2mXHnxP/versions/2nUEz0zq/YungsBetterNetherFortresses-1.20-Forge-2.0.6.jar",
+                     "sha512":  "bceefeaf84dffd7386a61118d6b1c6c2107e17e7a8f4340eff2c1f0234dba0e6d8f43903521d5a70334362ab6e4069788e5b29cf42d8ee9cd4f2a98feb64112b",
+                     "sha1":  "889cd16a93764d1d6af2e2dda5bbc286a2683e7a",
+                     "size":  619255,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "yungs-better-strongholds",
+                     "file":  "YungsBetterStrongholds-1.20-Forge-4.0.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/kidLKymU/versions/rwiShgsc/YungsBetterStrongholds-1.20-Forge-4.0.3.jar",
+                     "sha512":  "7fbb51f761ca1a514ce95e9967bcc93c09766a8929f19029390d46b18d7e876c4354d11350a5f8410dc28e485680f4eaf1019e4bd074cff34e8cfc5b232480d4",
+                     "sha1":  "3730238c56edca4bb5b2238e1314aec572ced385",
+                     "size":  473564,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "yungs-better-mineshafts",
+                     "file":  "YungsBetterMineshafts-1.20-Forge-4.0.4.jar",
+                     "url":  "https://cdn.modrinth.com/data/HjmxVlSr/versions/kVO57zxB/YungsBetterMineshafts-1.20-Forge-4.0.4.jar",
+                     "sha512":  "1e8237e0fc4dd7e00a3ad30c5c02a82eeed63aed4544310cfdee863ac95b626874773f599779b985e6e460869804c036e1336c2720fbb34a3b09445434c063c8",
+                     "sha1":  "e2cbc574807a994bb9610184eb4bbfe29a6c0774",
+                     "size":  492998,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "the-lost-cities",
+                     "file":  "lostcities-1.20-7.5.10.jar",
+                     "url":  "https://cdn.modrinth.com/data/8VDCUS3b/versions/uCXKEQFe/lostcities-1.20-7.5.10.jar",
+                     "sha512":  "e2c0560122fa099a04538bd325255846cbb1fb7a346557867d3c5bac7efd5bbb67e5625c0cb89d8e29c2c1c57e9fb8ef33bb4d835c9d4a12e9169064993734ea",
+                     "sha1":  "1cdffc11fe49e828b644276547caaaa060bcf054",
+                     "size":  1553056,
+                     "side":  "both",
+                     "source":  "modrinth"
                  }
              ]
 }

@@ -2,7 +2,7 @@
 
 Common GitHub source of truth for the Minecraft **1.20.1 Forge (47.4.28)** modpack — designed to sync automatically to an **Oracle server** and install cleanly in **PrismLauncher**.
 
-**Mods in pack:** 98 (see [Mod list](#mod-list) below).
+**Mods in pack:** 104 (see [Mod list](#mod-list) below).
 
 ## 1. Oracle Server Setup (Auto-Download from GitHub)
 
@@ -90,6 +90,15 @@ Source of truth for files/hashes is [`mods-manifest.json`](mods-manifest.json). 
 - **CERBON's API** (`cerbons-api`, client + server) — A library mod for CERBON's Minecraft Mods
 - **Mowzie's Mobs** (`mowzies-mobs`, client + server) — Mowzie's Mobs adds a variety of fictional creatures to Minecraft, priding itself in unique AI, rich atmosphere, and fluid animations. Prove your might against new bosses and enemies and claim their magical abilities...
 - **AttributeFix** (`attributefix`, client + server) — Removes arbitrary limits on Minecraft's attribute system. Fixes MANY mods!
+
+### Structures (YUNG & Lost Cities)
+
+- **YUNG's API** (`yungs-api`, client + server) — Library mod for YUNG's mods.
+- **YUNG's Better Dungeons** (`yungs-better-dungeons`, client + server) — A complete redesign of Minecraft's dungeons!
+- **YUNG's Better Nether Fortresses** (`yungs-better-nether-fortresses`, client + server) — A complete redesign of Minecraft's Nether fortresses!
+- **YUNG's Better Strongholds** (`yungs-better-strongholds`, client + server) — A complete redesign of Minecraft's strongholds!
+- **YUNG's Better Mineshafts** (`yungs-better-mineshafts`, client + server) — A long-awaited and much-needed abandoned mineshaft overhaul!
+- **The Lost Cities** (`the-lost-cities`, client + server) — Allows the player to play in an old abandoned city instead of the normal overworld
 
 ### Magic & Melee
 
