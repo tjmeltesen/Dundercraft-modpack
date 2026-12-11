@@ -25,6 +25,10 @@ To update mods later after editing `mods-manifest.json` on GitHub:
 ~/apocalypse-server/update.sh
 ```
 
+## Shaders (Iris → Oculus on Forge)
+
+Iris is Fabric-only. This pack ships **Oculus** (Iris Forge port) + **Embeddium** as **client-only** mods. Install any Iris-compatible shader pack in Prism (esourcepacks / shaderpacks UI).
+
 ## 2. PrismLauncher Client Install
 
 ### Option A: One-Command PowerShell Auto-Sync (Recommended)
@@ -36,3 +40,4 @@ irm https://raw.githubusercontent.com/tjmeltesen/apocalypse-1.20.1-modpack/main/
 
 ### Option B: Import `.mrpack` in PrismLauncher
 Download `Apocalypse-Survival-1.20.1.mrpack` from the [Releases](../../releases) page and drag-and-drop it into PrismLauncher (**Add Instance → Import**).
+

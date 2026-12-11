@@ -1,4 +1,4 @@
-﻿{
+{
     "name":  "Apocalypse Survival 1.20.1",
     "minecraft":  "1.20.1",
     "loader":  "forge",
@@ -472,6 +472,26 @@
                      "sha1":  "417fb6ce8f52abf40bd9d0390371790f9576f8ba",
                      "size":  123034,
                      "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "embeddium",
+                     "file":  "embeddium-0.3.31+mc1.20.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/sk9rgfiA/versions/UTbfe5d1/embeddium-0.3.31%2Bmc1.20.1.jar",
+                     "sha512":  "ffbf2da4685260a4d5c14c621708bd20722563f084f042d3dfb0a7b87f048e39299648c854a93939129da0d23a15a91ec628560d601e76074b08e275f6e132e9",
+                     "sha1":  "bb2fa8f3e493af16af9160d049f96c614a1faf2f",
+                     "size":  1320675,
+                     "side":  "client-only",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "oculus",
+                     "file":  "oculus-mc1.20.1-1.8.0.jar",
+                     "url":  "https://cdn.modrinth.com/data/GchcoXML/versions/iQ1SwGc3/oculus-mc1.20.1-1.8.0.jar",
+                     "sha512":  "1bb4ac77400d6684347988ed298a692c2cb15cf7923693607eb8739b171a20fef7412259e9e157111d9ce21779badab386029956f7d2283a9e611722a373e9d5",
+                     "sha1":  "984f774e71790deaec674c7587bd24e0711871b2",
+                     "size":  2851119,
+                     "side":  "client-only",
                      "source":  "modrinth"
                  },
                  {
