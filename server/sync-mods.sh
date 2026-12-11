@@ -5,7 +5,7 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SERVER_DIR="${1:-$HOME/apocalypse-server}"
 MANIFEST="$REPO_DIR/mods-manifest.json"
 
-mkdir -p "$SERVER_DIR/mods" "$SERVER_DIR/config"
+mkdir -p "$SERVER_DIR/mods" "$SERVER_DIR/config" "$SERVER_DIR/defaultconfigs"
 
 if command -v python3 >/dev/null 2>&1; then
   PY=python3
@@ -45,7 +45,7 @@ for fname, m in wanted.items():
             continue
     print(f"Downloading [{m['side']}]: {fname}")
     req = urllib.request.Request(m["url"], headers={"User-Agent": "apocalypse-modpack-sync/1.0"})
-    with urllib.request.urlopen(req, timeout=120) as r, open(dest, "wb") as out:
+    with urllib.request.urlopen(req, timeout=300) as r, open(dest, "wb") as out:
         while True:
             chunk = r.read(65536)
             if not chunk:
@@ -64,4 +64,8 @@ PYEOF
 
 if [ -d "$REPO_DIR/config" ]; then
   cp -r "$REPO_DIR/config/." "$SERVER_DIR/config/"
+fi
+
+if [ -d "$REPO_DIR/defaultconfigs" ]; then
+  cp -r "$REPO_DIR/defaultconfigs/." "$SERVER_DIR/defaultconfigs/"
 fi

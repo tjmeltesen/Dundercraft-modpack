@@ -713,6 +713,66 @@
                      "size":  1343694,
                      "side":  "server-only",
                      "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "attributefix",
+                     "file":  "AttributeFix-Forge-1.20.1-21.0.5.jar",
+                     "url":  "https://cdn.modrinth.com/data/lOOpEntO/versions/ihWybkI9/AttributeFix-Forge-1.20.1-21.0.5.jar",
+                     "sha512":  "0d631c06820257e70a9a0dafbd74fc6412c337deb0631af0e084dfdcce4405d7980e6b4d4c3cf8840cff51d32ad9fc8d9a2a69bf0a6cd9b492cdc6efc23cf9ee",
+                     "sha1":  "76d6b2d0f2a3c9842587ad20666ba419cd8c1efa",
+                     "size":  19499,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "lionfish-api",
+                     "file":  "lionfishapi-3.0.jar",
+                     "url":  "https://cdn.modrinth.com/data/FoVacERa/versions/CPftDBcY/lionfishapi-3.0.jar",
+                     "sha512":  "a7cf6c9bf27a77b45efe434a166f9c99efdb6db14e5d88ce8417c6364aea9d250a9f43627e9e0ac162e106517fccf51cebb5035852c8449fb7fb299a083770c4",
+                     "sha1":  "79d0404f87fa066480b18c844c1e0b1c5f5475f9",
+                     "size":  101931,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "cerbons-api",
+                     "file":  "CerbonsAPI-Forge-1.20.1-1.1.0.jar",
+                     "url":  "https://cdn.modrinth.com/data/GkIc6rRo/versions/XWZQbKsr/CerbonsAPI-Forge-1.20.1-1.1.0.jar",
+                     "sha512":  "757e11d6bda175025b88688becd0e70fec8f00d50ee0861537968a79f1053853c4c8845ba62bb689b8734ec7f0c8c2f1029fb1daf897152337662bbc5b47c438",
+                     "sha1":  "83cccb66e679d72345a5194e4ca520f647bc97e6",
+                     "size":  241148,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "l_enders-cataclysm",
+                     "file":  "L_Enders_Cataclysm-3.31.jar",
+                     "url":  "https://cdn.modrinth.com/data/46KJle7n/versions/C3H0azzB/L_Enders_Cataclysm-3.31.jar",
+                     "sha512":  "0dccedd79e3e555f5a38075612d91aec23e1f6ca674e7637ea88c669095b44554385abb75826dfa5a0170585c6b3c3b6d9465bed049c0186d80f75d88f45c5e8",
+                     "sha1":  "4f1165cb39521292e826b471b4808bb89f0f4f3f",
+                     "size":  73916104,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "bosses-of-mass-destruction-forge",
+                     "file":  "BOMD-Forge-1.20.1-1.1.2.jar",
+                     "url":  "https://cdn.modrinth.com/data/hFUzfDsn/versions/2Kw4xPhp/BOMD-Forge-1.20.1-1.1.2.jar",
+                     "sha512":  "f67acaec9e34ec8b580aaf69f98c05067feff996156c7ee9c2d8372f8544dad73d9fe942a5c43db687caf47c1f0c8f3d3d318e5fb0c87bfcf702242218cf81ab",
+                     "sha1":  "232eb28172423cde46e8e1f038c670a01471fa92",
+                     "size":  1753623,
+                     "side":  "both",
+                     "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "mowzies-mobs",
+                     "file":  "mowziesmobs-1.8.2.jar",
+                     "url":  "https://cdn.modrinth.com/data/BFbX9xcm/versions/acYEfsJa/mowziesmobs-1.8.2.jar",
+                     "sha512":  "c1c5f7b8cba4dbbe57f8eb7150bea94a72076ef4ae923adf7fe1147eef703e4fedc7914a12d51fb4152faccaad94c4053ce3ff21cca8905bf2da17de61db43b0",
+                     "sha1":  "25ffcd175cc03650e38e60d3cb7b3e038d9d3345",
+                     "size":  36033850,
+                     "side":  "both",
+                     "source":  "modrinth"
                  }
              ]
 }

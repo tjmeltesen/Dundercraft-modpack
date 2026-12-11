@@ -41,3 +41,7 @@ irm https://raw.githubusercontent.com/tjmeltesen/apocalypse-1.20.1-modpack/main/
 ### Option B: Import `.mrpack` in PrismLauncher
 Download `Apocalypse-Survival-1.20.1.mrpack` from the [Releases](../../releases) page and drag-and-drop it into PrismLauncher (**Add Instance → Import**).
 
+## Combat balance (v1.0.2+)
+
+- TaCZ: defaultconfigs/tacz-server.toml — DamageBaseMultiplier = 0.60, HeadShotBaseMultiplier = 1.35
+- Cataclysm: config/cataclysm-common.toml — all boss health_multiplier = 2.0 (AttributeFix lifts vanilla 1024 HP cap)
