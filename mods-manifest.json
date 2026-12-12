@@ -1194,6 +1194,116 @@
       "size": 9339,
       "side": "server-only",
       "source": "modrinth"
+    },
+    {
+      "slug": "little-structures",
+      "file": "little-structures-mc1.20.x-v2.1.jar",
+      "url": "https://cdn.modrinth.com/data/oi0lZhzZ/versions/35iin8Ap/little-structures-mc1.20.x-v2.1.jar",
+      "sha512": "7b64fceb2b432a16899e8f557d55754f3f0ddaac0c1141346b21ac767f9d9579de63ca921886bc845b135986069baa11aef3cf0f9f11408272e53bc813295154",
+      "sha1": "3c3f9e384e05031abf643b00b3a1828e2fc82aab",
+      "size": 159988,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "strayed-fates-forsaken",
+      "file": "strayed-fates-forsaken-v1.1.3.2.jar",
+      "url": "https://cdn.modrinth.com/data/3GGOgUqD/versions/XScJRlAB/strayed-fates-forsaken-v1.1.3.2.jar",
+      "sha512": "4cac71852362aa1809241bde91379a4fd5f7a93e839c32d9171761dacb72fee4308514ef9cdef06661f052cfd29c0647957ee7069ff0be0638911ef708861ff9",
+      "sha1": "87d40513a2b39ceb0a8654f9ff1a2d7d305f3eee",
+      "size": 2455372,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "abandoned-structures",
+      "file": "abandoned-structures-1.1.0.jar",
+      "url": "https://cdn.modrinth.com/data/9gMMPjoQ/versions/GKI242EY/abandoned-structures-1.1.0.jar",
+      "sha512": "57baa5503a44f36b2c4a743fc80e56470034627309adf9f0796665d9bb3f4d3c2fc562315cfa9a2234289150efcf1398c4c8a8bbfcdc43a4a6021d7deb78bd1b",
+      "sha1": "4bd25d857a195ffe0ea53fd461d7b99e1115e679",
+      "size": 208700,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "hopo-better-ruined-portals",
+      "file": "HopoBetterRuinedPortals-1.20-1.20.2-1.3.7c.jar",
+      "url": "https://cdn.modrinth.com/data/hIpLSyga/versions/qblrYEEZ/HopoBetterRuinedPortals-%5B1.20-1.20.2%5D-1.3.7c.jar",
+      "sha512": "37b7ef1d8b8d6694f473889f181ab8e3574cc8a809ccffa68301e2a81a5476a7b604844652e6a6d24353e4388d956863d9b35d87216148e5be18835650e0bb31",
+      "sha1": "73fc57472fea0195c55401f87cfff92b9a899f21",
+      "size": 350519,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "hopo-better-underwater-ruins",
+      "file": "HopoBetterUnderwaterRuins-1.20.1-1.20.4-1.1.5b.jar",
+      "url": "https://cdn.modrinth.com/data/BuWCQzqf/versions/jMf9oQgH/HopoBetterUnderwaterRuins-%5B1.20.1-1.20.4%5D-1.1.5b.jar",
+      "sha512": "bddb2f89e86a552674608c1b389e4d54d971451cf33f7673e31859920aa340fa3de518939cca06c4b60528015c9bb2841bc1634f695a5efdb7264882f7f86e66",
+      "sha1": "ef2a3bf07d771480bd3b0010bd8a20728919cd1c",
+      "size": 630641,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "yungs-better-desert-temples",
+      "file": "YungsBetterDesertTemples-1.20-Forge-3.0.3.jar",
+      "url": "https://cdn.modrinth.com/data/XNlO7sBv/versions/lRK2ZA9U/YungsBetterDesertTemples-1.20-Forge-3.0.3.jar",
+      "sha512": "30ce20533c9a2cc11608120dd7d5fb0f9b48e11873eb1a653d2d88022d351f2c25b316b63df0dbc693de598e0f1c768a36865e0759dbab23e2f2e36a3918470a",
+      "sha1": "31b386b2dbaa4933e0a10ccdfb25f56da16931a6",
+      "size": 918012,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "yungs-better-ocean-monuments",
+      "file": "YungsBetterOceanMonuments-1.20-Forge-3.0.4.jar",
+      "url": "https://cdn.modrinth.com/data/3dT9sgt4/versions/SN4iZ7wf/YungsBetterOceanMonuments-1.20-Forge-3.0.4.jar",
+      "sha512": "2c67db8caf355f2e3b4a6f2b99c64abfa3b084163b38e18aba7f8ad0fb297fab3bfa7a61cd6bff5391fdaad185ed8233f22080a2cd35f1428d2d04dbfdf10a1d",
+      "sha1": "d8e74ed19903752a97ed0e1d2b1a8bf378bc252f",
+      "size": 1033262,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "yungs-better-witch-huts",
+      "file": "YungsBetterWitchHuts-1.20-Forge-3.0.3.jar",
+      "url": "https://cdn.modrinth.com/data/t5FRdP87/versions/mwlYB7rq/YungsBetterWitchHuts-1.20-Forge-3.0.3.jar",
+      "sha512": "c17d5b07ecf44aa4539bd7af37882a63ab73ec10dd2c9675ed715e7c1f0ee73ee9d9c32bfddfb67f8f3c6f8b753cb965119e31e64926ea6d50ef33f881fc61f1",
+      "sha1": "71fee574f920c6b05004f100ba07e9b8d5844169",
+      "size": 179190,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "yungs-better-jungle-temples",
+      "file": "YungsBetterJungleTemples-1.20-Forge-2.0.5.jar",
+      "url": "https://cdn.modrinth.com/data/z9Ve58Ih/versions/CXQc6EnZ/YungsBetterJungleTemples-1.20-Forge-2.0.5.jar",
+      "sha512": "433d84ca6a8f223376bc8e30c7ca2407294876c2fe8ef51fec9f12358b5b4f84c76031abba74a256eec12146817690224b141668890ebba99decd411d6b37b9c",
+      "sha1": "0b3c8556983895fea980247bb4d437ca535e7259",
+      "size": 806652,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "yungs-bridges",
+      "file": "YungsBridges-1.20-Forge-4.0.3.jar",
+      "url": "https://cdn.modrinth.com/data/Ht4BfYp6/versions/KgO1gfM2/YungsBridges-1.20-Forge-4.0.3.jar",
+      "sha512": "2705fbaeb62115c5604719d68756f723a974ea9a62a4194771ebbea877ee715de72cefe3b01ec0d318d4d6fe2e9de87e6a7122ef21ee54d48153e84cb7bae0c6",
+      "sha1": "88467fe87b95e6cf7a432822033cf74dd8586254",
+      "size": 136236,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "yungs-extras",
+      "file": "YungsExtras-1.20-Forge-4.0.3.jar",
+      "url": "https://cdn.modrinth.com/data/ZYgyPyfq/versions/h4m8J7w8/YungsExtras-1.20-Forge-4.0.3.jar",
+      "sha512": "2c70e8e2c8e6161139bd19d302e225f7c12dc44f9cbdd63f4a548645fe923eb16de930abe2d2f8a89bee99f31d77798b7352bbd33f3642560cad18d86d372d4f",
+      "sha1": "4b2e632353a95c16a080c2e64c426480a139fbd6",
+      "size": 200341,
+      "side": "both",
+      "source": "modrinth"
     }
   ],
   "resourcepacks": [

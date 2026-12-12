@@ -101,6 +101,17 @@ Source of truth for files/hashes is [`mods-manifest.json`](mods-manifest.json). 
 - **YUNG's Better Nether Fortresses** (`yungs-better-nether-fortresses`, client + server) — A complete redesign of Minecraft's Nether fortresses!
 - **YUNG's Better Strongholds** (`yungs-better-strongholds`, client + server) — A complete redesign of Minecraft's strongholds!
 - **YUNG's Better Mineshafts** (`yungs-better-mineshafts`, client + server) — A long-awaited and much-needed abandoned mineshaft overhaul!
+- **Little Structures** (`little-structures`, client + server) — 30+ small atmospheric vanilla-friendly ruins & camps
+- **STRAYED FATES: Forsaken** (`strayed-fates-forsaken`, client + server) — Overgrown/abandoned watchtowers, cabins, and ruins
+- **Abandoned structures** (`abandoned-structures`, client + server) — Small abandoned houses and ruins
+- **Hopo Better Ruined Portals** (`hopo-better-ruined-portals`, client + server) — Overhauled ruined portals
+- **Hopo Better Underwater Ruins** (`hopo-better-underwater-ruins`, client + server) — Overhauled ocean ruins
+- **YUNG's Better Desert Temples** (`yungs-better-desert-temples`, client + server) — Overhauled desert temples
+- **YUNG's Better Ocean Monuments** (`yungs-better-ocean-monuments`, client + server) — Overhauled ocean monuments
+- **YUNG's Better Witch Huts** (`yungs-better-witch-huts`, client + server) — Overhauled swamp witch huts
+- **YUNG's Better Jungle Temples** (`yungs-better-jungle-temples`, client + server) — Overhauled jungle temples
+- **YUNG's Bridges** (`yungs-bridges`, client + server) — Naturally generated bridges
+- **YUNG's Extras** (`yungs-extras`, client + server) — Extra vanilla+ structures and desert wells/features
 - **The Lost City** (`the-lost-city` + `berezka-library`, client + server) — Compact abandoned towns/roads (Berezka). McJty Lost Cities removed.
 
 ### Magic & Melee
