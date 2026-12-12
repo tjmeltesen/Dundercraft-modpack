@@ -77,7 +77,7 @@
         {
           "id": 53,
           "name": "Find Recipes and Uses",
-          "desc": "§lLook up a Torch§r\nClose the book, open your inventory (E) and search Torch in the JEI panel. Hover the result. Press R for recipes or U for uses.\n\nFor another quest, hover its task item to read the name, then search in JEI. Ctrl+O shows or hides the JEI panel. Try @firstaid to browse First Aid. Later-tier items appear after their milestone. Check the task once you can find a recipe.",
+          "desc": "§lLook up a Torch§r\nClose the book, open your inventory (E) and search Torch in the JEI panel. Hover the result. Press R for recipes or U for uses.\n\nFor another quest, hover its task item to read the name, then search in JEI. Ctrl+O shows or hides the JEI panel. Check the task once you can find a recipe.",
           "icon": {"reg": "minecraft:item", "id": "minecraft:crafting_table", "count": 1},
           "main": false,
           "auto_claim": false,
@@ -98,7 +98,7 @@
         {
           "id": 54,
           "name": "Follow the Tier Milestones",
-          "desc": "§lGo to Tier 1: Survival§r\nFind Unlock Firearms on the map. Use Zoom To Fit if you cannot see the whole map. Unlock Firearms, Unlock Industry and Unlock Digital Storage mark the next three tiers in order.\n\nEach milestone grants a stage reward as guidance. Item locks are off — higher-tier mods are usable anytime. Check off this step once you find the first milestone.",
+          "desc": "§lGo to Tier 1: Survival§r\nFind Unlock Firearms on the map. Use Zoom To Fit if you cannot see the whole map. Unlock Firearms, Unlock Industry and Unlock Digital Storage mark the next three tiers in order.\n\nItem locks are off — higher-tier mods are usable anytime. Check off this step once you find the first milestone.",
           "icon": {"reg": "minecraft:item", "id": "minecraft:compass", "count": 1},
           "main": false,
           "auto_claim": false,
@@ -143,7 +143,7 @@
     {
       "id": 1,
       "name": "Tier 1: Survival",
-      "desc": "Prepare for the horde and unlock firearms. First Aid, villages and magic are available from the start.",
+      "desc": "Prepare for the horde and unlock firearms. Villages and magic are available from the start.",
       "icon": {"reg": "minecraft:item", "id": "minecraft:shield", "count": 1},
       "quests": [
         {
@@ -262,7 +262,7 @@
                 "targetData": {},
                 "targetType": {"reg": "minecraft:entity", "count": 10, "id": "undeadnights:horde_zombie"},
                 "damageType": "",
-                "subtypes": true
+                "subtypes": false
               },
               "id": 0,
               "type": "bq_standard:hunt"
@@ -339,7 +339,7 @@
         {
           "id": 5,
           "name": "Unlock Firearms",
-          "desc": "Finish Pack and Upgrade, Stockpile Iron and Copper, and Hold Off the Horde. Carry the listed supplies to unlock Tier 2: Firearms. The milestone grants the stage automatically.",
+          "desc": "Finish Pack and Upgrade, Stockpile Iron and Copper, and Hold Off the Horde. Carry the listed supplies to complete Tier 1 and move on to Tier 2: Firearms.",
           "icon": {"reg": "minecraft:item", "id": "minecraft:iron_block", "count": 1},
           "main": true,
           "auto_claim": true,
@@ -368,18 +368,6 @@
             }
           ],
           "rewards": [
-            {
-              "data": {
-                "hideBlockIcon": false,
-                "asScript": false,
-                "description": "Grants stage_tier2_firearms",
-                "viaPlayer": false,
-                "title": "Unlock Tier 2: Firearms",
-                "command": "decstages add VAR_NAME stage_tier2_firearms"
-              },
-              "id": 0,
-              "type": "bq_standard:command"
-            },
             {
               "data": {
                 "amount": 5,
@@ -415,64 +403,6 @@
                   {"reg": "minecraft:item", "id": "minecraft:crossbow", "count": 1},
                   {"reg": "minecraft:item", "id": "minecraft:arrow", "count": 16},
                   {"reg": "minecraft:item", "id": "minecraft:cobblestone", "count": 16}
-                ]
-              }
-            }
-          ],
-          "rewards": []
-        },
-        {
-          "id": 56,
-          "name": "Carry Plasters",
-          "desc": "Make two Plasters. Each uses two string above two wool in a crafting grid. Right-click with a plaster to choose an injured body part. Treat your head or torso promptly and keep a spare in your hotbar.",
-          "icon": {"reg": "minecraft:item", "id": "firstaid:plaster", "count": 1},
-          "main": false,
-          "auto_claim": false,
-          "reqs": [
-            52
-          ],
-          "x": -120,
-          "y": 88,
-          "tasks": [
-            {
-              "id": 0,
-              "type": "bq_standard:retrieval",
-              "data": {
-                "consume": false,
-                "autoConsume": false,
-                "ignoreNBT": true,
-                "partialMatch": true,
-                "requiredItems": [
-                  {"reg": "minecraft:item", "id": "firstaid:plaster", "count": 2}
-                ]
-              }
-            }
-          ],
-          "rewards": []
-        },
-        {
-          "id": 57,
-          "name": "Pack Bandages",
-          "desc": "Make two Bandages. In a crafting table, put three wool across the middle row and string in all four corners. Right-click with a bandage to select an injured part. The pack also allows slow natural healing and partial recovery from sleep.",
-          "icon": {"reg": "minecraft:item", "id": "firstaid:bandage", "count": 1},
-          "main": false,
-          "auto_claim": false,
-          "reqs": [
-            56
-          ],
-          "x": -120,
-          "y": 146,
-          "tasks": [
-            {
-              "id": 0,
-              "type": "bq_standard:retrieval",
-              "data": {
-                "consume": false,
-                "autoConsume": false,
-                "ignoreNBT": true,
-                "partialMatch": true,
-                "requiredItems": [
-                  {"reg": "minecraft:item", "id": "firstaid:bandage", "count": 2}
                 ]
               }
             }
@@ -801,18 +731,6 @@
             }
           ],
           "rewards": [
-            {
-              "data": {
-                "hideBlockIcon": false,
-                "asScript": false,
-                "description": "Grants stage_tier3_industry",
-                "viaPlayer": false,
-                "title": "Unlock Tier 3: Industry",
-                "command": "decstages add VAR_NAME stage_tier3_industry"
-              },
-              "id": 0,
-              "type": "bq_standard:command"
-            },
             {
               "data": {
                 "rewards": [
@@ -1243,18 +1161,6 @@
             }
           ],
           "rewards": [
-            {
-              "data": {
-                "hideBlockIcon": false,
-                "asScript": false,
-                "description": "Grants stage_tier4_ae2",
-                "viaPlayer": false,
-                "title": "Unlock Tier 4: AE2",
-                "command": "decstages add VAR_NAME stage_tier4_ae2"
-              },
-              "id": 0,
-              "type": "bq_standard:command"
-            },
             {
               "data": {
                 "amount": 10,
@@ -2217,7 +2123,7 @@
                 "targetData": {},
                 "targetType": {"reg": "minecraft:entity", "count": 1, "id": "mowziesmobs:ferrous_wroughtnaut"},
                 "damageType": "",
-                "subtypes": true
+                "subtypes": false
               },
               "id": 0,
               "type": "bq_standard:hunt"
@@ -2250,7 +2156,7 @@
                 "targetData": {},
                 "targetType": {"reg": "minecraft:entity", "count": 1, "id": "mowziesmobs:frostmaw"},
                 "damageType": "",
-                "subtypes": true
+                "subtypes": false
               },
               "id": 0,
               "type": "bq_standard:hunt"
@@ -2283,7 +2189,7 @@
                 "targetData": {},
                 "targetType": {"reg": "minecraft:entity", "count": 1, "id": "mowziesmobs:umvuthi"},
                 "damageType": "",
-                "subtypes": true
+                "subtypes": false
               },
               "id": 0,
               "type": "bq_standard:hunt"
@@ -2337,7 +2243,7 @@
                 "targetData": {},
                 "targetType": {"reg": "minecraft:entity", "count": 1, "id": "cataclysm:netherite_monstrosity"},
                 "damageType": "",
-                "subtypes": true
+                "subtypes": false
               },
               "id": 1,
               "type": "bq_standard:hunt"
@@ -2392,7 +2298,7 @@
                 "targetData": {},
                 "targetType": {"reg": "minecraft:entity", "count": 1, "id": "cataclysm:ignis"},
                 "damageType": "",
-                "subtypes": true
+                "subtypes": false
               },
               "id": 1,
               "type": "bq_standard:hunt"
@@ -2447,7 +2353,7 @@
                 "targetData": {},
                 "targetType": {"reg": "minecraft:entity", "count": 1, "id": "cataclysm:the_harbinger"},
                 "damageType": "",
-                "subtypes": true
+                "subtypes": false
               },
               "id": 1,
               "type": "bq_standard:hunt"
@@ -2493,7 +2399,7 @@
                 "targetData": {},
                 "targetType": {"reg": "minecraft:entity", "count": 1, "id": "cataclysm:ender_guardian"},
                 "damageType": "",
-                "subtypes": true
+                "subtypes": false
               },
               "id": 1,
               "type": "bq_standard:hunt"
@@ -2539,7 +2445,7 @@
                 "targetData": {},
                 "targetType": {"reg": "minecraft:entity", "count": 1, "id": "cataclysm:the_leviathan"},
                 "damageType": "",
-                "subtypes": true
+                "subtypes": false
               },
               "id": 1,
               "type": "bq_standard:hunt"
@@ -2585,7 +2491,7 @@
                 "targetData": {},
                 "targetType": {"reg": "minecraft:entity", "count": 1, "id": "cataclysm:ancient_remnant"},
                 "damageType": "",
-                "subtypes": true
+                "subtypes": false
               },
               "id": 1,
               "type": "bq_standard:hunt"
@@ -2631,7 +2537,7 @@
                 "targetData": {},
                 "targetType": {"reg": "minecraft:entity", "count": 1, "id": "cataclysm:maledictus"},
                 "damageType": "",
-                "subtypes": true
+                "subtypes": false
               },
               "id": 1,
               "type": "bq_standard:hunt"
@@ -2694,7 +2600,7 @@
                 "targetData": {},
                 "targetType": {"reg": "minecraft:entity", "count": 1, "id": "bosses_of_mass_destruction:lich"},
                 "damageType": "",
-                "subtypes": true
+                "subtypes": false
               },
               "id": 1,
               "type": "bq_standard:hunt"
@@ -2727,7 +2633,7 @@
                 "targetData": {},
                 "targetType": {"reg": "minecraft:entity", "count": 1, "id": "bosses_of_mass_destruction:void_blossom"},
                 "damageType": "",
-                "subtypes": true
+                "subtypes": false
               },
               "id": 0,
               "type": "bq_standard:hunt"
@@ -2760,7 +2666,7 @@
                 "targetData": {},
                 "targetType": {"reg": "minecraft:entity", "count": 1, "id": "bosses_of_mass_destruction:gauntlet"},
                 "damageType": "",
-                "subtypes": true
+                "subtypes": false
               },
               "id": 0,
               "type": "bq_standard:hunt"
@@ -2793,7 +2699,7 @@
                 "targetData": {},
                 "targetType": {"reg": "minecraft:entity", "count": 1, "id": "bosses_of_mass_destruction:obsidilith"},
                 "damageType": "",
-                "subtypes": true
+                "subtypes": false
               },
               "id": 0,
               "type": "bq_standard:hunt"

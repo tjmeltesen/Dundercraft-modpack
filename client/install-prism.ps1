@@ -104,9 +104,30 @@ foreach ($entry in $wanted.GetEnumerator()) {
   }
 }
 
-# 5. Copy configs if running from local repo clone
-if ($repoRoot -and (Test-Path (Join-Path $repoRoot 'config'))) {
-  Copy-Item -Path (Join-Path $repoRoot 'config\*') -Destination $ConfigDir -Recurse -Force
+# 5. Copy configs if running from local repo clone (and prune stale pack configs)
+$srcConfigDir = if ($repoRoot) { Join-Path $repoRoot 'config' } else { $null }
+if ($srcConfigDir -and (Test-Path $srcConfigDir)) {
+  foreach ($legacy in @('decursio_stages', 'firstaid-common.toml')) {
+    $legacyPath = Join-Path $ConfigDir $legacy
+    if (Test-Path $legacyPath) { Remove-Item $legacyPath -Recurse -Force }
+  }
+  $currentConfigs = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
+  $srcPrefix = (Resolve-Path $srcConfigDir).Path.TrimEnd('\') + '\'
+  Get-ChildItem $srcConfigDir -Recurse -File | ForEach-Object {
+    [void]$currentConfigs.Add($_.FullName.Substring($srcPrefix.Length))
+  }
+  $configManifest = Join-Path $McDir '.dundercraft-synced-configs.txt'
+  if (Test-Path $configManifest) {
+    Get-Content $configManifest | Where-Object { $_ -and -not $currentConfigs.Contains($_) } | ForEach-Object {
+      $stale = Join-Path $ConfigDir $_
+      if (Test-Path $stale -PathType Leaf) {
+        Write-Output "Removing stale config: $_"
+        Remove-Item $stale -Force
+      }
+    }
+  }
+  Copy-Item -Path (Join-Path $srcConfigDir '*') -Destination $ConfigDir -Recurse -Force
+  ($currentConfigs | Sort-Object) | Set-Content $configManifest -Encoding UTF8
 }
 
 # 6. Sync required resource packs and enable the merged pack
