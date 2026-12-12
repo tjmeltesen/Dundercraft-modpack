@@ -9,7 +9,7 @@ Common GitHub source of truth for the Minecraft **1.20.1 Forge (47.4.28)** modpa
 Run on your Oracle Linux / Ubuntu VM:
 
 ```bash
-git clone https://github.com/tjmeltesen/Dundercraft-1.20.1-modpack.git ~/apocalypse-mc-repo
+git clone https://github.com/tjmeltesen/Dundercraft-modpack.git ~/apocalypse-mc-repo
 cd ~/apocalypse-mc-repo
 bash server/install-oracle.sh ~/apocalypse-server
 ```
@@ -33,7 +33,7 @@ To update mods later after editing `mods-manifest.json` on GitHub:
 Creates or updates the `Dundercraft-1.20.1` instance in PrismLauncher (`%APPDATA%\PrismLauncher\instances\Dundercraft-1.20.1`) and installs Temurin 17 + all client mods + `config/`:
 
 ```powershell
-irm https://raw.githubusercontent.com/tjmeltesen/Dundercraft-1.20.1-modpack/main/client/install-prism.ps1 | iex
+irm https://raw.githubusercontent.com/tjmeltesen/Dundercraft-modpack/main/client/install-prism.ps1 | iex
 ```
 
 ### Option B: Import `.mrpack` in PrismLauncher

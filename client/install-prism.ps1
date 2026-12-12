@@ -1,7 +1,7 @@
 ﻿$ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 
-$RepoRaw = 'https://raw.githubusercontent.com/tjmeltesen/apocalypse-1.20.1-modpack/main'
+$RepoRaw = 'https://raw.githubusercontent.com/tjmeltesen/Dundercraft-modpack/main'
 $PrismDir = if ($env:PRISM_DATA_DIR) { $env:PRISM_DATA_DIR } else { "$env:APPDATA\PrismLauncher" }
 $InstName = 'Dundercraft-1.20.1'
 $InstDir = Join-Path $PrismDir "instances\$InstName"
