@@ -187,6 +187,26 @@
       "file_id": 7121624
     },
     {
+      "slug": "first-aid",
+      "file": "firstaid-1.20.1-1.1.jar",
+      "url": "https://cdn.modrinth.com/data/eTiYU57B/versions/JzYydXeE/firstaid-1.20.1-1.1.jar",
+      "sha512": "614e6f36bf1ef441446901710ed6512cb0d3878857d3b5a3bf707e50a26f53505af7330df7a4aa7b4d6efece80ae3cb34fbad549ed28986a755389bdef0538a9",
+      "sha1": "afebe3773bd8b3f902ef54c3c98864bfb0d1e00e",
+      "size": 450159,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "minecraft-comes-alive-reborn",
+      "file": "minecraft-comes-alive-7.7.3+1.20.1-universal.jar",
+      "url": "https://cdn.modrinth.com/data/1W98a849/versions/jcaQPEz7/minecraft-comes-alive-7.7.3%2B1.20.1-universal.jar",
+      "sha512": "0ff9ab0e52a20df22972fe1e7247645590bda62a4c3dfb1ec2e4674adbbff49c6b399a63eb4900507d6ef65aec4259e688b048ad005fcc84de6d51d95900e6c5",
+      "sha1": "758ab0a8040e69a71c28ff81c302800faa12d2b4",
+      "size": 13403497,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
       "slug": "zombie-awareness",
       "file": "zombieawareness-1.20.1-1.13.1.jar",
       "url": "https://cdn.modrinth.com/data/mMTOWOaA/versions/vmo9rLxO/zombieawareness-1.20.1-1.13.1.jar",

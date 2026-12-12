@@ -2,7 +2,7 @@
 
 Common GitHub source of truth for the Minecraft **1.20.1 Forge (47.4.28)** modpack **Dundercraft** — designed to sync automatically to an **Oracle server** and install cleanly in **PrismLauncher**.
 
-**Mods in pack:** 137 (see [Mod list](#mod-list) below).
+**Mods in pack:** 139 (see [Mod list](#mod-list) below).
 
 ## 1. Oracle Server Setup (Auto-Download from GitHub)
 
@@ -64,6 +64,7 @@ Source of truth for files/hashes is [`mods-manifest.json`](mods-manifest.json). 
 - **Mutants and Zombies** (`mutants-and-zombies`, client + server) — Extra mutant/zombie variants (crawlers, spitters, brutes) wired into Undead Nights horde waves; requires Advanced Wall Climber API.
 - **Advanced Wall Climber API** (`advanced-wall-climber-api`, client + server) — Climbing API required by Mutants and Zombies crawlers.
 - **Infectious - Zombie Apocalypse** (`infectious-zombie-apocalypse`, client + server) — Large zombie variant pack used in Undead Nights waves. Pack defaults: Infectious structures disabled via datapack; `enableInfection` gamerule false; Infectious guns/heavy gear gated behind Tier 2 Decursio.
+- **First Aid** (`first-aid`, client + server) — Body-part health (head/body/limbs). Pack defaults in `defaultconfigs/firstaid-server.toml`: `allowNaturalRegeneration = true` with `naturalRegenMultiplier = 0.35`, `sleepHealPercentage = 0.5`, friendly random damage distribution; bandages/plasters still matter for targeted limb healing.
 - **Zombie Awareness** (`zombie-awareness`, client + server) — Smarter more aware zombies (and others), they track you down via blood scent, sound, and light source awareness
 - **Enhanced Celestials** (`enhanced-celestials`, client + server) — A mod adding new Lunar Events like blood moons and harvest moons!
 - **Horde Moon** (`horde-moon`, client + server) — An add-on for Enhanced Celestials, adding a Zombie Horde Moon
@@ -75,7 +76,8 @@ Source of truth for files/hashes is [`mods-manifest.json`](mods-manifest.json). 
 
 - **[TaCZ] Timeless and Classics Zero** (`timeless-and-classics-zero`, client + server) — The most Immersive and Customizable modern FPS experience in Minecraft - A complete Remaster of the TaC gun mod by the original team.
 - **Turret TaCZ Addon** (`turret-tacz`, client + server) — Automated TaCZ-compatible turrets for Minecraft Forge 1.20.1, including direct-fire emplacements, advanced placement previews, and an 81mm mortar. (Some textures are still placeholders.)
-- **Simple Enemy** (`simple-enemy`, client + server) — An Addon that works with TaCZ and adds NPCs to the game equipped with weapons from the latter mod, with the goal of balancing the presence of weapons in the game. Now you will have a reason to carry a weapon.
+- **Simple Enemy** (`simple-enemy`, client + server) — An Addon that works with TaCZ and adds NPCs to the game equipped with weapons from the latter mod, with the goal of balancing the presence of weapons in the game. Now you will have a reason to carry a weapon. Pack sets `enableVillageGarrison = false` in `config/sem-common.toml` so SEM soldiers do not spawn in villages (structure/faction spawns elsewhere unchanged).
+- **MCA Reborn** (`minecraft-comes-alive-reborn`, client + server) — Replaces/enhances villagers with MCA characters (interaction, relationships). Universal Forge/Fabric 7.7.3 for 1.20.1; no Architectury required.
 - **Berezka's library** (`berezka-library`, client + server) — API/library for Berezka structure mods.
 - **The Lost City** (`the-lost-city`, client + server) — Abandoned ruined towns and outposts (Berezka).
 - **Abandoned Structures (by Berezka)** (`abandoned-structures-by-berezka`, client + server) — 4 abandoned structures powered by Berezka API
