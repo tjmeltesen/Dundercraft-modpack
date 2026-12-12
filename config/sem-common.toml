@@ -1,7 +1,7 @@
 
 [general_settings]
 	#When set to true, soldiers will spawn in villages. When set to false, the event is disabled
-	enableVillageGarrison = true
+	enableVillageGarrison = false
 
 [Factions]
 	#If true, Ru Units will be friendly with Players and PMC Units

@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "dundercraft.horde.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "BreakBlockGoalMixin",
+    "DemolitionZombieMixin",
+    "HordeSpawnerMixin",
+    "SpawnLocationFinderMixin"
+  ],
+  "injectors": {"defaultRequire": 1}
+}

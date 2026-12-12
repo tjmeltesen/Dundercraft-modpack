@@ -1,0 +1,12 @@
+{
+  "values": [
+    "#minecraft:beds",
+    "minecraft:bedrock",
+    "minecraft:obsidian",
+    "minecraft:crying_obsidian",
+    "minecraft:respawn_anchor",
+    "minecraft:tnt",
+    "minecraft:iron_door",
+    "minecraft:iron_trapdoor"
+  ]
+}

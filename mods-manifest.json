@@ -95,6 +95,26 @@
       "source": "modrinth"
     },
     {
+      "slug": "dundercraft-sem-rules",
+      "file": "dundercraft-sem-rules-1.0.0.jar",
+      "sha512": "05e435fea1b024147e146a43a3b8f882df9d1b30678c4eb8b40fe7ce4a7d71cea225034154174c1bc3002d7bac3c01821988b9eb8211aa932c3c33ec6a964c8c",
+      "sha1": "e45bf78db83f12438b3424da4a6c47f1850a7539",
+      "size": 6359,
+      "side": "server-only",
+      "source": "local",
+      "note": "Built from tools/sem-rules with tools/build_sem_rules.py"
+    },
+    {
+      "slug": "dundercraft-horde-rules",
+      "file": "dundercraft-horde-rules-1.0.0.jar",
+      "sha512": "508385f59b131825723475c8f1f2a11751346e3626a8826161ac07deefc553f3630c6b058a0ae83fbd356830e1038508e49bd9e9b2929a9c3bf6691532575aae",
+      "sha1": "84ff29200c55134246f488712bd8e5684da4561d",
+      "size": 32749,
+      "side": "server-only",
+      "source": "local",
+      "note": "Built from tools/horde-rules with tools/build_horde_rules.py"
+    },
+    {
       "slug": "simply-swords",
       "file": "simplyswords-forge-neoforge-1.70.2-1.20.1.jar",
       "url": "https://cdn.modrinth.com/data/bK3Ubu9p/versions/Na6e94J1/simplyswords-forge-neoforge-1.70.2-1.20.1.jar",
@@ -151,6 +171,58 @@
       "sha512": "d75850dd00cbb75f0b367e0ce06f774eebf0ad65fb0e455ca0eb64085dbdd41130ee1bed7358a474ddf79bd54ca36da6f628e15c8556465d76f9869d4c09a673",
       "sha1": "0780b0c9b591922c6a376ea7d50901e6a19deb26",
       "size": 394331,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "advanced-wall-climber-api",
+      "file": "awcapi-neoforge-1.20.1-1.0.3.jar",
+      "url": "https://cdn.modrinth.com/data/UtjdGsKV/versions/D8cdUUv6/awcapi-neoforge-1.20.1-1.0.3.jar",
+      "sha512": "aac414495e168320ae3da33c860a6152c1b9a1ccc437a6fe8d70e306e7e0783f551f514897f5c74db49ffda39c7d55e827d215a6886af26a5bf554fbbd16a6d5",
+      "sha1": "fd56887079bb7813c25001e7159865c50139a9df",
+      "size": 95444,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "mutants-and-zombies",
+      "file": "MutantsZombies-2.1.0-Forge-mc1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/W0C544GP/versions/Y3otGccP/MutantsZombies-2.1.0-Forge-mc1.20.1.jar",
+      "sha512": "fe4f19c5a08c8786453a6e844bb5be796299c9bbc5c561569edcd3b44012053877b2b8d1dbcfa993ec811a73f862e09fdcc923633c031dcd5dd89d896beb5181",
+      "sha1": "88726bbda10cbaf066a2518d01236c7e8c0479cf",
+      "size": 793477,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "infectious-zombie-apocalypse",
+      "file": "Infectious-forge-1.20.1-1.7.jar",
+      "url": "https://www.curseforge.com/api/v1/mods/1168025/files/7121624/download",
+      "sha512": "94ccde3dc43d2c30a9d7de695bcfefe66016530723f453f283888fcae0564410301163cb97ced799640079c284977a54b835968b4085ad811bdabcbe8eaa87da",
+      "sha1": "d44ec48b9131dc2830a7a88fbe733e4228499969",
+      "size": 8431231,
+      "side": "both",
+      "source": "curseforge",
+      "project_id": 1168025,
+      "file_id": 7121624
+    },
+    {
+      "slug": "first-aid",
+      "file": "firstaid-1.20.1-1.1.jar",
+      "url": "https://cdn.modrinth.com/data/eTiYU57B/versions/JzYydXeE/firstaid-1.20.1-1.1.jar",
+      "sha512": "614e6f36bf1ef441446901710ed6512cb0d3878857d3b5a3bf707e50a26f53505af7330df7a4aa7b4d6efece80ae3cb34fbad549ed28986a755389bdef0538a9",
+      "sha1": "afebe3773bd8b3f902ef54c3c98864bfb0d1e00e",
+      "size": 450159,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "minecraft-comes-alive-reborn",
+      "file": "minecraft-comes-alive-7.7.3+1.20.1-universal.jar",
+      "url": "https://cdn.modrinth.com/data/1W98a849/versions/jcaQPEz7/minecraft-comes-alive-7.7.3%2B1.20.1-universal.jar",
+      "sha512": "0ff9ab0e52a20df22972fe1e7247645590bda62a4c3dfb1ec2e4674adbbff49c6b399a63eb4900507d6ef65aec4259e688b048ad005fcc84de6d51d95900e6c5",
+      "sha1": "758ab0a8040e69a71c28ff81c302800faa12d2b4",
+      "size": 13403497,
       "side": "both",
       "source": "modrinth"
     },

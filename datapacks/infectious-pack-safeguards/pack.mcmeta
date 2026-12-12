@@ -1,0 +1,6 @@
+﻿{
+  "pack": {
+    "pack_format": 15,
+    "description": "Infectious safeguards: disable structures; default enableInfection false"
+  }
+}

@@ -4,4 +4,12 @@
 !server/assetsync/upload/packs/*.zip
 tmp/
 .DS_Store
-
+tools/bq-jars/
+tools/bq-extract/
+tools/bq-tools/
+tools/decompiled/
+tools/xbt-dump/
+tools/*.jar
+tools/*.json
+tools/*.txt
+tools/*.javap.txt

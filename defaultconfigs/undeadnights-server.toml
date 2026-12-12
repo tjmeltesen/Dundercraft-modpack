@@ -1,0 +1,6 @@
+# Undead Nights settings owned by Dundercraft. Forge fills remaining defaults.
+hordeMobsSpawnCap = 48
+enableAutomaticDifficultyProgression = true
+hordeZombiesSpawnNaturally = false
+eliteZombiesSpawnNaturally = false
+demolitionZombiesSpawnNaturally = false

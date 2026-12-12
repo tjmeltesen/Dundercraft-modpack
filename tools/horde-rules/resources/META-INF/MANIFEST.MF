@@ -1,0 +1,4 @@
+Manifest-Version: 1.0
+FMLModType: MOD
+MixinConfigs: dundercraft-horde-rules.mixins.json
+
