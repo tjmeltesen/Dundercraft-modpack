@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="MIT"
+
+[[mods]]
+modId="dundercraft_horde_rules"
+version="1.0.0"
+displayName="Dundercraft Horde Rules"
+displayTest="IGNORE_ALL_VERSION"
+description="Scoped barrier and demolition damage for Undead Nights hordes."
+
+[[dependencies.dundercraft_horde_rules]]
+modId="undeadnights"
+mandatory=true
+versionRange="[2.3,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.dundercraft_horde_rules]]
+modId="ftbchunks"
+mandatory=true
+versionRange="[2001.3,)"
+ordering="AFTER"
+side="BOTH"
