@@ -24,7 +24,7 @@
 	#--------------------------------------------------
 	#Detection Range for All Units
 	#Range: 32.0 ~ 384.0
-	detectionRange = 96.0
+	detectionRange = 48.0
 
 [ai_difficulty]
 	#AI Difficulty preset.
@@ -39,7 +39,7 @@
 [gun_ai_shooting_config]
 	#Maximum shooting distance
 	#Range: 10.0 ~ 384.0
-	maxShootDistance = 90.0
+	maxShootDistance = 40.0
 	#Base bullet spread (lower = more accurate)
 	#Range: 0.0 ~ 10.0
 	baseSpread = 1.4
