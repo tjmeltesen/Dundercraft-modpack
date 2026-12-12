@@ -47,7 +47,7 @@ if (Test-Path (Join-Path $repoRoot 'resourcepacks')) {
 $index = [pscustomobject]@{
   formatVersion = 1
   game = 'minecraft'
-  versionId = '1.0.8'
+  versionId = '1.0.9'
   name = $manifest.name
   summary = '1.20.1 Forge survival/tech/weapons/weather modpack'
   dependencies = @{
@@ -66,5 +66,6 @@ Compress-Archive -Path "$workDir\*" -DestinationPath $tmpZip -Force
 Move-Item $tmpZip $outPack -Force
 Remove-Item -Recurse -Force (Join-Path $repoRoot 'tmp')
 Write-Output "Built $outPack ($((Get-Item $outPack).Length) bytes)"
+
 
 

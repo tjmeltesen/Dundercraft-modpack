@@ -1091,22 +1091,32 @@
                      "side":  "client-only",
                      "source":  "local",
                      "note":  "Fabric-only (Forge metadata stripped) so Sinytra Connector loads it for Fancy Hotbar"
+                 },
+                 {
+                     "slug":  "entity-model-features",
+                     "file":  "entity_model_features-3.3.16-1.20.1-forge.jar",
+                     "url":  "https://cdn.modrinth.com/data/4I1XuqiY/versions/iFX8r3e5/entity_model_features-3.3.16-1.20.1-forge.jar",
+                     "sha512":  "36a131816ec665786ff633236d596c3c36300464e9936dff67c817320c186a4368b2701e35564e475ae270a16597b1516d39be94245ac147792ba8ee3f123d6c",
+                     "sha1":  "069b346e61ec478dcbe7265ab224016f18478ac8",
+                     "size":  861615,
+                     "side":  "client-only",
+                     "source":  "modrinth"
                  }
              ],
     "resourcepacks":  [
                           {
                               "slug":  "dundercraft-required-resources",
                               "file":  "Dundercraft-Required-Resources.zip",
-                              "description":  "Tissou + Dark Atmosphere + Fancy Hotbar Apocalypse (server-forced)",
-                              "sha1":  "654ac084baa27b64a8f7fad66043f2ea37882f3b",
-                              "sha512":  "966761491d88cdd53d9ba5ebc66a4a41efb6c858369d433a3fb90fdccb3885d4aed8ed124f89e0d76133de284039d350b2d0383cddf89920528b07190e3d5e67",
-                              "size":  13896801,
+                              "description":  "Fresh Animations + Tissou + Dark Atmosphere + Fancy Hotbar (server-forced)",
+                              "sha1":  "ce63ca740199480c76d8c1a8190102ffa19de25a",
+                              "sha512":  "3d2ae6d19f7c027fa2f07983efb0c432ef08cdfcd83dc72a716efd10b46cba5e8481bd19f8bc725d790c47780af496a153c3212efbc15aa9a98c3a6d3073b3d0",
+                              "size":  14541754,
                               "required":  true
                           }
                       ],
     "required_resource_pack":  {
                                    "file":  "Dundercraft-Required-Resources.zip",
-                                   "sha1":  "654ac084baa27b64a8f7fad66043f2ea37882f3b",
-                                   "prompt":  "Dundercraft requires Tissou zombies, Dark Atmosphere, and Fancy Hotbar Apocalypse."
+                                   "sha1":  "ce63ca740199480c76d8c1a8190102ffa19de25a",
+                                   "prompt":  "Dundercraft requires Fresh Animations, Tissou zombies, Dark Atmosphere, and Fancy Hotbar."
                                }
 }

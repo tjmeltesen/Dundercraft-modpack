@@ -1,5 +1,6 @@
 # Builds resourcepacks/Dundercraft-Required-Resources.zip with forward-slash paths
 # (Compress-Archive uses backslashes; Minecraft ignores those asset entries).
+# Overlay order: Dark Atmosphere -> Fresh Animations -> Tissou -> Fancy Hotbar.
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 Add-Type -AssemblyName System.IO.Compression
@@ -8,7 +9,7 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $repoRoot = Split-Path $PSScriptRoot -Parent
 $rpDir = Join-Path $repoRoot 'resourcepacks'
 $tmp = Join-Path $env:TEMP ('dunder-rp-' + [guid]::NewGuid().ToString('n'))
-New-Item -ItemType Directory -Force -Path "$tmp\dark", "$tmp\tissou", "$tmp\fh", "$tmp\merge" | Out-Null
+New-Item -ItemType Directory -Force -Path "$tmp\dark", "$tmp\fa", "$tmp\tissou", "$tmp\fh", "$tmp\merge" | Out-Null
 
 function Expand-Zip($zip, $dest) {
   if (Test-Path $dest) { Remove-Item -Recurse -Force $dest }
@@ -40,12 +41,17 @@ function New-McResourcePackZip($sourceDir, $destZip) {
   $zip.Dispose(); $fs.Close()
 }
 
+$faZip = Get-ChildItem $rpDir -Filter 'FreshAnimations*.zip' | Sort-Object Name -Descending | Select-Object -First 1
+if (-not $faZip) { throw 'Missing FreshAnimations_*.zip in resourcepacks/' }
+
 Expand-Zip (Join-Path $rpDir 'DarkAtmosphere2.0.zip') "$tmp\dark"
+Expand-Zip $faZip.FullName "$tmp\fa"
 Expand-Zip (Join-Path $rpDir 'TZP_1.20.1_2.7.zip') "$tmp\tissou"
 Expand-Zip (Join-Path $rpDir 'FancyHotbar-Apocalypse-style.zip') "$tmp\fh"
 
 $merge = "$tmp\merge"
 Copy-Item "$(Get-PackRoot "$tmp\dark")\*" $merge -Recurse -Force
+Copy-Item "$(Get-PackRoot "$tmp\fa")\*" $merge -Recurse -Force
 Copy-Item "$(Get-PackRoot "$tmp\tissou")\*" $merge -Recurse -Force
 Copy-Item "$(Get-PackRoot "$tmp\fh")\*" $merge -Recurse -Force
 
@@ -53,7 +59,7 @@ $meta = @'
 {
   "pack": {
     "pack_format": 15,
-    "description": "Dundercraft required: Tissou + Dark Atmosphere + Fancy Hotbar Apocalypse"
+    "description": "Dundercraft required: Fresh Animations + Tissou + Dark Atmosphere + Fancy Hotbar"
   }
 }
 '@
