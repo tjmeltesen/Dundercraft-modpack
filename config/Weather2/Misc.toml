@@ -14,7 +14,7 @@
 	lockServerWeatherMode = 0
 	#How many ticks between cloud particle spawning
 	#Range: > -2147483648
-	Cloud_ParticleSpawnDelay = 2
+	Cloud_ParticleSpawnDelay = 8
 	#Distance between cloud formations, not particles, this includes invisible cloudless formations used during partial cloud coverage
 	#Range: > -2147483648
 	Cloud_Formation_MinDistBetweenSpawned = 300
