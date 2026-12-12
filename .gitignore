@@ -1,5 +1,7 @@
 *.mrpack
 *.zip
 !resourcepacks/*.zip
+!server/assetsync/upload/packs/*.zip
 tmp/
 .DS_Store
+
