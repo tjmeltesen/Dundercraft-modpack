@@ -1,0 +1,2816 @@
+{
+  "pack_name": "Dundercraft 1.20.1",
+  "chapters": [
+    {
+      "id": 0,
+      "name": "Start Here",
+      "desc": "Open the book, gather a first-night kit, use JEI and find help.",
+      "icon": {"reg": "minecraft:item", "id": "minecraft:writable_book", "count": 1},
+      "quests": [
+        {
+          "id": 0,
+          "name": "Open the Quest Book",
+          "desc": "§lOpen the book§r\nIn Options > Controls > Key Binds, find the BetterQuesting binding and press its assigned key. If it conflicts with another action, assign a free key such as Grave Accent (usually below Esc).\n\n§lComplete your first quest§r\nChoose Quests, select Start Here and open this quest. Click the checkbox under Tasks, then claim your food under Rewards.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "minecraft:writable_book"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [],
+          "x": 0,
+          "y": 0,
+          "tasks": [
+            {
+              "data": {},
+              "id": 0,
+              "type": "bq_standard:checkbox"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 50,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            },
+            {
+              "data": {
+                "rewards": [
+                  {"reg": "minecraft:item", "count": 16, "id": "minecraft:cooked_beef"}
+                ]
+              },
+              "id": 1,
+              "type": "bq_standard:item"
+            }
+          ]
+        },
+        {
+          "id": 52,
+          "name": "Before Dark",
+          "desc": "§lBuild a shelter before sunset§r\nGather wood and make a roof, a shut entrance and a second way out. Place a bed under cover and set your spawn.\n\nCarry a shield and eight torches to check your kit.",
+          "icon": {"reg": "minecraft:item", "id": "minecraft:shield", "count": 1},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            0
+          ],
+          "x": -32,
+          "y": 56,
+          "tasks": [
+            {
+              "id": 0,
+              "type": "bq_standard:retrieval",
+              "data": {
+                "consume": false,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "partialMatch": true,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "id": "minecraft:shield", "count": 1},
+                  {"reg": "minecraft:item", "id": "minecraft:torch", "count": 8}
+                ]
+              }
+            }
+          ],
+          "rewards": []
+        },
+        {
+          "id": 53,
+          "name": "Find Recipes and Uses",
+          "desc": "§lLook up a Torch§r\nClose the book, open your inventory (E) and search Torch in the JEI panel. Hover the result. Press R for recipes or U for uses.\n\nFor another quest, hover its task item to read the name, then search in JEI. Ctrl+O shows or hides the JEI panel. Try @firstaid to browse First Aid. Later-tier items appear after their milestone. Check the task once you can find a recipe.",
+          "icon": {"reg": "minecraft:item", "id": "minecraft:crafting_table", "count": 1},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            0
+          ],
+          "x": 32,
+          "y": 56,
+          "tasks": [
+            {
+              "id": 0,
+              "type": "bq_standard:checkbox",
+              "data": {}
+            }
+          ],
+          "rewards": []
+        },
+        {
+          "id": 54,
+          "name": "Follow the Tier Milestones",
+          "desc": "§lGo to Tier 1: Survival§r\nFind Unlock Firearms on the map. Use Zoom To Fit if you cannot see the whole map. Unlock Firearms, Unlock Industry and Unlock Digital Storage mark the next three tiers in order.\n\nEach milestone grants a stage reward as guidance. Item locks are off — higher-tier mods are usable anytime. Check off this step once you find the first milestone.",
+          "icon": {"reg": "minecraft:item", "id": "minecraft:compass", "count": 1},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            52,
+            53
+          ],
+          "x": 0,
+          "y": 112,
+          "tasks": [
+            {
+              "id": 0,
+              "type": "bq_standard:checkbox",
+              "data": {}
+            }
+          ],
+          "rewards": []
+        },
+        {
+          "id": 55,
+          "name": "Ask for Help",
+          "desc": "Press T to open chat. Give the quest title, your tier and the item or task that is blocking you. Ask a teammate or server staff if you cannot resolve a quest or keybind.\n\nF3+H toggles advanced item tooltips in inventory. When two items share a name, hover them there and include the item ID in your message. Check off once you know where to ask.",
+          "icon": {"reg": "minecraft:item", "id": "minecraft:paper", "count": 1},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            54
+          ],
+          "x": 0,
+          "y": 168,
+          "tasks": [
+            {
+              "id": 0,
+              "type": "bq_standard:checkbox",
+              "data": {}
+            }
+          ],
+          "rewards": []
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Tier 1: Survival",
+      "desc": "Prepare for the horde and unlock firearms. First Aid, villages and magic are available from the start.",
+      "icon": {"reg": "minecraft:item", "id": "minecraft:shield", "count": 1},
+      "quests": [
+        {
+          "id": 1,
+          "name": "Pack and Upgrade",
+          "desc": "Craft a Backpack and an Upgrade Base. Claim the Pickup Upgrade and install it in the backpack screen.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "sophisticatedbackpacks:backpack"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            0
+          ],
+          "x": -120,
+          "y": -50,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "sophisticatedbackpacks:backpack"},
+                  {"reg": "minecraft:item", "count": 1, "id": "sophisticatedbackpacks:upgrade_base"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "rewards": [
+                  {"reg": "minecraft:item", "count": 1, "id": "sophisticatedbackpacks:pickup_upgrade"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:item"
+            },
+            {
+              "data": {
+                "amount": 100,
+                "isLevels": false
+              },
+              "id": 1,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Stockpile Iron and Copper",
+          "desc": "Set aside iron, copper, gunpowder and diamonds. Keep the iron, gunpowder and diamonds for the firearms milestone.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "simplyswords:iron_longsword"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            0
+          ],
+          "x": -40,
+          "y": -50,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 32, "id": "minecraft:iron_ingot"},
+                  {"reg": "minecraft:item", "count": 32, "id": "minecraft:copper_ingot"},
+                  {"reg": "minecraft:item", "count": 16, "id": "minecraft:gunpowder"},
+                  {"reg": "minecraft:item", "count": 4, "id": "minecraft:diamond"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "rewards": [
+                  {"reg": "minecraft:item", "count": 1, "id": "spartanweaponry:iron_halberd"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:item"
+            },
+            {
+              "data": {
+                "amount": 150,
+                "isLevels": false
+              },
+              "id": 1,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "Hold Off the Horde",
+          "desc": "Defeat ten Undead Nights Horde Zombies. Look for the Horde Night alert, fight from cover and leave space to retreat. Ordinary zombies and other horde variants may not count.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "undeadnights:horde_zombie_spawn_egg"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            0
+          ],
+          "x": 40,
+          "y": -50,
+          "tasks": [
+            {
+              "data": {
+                "targetData": {},
+                "targetType": {"reg": "minecraft:entity", "count": 10, "id": "undeadnights:horde_zombie"},
+                "damageType": "",
+                "subtypes": true
+              },
+              "id": 0,
+              "type": "bq_standard:hunt"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "rewards": [
+                  {"reg": "minecraft:item", "count": 1, "id": "waystones:warp_stone"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:item"
+            },
+            {
+              "data": {
+                "amount": 200,
+                "isLevels": false
+              },
+              "id": 1,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "Iron Backpack and Feeding",
+          "desc": "Bring an Iron Backpack and a Feeding Upgrade. Keep food in the backpack and set up the upgrade for long trips.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "sophisticatedbackpacks:iron_backpack"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            1
+          ],
+          "x": -120,
+          "y": 8,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "sophisticatedbackpacks:iron_backpack"},
+                  {"reg": "minecraft:item", "count": 1, "id": "sophisticatedbackpacks:feeding_upgrade"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "rewards": [
+                  {"reg": "minecraft:item", "count": 1, "id": "sophisticatedbackpacks:compacting_upgrade"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:item"
+            },
+            {
+              "data": {
+                "amount": 150,
+                "isLevels": false
+              },
+              "id": 1,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "Unlock Firearms",
+          "desc": "Finish Pack and Upgrade, Stockpile Iron and Copper, and Hold Off the Horde. Carry the listed supplies to unlock Tier 2: Firearms. The milestone grants the stage automatically.",
+          "icon": {"reg": "minecraft:item", "id": "minecraft:iron_block", "count": 1},
+          "main": true,
+          "auto_claim": true,
+          "reqs": [
+            1,
+            3,
+            4
+          ],
+          "x": -8,
+          "y": 8,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 32, "id": "minecraft:iron_ingot"},
+                  {"reg": "minecraft:item", "count": 16, "id": "minecraft:gunpowder"},
+                  {"reg": "minecraft:item", "count": 4, "id": "minecraft:diamond"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "hideBlockIcon": false,
+                "asScript": false,
+                "description": "Grants stage_tier2_firearms",
+                "viaPlayer": false,
+                "title": "Unlock Tier 2: Firearms",
+                "command": "decstages add VAR_NAME stage_tier2_firearms"
+              },
+              "id": 0,
+              "type": "bq_standard:command"
+            },
+            {
+              "data": {
+                "amount": 5,
+                "isLevels": true
+              },
+              "id": 1,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 58,
+          "name": "Prepare for the Horde",
+          "desc": "Undead Nights schedules a horde every five days at the starting difficulty. Some horde mobs climb or stack. Prepare a roof, closeable choke point and clear escape route before the alert.\n\nBring a crossbow, 16 arrows and 16 cobblestone for repairs. Keep the kit ready for Hold Off the Horde.",
+          "icon": {"reg": "minecraft:item", "id": "minecraft:crossbow", "count": 1},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            52
+          ],
+          "x": 40,
+          "y": 8,
+          "tasks": [
+            {
+              "id": 0,
+              "type": "bq_standard:retrieval",
+              "data": {
+                "consume": false,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "partialMatch": true,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "id": "minecraft:crossbow", "count": 1},
+                  {"reg": "minecraft:item", "id": "minecraft:arrow", "count": 16},
+                  {"reg": "minecraft:item", "id": "minecraft:cobblestone", "count": 16}
+                ]
+              }
+            }
+          ],
+          "rewards": []
+        },
+        {
+          "id": 56,
+          "name": "Carry Plasters",
+          "desc": "Make two Plasters. Each uses two string above two wool in a crafting grid. Right-click with a plaster to choose an injured body part. Treat your head or torso promptly and keep a spare in your hotbar.",
+          "icon": {"reg": "minecraft:item", "id": "firstaid:plaster", "count": 1},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            52
+          ],
+          "x": -120,
+          "y": 88,
+          "tasks": [
+            {
+              "id": 0,
+              "type": "bq_standard:retrieval",
+              "data": {
+                "consume": false,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "partialMatch": true,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "id": "firstaid:plaster", "count": 2}
+                ]
+              }
+            }
+          ],
+          "rewards": []
+        },
+        {
+          "id": 57,
+          "name": "Pack Bandages",
+          "desc": "Make two Bandages. In a crafting table, put three wool across the middle row and string in all four corners. Right-click with a bandage to select an injured part. The pack also allows slow natural healing and partial recovery from sleep.",
+          "icon": {"reg": "minecraft:item", "id": "firstaid:bandage", "count": 1},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            56
+          ],
+          "x": -120,
+          "y": 146,
+          "tasks": [
+            {
+              "id": 0,
+              "type": "bq_standard:retrieval",
+              "data": {
+                "consume": false,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "partialMatch": true,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "id": "firstaid:bandage", "count": 2}
+                ]
+              }
+            }
+          ],
+          "rewards": []
+        },
+        {
+          "id": 59,
+          "name": "Survey a Settlement",
+          "desc": "Craft an MCA Blueprint with eight paper around blue dye. Take it to a village in daylight and use it to inspect the settlement and its buildings. Talk to an MCA villager and leave a clear path back out.",
+          "icon": {"reg": "minecraft:item", "id": "mca:blueprint", "count": 1},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            52
+          ],
+          "x": 96,
+          "y": 88,
+          "tasks": [
+            {
+              "id": 0,
+              "type": "bq_standard:retrieval",
+              "data": {
+                "consume": false,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "partialMatch": true,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "id": "mca:blueprint", "count": 1}
+                ]
+              }
+            }
+          ],
+          "rewards": []
+        },
+        {
+          "id": 60,
+          "name": "Read the Village Guide",
+          "desc": "Craft Construction work from a book and a Blueprint. Read the room requirements, then use a second Blueprint inside a small building with a door and bed. Use Add Room to register it. Keep horde fights outside the settlement.",
+          "icon": {"reg": "minecraft:item", "id": "mca:book_blueprint", "count": 1},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            59
+          ],
+          "x": 96,
+          "y": 146,
+          "tasks": [
+            {
+              "id": 0,
+              "type": "bq_standard:retrieval",
+              "data": {
+                "consume": false,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "partialMatch": true,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "id": "mca:book_blueprint", "count": 1}
+                ]
+              }
+            }
+          ],
+          "rewards": []
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Tier 2: Firearms",
+      "desc": "Unlock Firearms in Tier 1 first. Learn the TaCZ bench and build up to industry.",
+      "icon": {"reg": "minecraft:item", "id": "tacz:gun_smith_table", "count": 1},
+      "quests": [
+        {
+          "id": 6,
+          "name": "Craft the Gun Smith Table",
+          "desc": "Use three logs, four iron ingots and one block of iron to craft the TaCZ Gun Smith Table. Search its name in JEI for the layout.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "tacz:gun_smith_table"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            5
+          ],
+          "x": 0,
+          "y": 0,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "tacz:gun_smith_table"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 150,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "name": "Ammo Storage and Display",
+          "desc": "Craft Ammo Storage and a Gun Display Case. Set up a supply point near your bench. JEI shows the crafting recipes.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "tacz:ammo_storage"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            6
+          ],
+          "x": -108,
+          "y": 60,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "tacz:ammo_storage"},
+                  {"reg": "minecraft:item", "count": 1, "id": "tacz:gun_display_case"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 200,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "name": "Turret and Recruit Table",
+          "desc": "Make a Dual 5.56 Turret at the Gun Smith Table and craft a Recruit Table. The turret needs three blaze rods. Give it matching ammo and clear its line of fire. Place recruitment and defenses away from MCA villagers.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "turrettacz:turret_556_dual"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            6
+          ],
+          "x": -40,
+          "y": 60,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "turrettacz:turret_556_dual"},
+                  {"reg": "minecraft:item", "count": 1, "id": "simpleenemymod:recruit_table"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 250,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "name": "Scout a Lost City",
+          "desc": "Visit a Lost City in the Overworld, then bring six blaze rods back from the Nether. Step inside the city’s structure area to register the visit. Mark an exit and watch for armed patrols.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "the_lost_city:secret_paper"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            6
+          ],
+          "x": 28,
+          "y": 60,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 6, "id": "minecraft:blaze_rod"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            },
+            {
+              "data": {
+                "visible": false,
+                "invert": false,
+                "invertDistance": false,
+                "range": -1,
+                "structure": "the_lost_city:city",
+                "hideInfo": false,
+                "posX": 0,
+                "posY": 64,
+                "posZ": 0,
+                "biome": "",
+                "name": "Locate The Lost City",
+                "dimension": "minecraft:overworld",
+                "taxiCabDist": false
+              },
+              "id": 1,
+              "type": "bq_standard:location"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 300,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 61,
+          "name": "First TaCZ Loadout",
+          "desc": "Use the Gun Smith Table to make a Glock 17 with 16 iron ingots. Make 9mm at the Ammo Assembly Table using ten copper ingots and two gunpowder. At either table, use the recipe list to check the ingredients.\n\nCarry the Glock 17 and 16 rounds of 9mm.",
+          "icon": {
+            "reg": "minecraft:item",
+            "id": "tacz:modern_kinetic_gun",
+            "count": 1,
+            "data": {
+              "GunId": "tacz:glock_17"
+            }
+          },
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            6
+          ],
+          "x": 96,
+          "y": 60,
+          "tasks": [
+            {
+              "id": 0,
+              "type": "bq_standard:retrieval",
+              "data": {
+                "consume": false,
+                "autoConsume": false,
+                "ignoreNBT": false,
+                "partialMatch": true,
+                "requiredItems": [
+                  {
+                    "reg": "minecraft:item",
+                    "id": "tacz:modern_kinetic_gun",
+                    "count": 1,
+                    "data": {
+                      "GunId": "tacz:glock_17"
+                    }
+                  },
+                  {
+                    "reg": "minecraft:item",
+                    "id": "tacz:ammo",
+                    "count": 16,
+                    "data": {
+                      "AmmoId": "tacz:9mm"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "rewards": []
+        },
+        {
+          "id": 10,
+          "name": "Unlock Industry",
+          "desc": "Complete Ammo Storage and Display, Turret and Recruit Table, and Scout a Lost City. Carry the listed metal and redstone blocks to unlock Tier 3: Industry automatically.",
+          "icon": {"reg": "minecraft:item", "id": "minecraft:redstone_block", "count": 1},
+          "main": true,
+          "auto_claim": true,
+          "reqs": [
+            7,
+            8,
+            9
+          ],
+          "x": -40,
+          "y": 122,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 8, "id": "minecraft:iron_block"},
+                  {"reg": "minecraft:item", "count": 8, "id": "minecraft:copper_block"},
+                  {"reg": "minecraft:item", "count": 4, "id": "minecraft:redstone_block"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "hideBlockIcon": false,
+                "asScript": false,
+                "description": "Grants stage_tier3_industry",
+                "viaPlayer": false,
+                "title": "Unlock Tier 3: Industry",
+                "command": "decstages add VAR_NAME stage_tier3_industry"
+              },
+              "id": 0,
+              "type": "bq_standard:command"
+            },
+            {
+              "data": {
+                "rewards": [
+                  {"reg": "minecraft:item", "count": 1, "id": "immersiveengineering:manual"}
+                ]
+              },
+              "id": 1,
+              "type": "bq_standard:item"
+            },
+            {
+              "data": {
+                "amount": 8,
+                "isLevels": true
+              },
+              "id": 2,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 62,
+          "name": "Build a Practice Range",
+          "desc": "Craft a Humanoid Target with iron, redstone and a plank. Place it at a controlled practice spot with a solid backstop away from villagers and teammates. Check the TaCZ Reload and Fire Select bindings in Controls and practice on the target.",
+          "icon": {"reg": "minecraft:item", "id": "tacz:target", "count": 1},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            61
+          ],
+          "x": 96,
+          "y": 122,
+          "tasks": [
+            {
+              "id": 0,
+              "type": "bq_standard:retrieval",
+              "data": {
+                "consume": false,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "partialMatch": true,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "id": "tacz:target", "count": 1}
+                ]
+              }
+            }
+          ],
+          "rewards": []
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Tier 3: Industry",
+      "desc": "Unlock Industry in Tier 2 first. Build Immersive Engineering and Ender IO workshops.",
+      "icon": {"reg": "minecraft:item", "id": "immersiveengineering:hammer", "count": 1},
+      "quests": [
+        {
+          "id": 11,
+          "name": "Engineer’s Tools and Treated Wood",
+          "desc": "Make a Hammer and Wirecutters. Treat planks with a Creosote Oil Bucket. You can build and run the Coke Oven as soon as Tier 3 unlocks, then count its bricks in the next quest.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "immersiveengineering:hammer"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            10
+          ],
+          "x": -32,
+          "y": 0,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "immersiveengineering:hammer"},
+                  {"reg": "minecraft:item", "count": 1, "id": "immersiveengineering:wirecutter"},
+                  {"reg": "minecraft:item", "count": 16, "id": "immersiveengineering:treated_wood_horizontal"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 200,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "name": "Build a Coke Oven",
+          "desc": "Craft 27 Coke Bricks. Assemble a 3 × 3 × 3 cube and use the Engineer’s Hammer on the center of one side. Run coal through it for Coal Coke and Creosote Oil.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "immersiveengineering:cokebrick"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            11
+          ],
+          "x": -120,
+          "y": 54,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 27, "id": "immersiveengineering:cokebrick"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 250,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "name": "Wind, Water and LV Power",
+          "desc": "Make a Windmill, a Waterwheel, an LV Capacitor and eight Copper Wire Coils. Use the Engineer’s Manual to plan where your dynamo and wiring will go.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "immersiveengineering:watermill"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            11
+          ],
+          "x": 40,
+          "y": 54,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "immersiveengineering:watermill"},
+                  {"reg": "minecraft:item", "count": 1, "id": "immersiveengineering:windmill"},
+                  {"reg": "minecraft:item", "count": 1, "id": "immersiveengineering:capacitor_lv"},
+                  {"reg": "minecraft:item", "count": 8, "id": "immersiveengineering:wirecoil_copper"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 250,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "name": "Smelt Your First Steel",
+          "desc": "Make 27 Blast Bricks and assemble the Crude Blast Furnace using the Engineer’s Manual. Run iron with Coal Coke or charcoal until you have 16 steel ingots.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "immersiveengineering:ingot_steel"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            12
+          ],
+          "x": -120,
+          "y": 108,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 27, "id": "immersiveengineering:blastbrick"},
+                  {"reg": "minecraft:item", "count": 16, "id": "immersiveengineering:ingot_steel"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 300,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "name": "High-Voltage Grid",
+          "desc": "Bring an HV Capacitor and eight Alternating Flux Wire Coils. Check connector voltage and keep high-voltage lines away from walkways.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "alternatingflux:wirecoil_af"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            14
+          ],
+          "x": -47,
+          "y": 108,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "immersiveengineering:capacitor_hv"},
+                  {"reg": "minecraft:item", "count": 8, "id": "alternatingflux:wirecoil_af"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 300,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 63,
+          "name": "Start Low-Voltage Power",
+          "desc": "Craft a Kinetic Dynamo and four LV Wire Connectors. Mount the windmill or water wheel on the dynamo, then connect it to the LV Capacitor. Use two connectors and a Copper Wire Coil. Check the Engineer’s Manual for placement and the capacitor’s input face.",
+          "icon": {"reg": "minecraft:item", "id": "immersiveengineering:dynamo", "count": 1},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            14
+          ],
+          "x": 112,
+          "y": 108,
+          "tasks": [
+            {
+              "id": 0,
+              "type": "bq_standard:retrieval",
+              "data": {
+                "consume": false,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "partialMatch": true,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "id": "immersiveengineering:dynamo", "count": 1},
+                  {"reg": "minecraft:item", "id": "immersiveengineering:connector_lv", "count": 4}
+                ]
+              }
+            }
+          ],
+          "rewards": []
+        },
+        {
+          "id": 18,
+          "name": "Ender IO Alloy Workshop",
+          "desc": "Make an Alloy Smelter and SAG Mill, then build item and energy conduits and smelt Vibrant Alloy. Use JEI’s machine categories to check the ingredients and power each machine before testing it.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "enderio:alloy_smelter"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            13,
+            14
+          ],
+          "x": -114,
+          "y": 163,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "enderio:alloy_smelter"},
+                  {"reg": "minecraft:item", "count": 1, "id": "enderio:sag_mill"},
+                  {"reg": "minecraft:item", "count": 8, "id": "enderio:energy_conduit"},
+                  {"reg": "minecraft:item", "count": 8, "id": "enderio:item_conduit"},
+                  {"reg": "minecraft:item", "count": 4, "id": "enderio:vibrant_alloy_ingot"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 400,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "name": "Press and Crusher Parts",
+          "desc": "Collect the engineering blocks and steel plates for your workshop. Use the Engineer’s Manual or JEI multiblock categories for shape, total materials and the hammer activation spot.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "immersiveengineering:plate_steel"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            13,
+            14
+          ],
+          "x": -38,
+          "y": 163,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 4, "id": "immersiveengineering:heavy_engineering"},
+                  {"reg": "minecraft:item", "count": 4, "id": "immersiveengineering:light_engineering"},
+                  {"reg": "minecraft:item", "count": 2, "id": "immersiveengineering:rs_engineering"},
+                  {"reg": "minecraft:item", "count": 16, "id": "immersiveengineering:plate_steel"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 350,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 64,
+          "name": "Grow Crops with Power",
+          "desc": "Craft a Garden Cloche. Supply water, LV power, a seed and matching soil. Start with wheat seeds and dirt. Put a container by the item output and check it for your first harvest.",
+          "icon": {"reg": "minecraft:item", "id": "immersiveengineering:cloche", "count": 1},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            63
+          ],
+          "x": 112,
+          "y": 163,
+          "tasks": [
+            {
+              "id": 0,
+              "type": "bq_standard:retrieval",
+              "data": {
+                "consume": false,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "partialMatch": true,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "id": "immersiveengineering:cloche", "count": 1}
+                ]
+              }
+            }
+          ],
+          "rewards": []
+        },
+        {
+          "id": 19,
+          "name": "Unlock Digital Storage",
+          "desc": "Finish Press and Crusher Parts, High-Voltage Grid, and Ender IO Alloy Workshop. Carry the steel, Energetic Alloy, silicon and Nether Star to unlock Tier 4: ME Storage automatically.",
+          "icon": {"reg": "minecraft:item", "id": "minecraft:nether_star", "count": 1},
+          "main": true,
+          "auto_claim": true,
+          "reqs": [
+            15,
+            16,
+            18
+          ],
+          "x": -76,
+          "y": 219,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 32, "id": "immersiveengineering:ingot_steel"},
+                  {"reg": "minecraft:item", "count": 16, "id": "enderio:energetic_alloy_ingot"},
+                  {"reg": "minecraft:item", "count": 32, "id": "enderio:silicon"},
+                  {"reg": "minecraft:item", "count": 1, "id": "minecraft:nether_star"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "hideBlockIcon": false,
+                "asScript": false,
+                "description": "Grants stage_tier4_ae2",
+                "viaPlayer": false,
+                "title": "Unlock Tier 4: AE2",
+                "command": "decstages add VAR_NAME stage_tier4_ae2"
+              },
+              "id": 0,
+              "type": "bq_standard:command"
+            },
+            {
+              "data": {
+                "amount": 10,
+                "isLevels": true
+              },
+              "id": 1,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "name": "Diesel and Steam",
+          "desc": "Collect Graphite Electrodes, an Alternator and a bucket of Diesel. Consult the installed engineering manuals for the refinery and turbine layouts.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "immersivetechnology:alternator"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            15
+          ],
+          "x": 40,
+          "y": 219,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 3, "id": "immersiveengineering:graphite_electrode"},
+                  {"reg": "minecraft:item", "count": 1, "id": "immersivetechnology:alternator"},
+                  {"reg": "minecraft:item", "count": 1, "id": "immersivepetroleum:diesel_bucket"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 400,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Tier 4: ME Storage",
+      "desc": "Unlock Digital Storage in Tier 3 first. Build a powered AE2 network and automate crafting.",
+      "icon": {"reg": "minecraft:item", "id": "ae2:drive", "count": 1},
+      "quests": [
+        {
+          "id": 20,
+          "name": "Meteor Quartz and Processors",
+          "desc": "Find an AE2 meteorite and collect Certus Quartz and processor presses. Make a Charger and Inscriber. To get Fluix Crystals, drop Charged Certus Quartz, Nether Quartz and Redstone together in water.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "ae2:inscriber"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            19
+          ],
+          "x": 0,
+          "y": 0,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "ae2:inscriber"},
+                  {"reg": "minecraft:item", "count": 1, "id": "ae2:charger"},
+                  {"reg": "minecraft:item", "count": 16, "id": "ae2:certus_quartz_crystal"},
+                  {"reg": "minecraft:item", "count": 16, "id": "ae2:fluix_crystal"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 400,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 21,
+          "name": "Build the ME Network",
+          "desc": "Make a Controller, ME Drive, ME Crafting Terminal and 4k Item Storage Cell. The next quest shows how to supply power and connect the parts.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "ae2:drive"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            20
+          ],
+          "x": 0,
+          "y": 56,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "ae2:controller"},
+                  {"reg": "minecraft:item", "count": 1, "id": "ae2:drive"},
+                  {"reg": "minecraft:item", "count": 1, "id": "ae2:crafting_terminal"},
+                  {"reg": "minecraft:item", "count": 1, "id": "ae2:item_storage_cell_4k"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 500,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 22,
+          "name": "Route ME Connections",
+          "desc": "Make ME Conduits and ME Wire Connectors. Use the appropriate kind of cable or conduit for your channels and check the connection from the terminal.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "enderio:me_conduit"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            21
+          ],
+          "x": -88,
+          "y": 112,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 8, "id": "enderio:me_conduit"},
+                  {"reg": "minecraft:item", "count": 2, "id": "more_immersive_wires:ae_connector"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 500,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 23,
+          "name": "Build Autocrafting Parts",
+          "desc": "Collect Molecular Assemblers, Pattern Providers, Crafting Units and Blank Patterns. A later task walks through submitting a crafting job.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "ae2:molecular_assembler"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            21
+          ],
+          "x": 0,
+          "y": 112,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 2, "id": "ae2:molecular_assembler"},
+                  {"reg": "minecraft:item", "count": 2, "id": "ae2:pattern_provider"},
+                  {"reg": "minecraft:item", "count": 2, "id": "ae2:crafting_unit"},
+                  {"reg": "minecraft:item", "count": 16, "id": "ae2:blank_pattern"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 600,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 65,
+          "name": "Power Your ME Network",
+          "desc": "Craft an Energy Acceptor and four Fluix ME Glass Cables. Feed FE from your workshop into the Acceptor, then connect it to your ME Drive and terminal. Install a storage cell and deposit a test stack.",
+          "icon": {"reg": "minecraft:item", "id": "ae2:energy_acceptor", "count": 1},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            21
+          ],
+          "x": 88,
+          "y": 112,
+          "tasks": [
+            {
+              "id": 0,
+              "type": "bq_standard:retrieval",
+              "data": {
+                "consume": false,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "partialMatch": true,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "id": "ae2:energy_acceptor", "count": 1},
+                  {"reg": "minecraft:item", "id": "ae2:fluix_glass_cable", "count": 4}
+                ]
+              }
+            }
+          ],
+          "rewards": []
+        },
+        {
+          "id": 24,
+          "name": "Wireless Storage and Base Defense",
+          "desc": "Obtain a Wireless Crafting Terminal and an M134 Guardian Rotary Turret. Use JEI for the terminal and the Gun Smith Table for the turret. Add a Wireless Access Point to use the terminal near your base.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "turrettacz:m134_guardian_rotary_turret"},
+          "main": true,
+          "auto_claim": false,
+          "reqs": [
+            22,
+            23
+          ],
+          "x": -44,
+          "y": 168,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "ae2:wireless_crafting_terminal"},
+                  {"reg": "minecraft:item", "count": 1, "id": "turrettacz:m134_guardian_rotary_turret"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "rewards": [
+                  {"reg": "minecraft:item", "count": 1, "id": "ae2:item_storage_cell_16k"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:item"
+            },
+            {
+              "data": {
+                "amount": 15,
+                "isLevels": true
+              },
+              "id": 1,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 67,
+          "name": "Run a Crafting Job",
+          "desc": "Combine a Crafting Unit with a 1k ME Storage Component to make 1k Crafting Storage. Connect it as a crafting CPU. Encode a simple recipe like sticks in a Pattern Encoding Terminal, put the pattern in a Pattern Provider beside a Molecular Assembler and request the item.",
+          "icon": {"reg": "minecraft:item", "id": "ae2:1k_crafting_storage", "count": 1},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            23
+          ],
+          "x": 20,
+          "y": 168,
+          "tasks": [
+            {
+              "id": 0,
+              "type": "bq_standard:retrieval",
+              "data": {
+                "consume": false,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "partialMatch": true,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "id": "ae2:1k_crafting_storage", "count": 1}
+                ]
+              }
+            }
+          ],
+          "rewards": []
+        },
+        {
+          "id": 66,
+          "name": "Import from a Chest",
+          "desc": "Craft an ME Import Bus from an Annihilation Core, two iron ingots and a sticky piston. Put the bus on a chest and connect it to your powered ME network. Drop a stack in the chest and check that it appears in the terminal.",
+          "icon": {"reg": "minecraft:item", "id": "ae2:import_bus", "count": 1},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            65
+          ],
+          "x": 88,
+          "y": 168,
+          "tasks": [
+            {
+              "id": 0,
+              "type": "bq_standard:retrieval",
+              "data": {
+                "consume": false,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "partialMatch": true,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "id": "ae2:import_bus", "count": 1}
+                ]
+              }
+            }
+          ],
+          "rewards": []
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Ars Nouveau",
+      "desc": "Start casting spells, gather Source and assemble an enchanting workshop.",
+      "icon": {"reg": "minecraft:item", "id": "ars_nouveau:novice_spell_book", "count": 1},
+      "quests": [
+        {
+          "id": 42,
+          "name": "Make a Novice Spell Book",
+          "desc": "Craft a Novice Spell Book. Open its spell list and start with a form, such as Touch, followed by an effect. The Worn Notebook explains spell creation and glyphs.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "ars_nouveau:novice_spell_book"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [],
+          "x": 0,
+          "y": 0,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "ars_nouveau:novice_spell_book"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 100,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 43,
+          "name": "Gather Source and Make Gems",
+          "desc": "Make an Imbuement Chamber, Source Jar and Agronomic Sourcelink. Place the Sourcelink near growing crops and put a jar nearby. Use the chamber to turn lapis into Source Gems.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "ars_nouveau:source_jar"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            42
+          ],
+          "x": 0,
+          "y": 54,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "ars_nouveau:imbuement_chamber"},
+                  {"reg": "minecraft:item", "count": 1, "id": "ars_nouveau:source_jar"},
+                  {"reg": "minecraft:item", "count": 1, "id": "ars_nouveau:agronomic_sourcelink"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 200,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 44,
+          "name": "Build a Scribe’s Workshop",
+          "desc": "Craft the Apprentice Spell Book, Enchanting Apparatus and Scribe’s Table. Use the Scribe’s Table to make glyphs. The Apparatus needs an Arcane Core and pedestals for enchanting recipes.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "ars_nouveau:apprentice_spell_book"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            43
+          ],
+          "x": -48,
+          "y": 108,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "ars_nouveau:apprentice_spell_book"},
+                  {"reg": "minecraft:item", "count": 1, "id": "ars_nouveau:enchanting_apparatus"},
+                  {"reg": "minecraft:item", "count": 1, "id": "ars_nouveau:scribes_table"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 300,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 46,
+          "name": "Cast from a Spell Turret",
+          "desc": "Make a Basic Spell Turret and Volcanic Sourcelink. Fill a nearby Source Jar, set a spell on the turret and test it away from your main walkway.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "ars_nouveau:basic_spell_turret"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            43
+          ],
+          "x": 56,
+          "y": 108,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "ars_nouveau:basic_spell_turret"},
+                  {"reg": "minecraft:item", "count": 1, "id": "ars_nouveau:volcanic_sourcelink"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 250,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 45,
+          "name": "Make an Archmage Spell Book",
+          "desc": "Upgrade your Apprentice Spell Book using the Archmage recipe in JEI. Check the Worn Notebook for the higher-tier effects it can cast.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "ars_nouveau:archmage_spell_book"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            44
+          ],
+          "x": -104,
+          "y": 163,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "ars_nouveau:archmage_spell_book"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 6,
+                "isLevels": true
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 68,
+          "name": "Set Up the Apparatus",
+          "desc": "Make an Arcane Core and four Arcane Pedestals using Sourcestone, Source Gems and gold. Put the Enchanting Apparatus on the Core, place pedestals around it and keep a filled Source Jar nearby. Use the Worn Notebook for the setup and JEI to select an Enchanting Apparatus recipe.",
+          "icon": {"reg": "minecraft:item", "id": "ars_nouveau:arcane_core", "count": 1},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            44
+          ],
+          "x": -48,
+          "y": 163,
+          "tasks": [
+            {
+              "id": 0,
+              "type": "bq_standard:retrieval",
+              "data": {
+                "consume": false,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "partialMatch": true,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "id": "ars_nouveau:arcane_core", "count": 1},
+                  {"reg": "minecraft:item", "id": "ars_nouveau:arcane_pedestal", "count": 4}
+                ]
+              }
+            }
+          ],
+          "rewards": []
+        },
+        {
+          "id": 69,
+          "name": "Light Up the Trail",
+          "desc": "At the Scribe’s Table, select the Light glyph and provide a lantern, a torch and the displayed experience cost. Keep the glyph in your inventory until this task checks off, then learn it and make a Touch > Light spell for sheltered routes.",
+          "icon": {"reg": "minecraft:item", "id": "ars_nouveau:glyph_light", "count": 1},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            44
+          ],
+          "x": 8,
+          "y": 163,
+          "tasks": [
+            {
+              "id": 0,
+              "type": "bq_standard:retrieval",
+              "data": {
+                "consume": false,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "partialMatch": true,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "id": "ars_nouveau:glyph_light", "count": 1}
+                ]
+              }
+            }
+          ],
+          "rewards": []
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Food and Field Gear",
+      "desc": "Cook meals, prepare storm alerts and set up transport and storage.",
+      "icon": {"reg": "minecraft:item", "id": "farmersdelight:cooking_pot", "count": 1},
+      "quests": [
+        {
+          "id": 47,
+          "name": "Build a Field Kitchen",
+          "desc": "Craft a Cooking Pot, Stove and Cutting Board. Put the pot over a heat source and check JEI for recipes. The cutting board can prepare ingredients before cooking.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "farmersdelight:cooking_pot"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [],
+          "x": -90,
+          "y": 0,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "farmersdelight:cooking_pot"},
+                  {"reg": "minecraft:item", "count": 1, "id": "farmersdelight:stove"},
+                  {"reg": "minecraft:item", "count": 1, "id": "farmersdelight:cutting_board"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 100,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 49,
+          "name": "Set Up Tornado Alerts",
+          "desc": "Craft a Tornado Sensor and a Tornado Siren. Place them near your shelter and read the Weather2 tooltips for their detection and warning behavior.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "weather2:tornado_siren"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [],
+          "x": -30,
+          "y": 0,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "weather2:tornado_sensor"},
+                  {"reg": "minecraft:item", "count": 1, "id": "weather2:tornado_siren"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 200,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 50,
+          "name": "Link Two Waystones",
+          "desc": "Obtain two Waystones. Place and activate one at home and another at a safe outpost. Check the travel cost before relying on the route.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "waystones:waystone"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [],
+          "x": 30,
+          "y": 0,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 2, "id": "waystones:waystone"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 200,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 51,
+          "name": "Upgrade to Netherite Backpacks",
+          "desc": "Obtain a Diamond Backpack and a Netherite Backpack. Upgrading uses the previous backpack, so keep a second Diamond Backpack for the task check.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "sophisticatedbackpacks:netherite_backpack"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [],
+          "x": 90,
+          "y": 0,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "sophisticatedbackpacks:diamond_backpack"},
+                  {"reg": "minecraft:item", "count": 1, "id": "sophisticatedbackpacks:netherite_backpack"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 500,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 48,
+          "name": "Cook Meals for a Long Trip",
+          "desc": "Use Farmer’s Delight recipes to make Steak and Potatoes and Roast Chicken. Check JEI for cooking and serving containers. Carry the requested meals before you leave.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "farmersdelight:steak_and_potatoes"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [
+            47
+          ],
+          "x": -90,
+          "y": 58,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 4, "id": "farmersdelight:steak_and_potatoes"},
+                  {"reg": "minecraft:item", "count": 2, "id": "farmersdelight:roast_chicken"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 200,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Ruins and Wilds",
+      "desc": "Reconnoiter abandoned settlements and face Mowzie’s creatures.",
+      "icon": {"reg": "minecraft:item", "id": "minecraft:spyglass", "count": 1},
+      "quests": [
+        {
+          "id": 39,
+          "name": "Scout the Lost City",
+          "desc": "Enter a Lost City structure in the Overworld. Mark the route on your map and look for armed patrols before you go in.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "the_lost_city:secret_paper"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [],
+          "x": -68,
+          "y": 0,
+          "tasks": [
+            {
+              "data": {
+                "visible": false,
+                "invert": false,
+                "invertDistance": false,
+                "range": -1,
+                "structure": "the_lost_city:city",
+                "hideInfo": false,
+                "posX": 0,
+                "posY": 64,
+                "posZ": 0,
+                "biome": "",
+                "name": "Visit The Lost City",
+                "dimension": "minecraft:overworld",
+                "taxiCabDist": false
+              },
+              "id": 0,
+              "type": "bq_standard:location"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 250,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 40,
+          "name": "Visit an Abandoned City",
+          "desc": "Find and enter an Abandoned Urban Remaster city. Check the route out before looting enclosed rooms.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "minecraft:compass"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [],
+          "x": 0,
+          "y": 0,
+          "tasks": [
+            {
+              "data": {
+                "visible": false,
+                "invert": false,
+                "invertDistance": false,
+                "range": -1,
+                "structure": "abandoned_urban:city",
+                "hideInfo": false,
+                "posX": 0,
+                "posY": 64,
+                "posZ": 0,
+                "biome": "",
+                "name": "Visit Abandoned Urban City",
+                "dimension": "minecraft:overworld",
+                "taxiCabDist": false
+              },
+              "id": 0,
+              "type": "bq_standard:location"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 250,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 41,
+          "name": "Visit a Roadside Gas Station",
+          "desc": "Enter a gas station from Abandoned Structures. Check nearby buildings and mark the road back to shelter.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "minecraft:lantern"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [],
+          "x": 68,
+          "y": 0,
+          "tasks": [
+            {
+              "data": {
+                "visible": false,
+                "invert": false,
+                "invertDistance": false,
+                "range": -1,
+                "structure": "abandoned_structures:gas_station",
+                "hideInfo": false,
+                "posX": 0,
+                "posY": 64,
+                "posZ": 0,
+                "biome": "",
+                "name": "Visit Gas Station",
+                "dimension": "minecraft:overworld",
+                "taxiCabDist": false
+              },
+              "id": 0,
+              "type": "bq_standard:location"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 200,
+                "isLevels": false
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 36,
+          "name": "Ferrous Wroughtnaut",
+          "desc": "Locate an underground Wrought Chamber and defeat the Ferrous Wroughtnaut (strike his back after he slams).",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "mowziesmobs:wrought_axe"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [],
+          "x": -68,
+          "y": 58,
+          "tasks": [
+            {
+              "data": {
+                "targetData": {},
+                "targetType": {"reg": "minecraft:entity", "count": 1, "id": "mowziesmobs:ferrous_wroughtnaut"},
+                "damageType": "",
+                "subtypes": true
+              },
+              "id": 0,
+              "type": "bq_standard:hunt"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 5,
+                "isLevels": true
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 37,
+          "name": "Frostmaw",
+          "desc": "Hunt the Frostmaw in snowy biomes for its Ice Crystal.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "mowziesmobs:ice_crystal"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [],
+          "x": 0,
+          "y": 58,
+          "tasks": [
+            {
+              "data": {
+                "targetData": {},
+                "targetType": {"reg": "minecraft:entity", "count": 1, "id": "mowziesmobs:frostmaw"},
+                "damageType": "",
+                "subtypes": true
+              },
+              "id": 0,
+              "type": "bq_standard:hunt"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 5,
+                "isLevels": true
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 38,
+          "name": "Umvuthi, the Sunbird",
+          "desc": "Seek out Umvuthi in the Savanna Umvuthana Grove.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "mowziesmobs:sol_visage"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [],
+          "x": 68,
+          "y": 58,
+          "tasks": [
+            {
+              "data": {
+                "targetData": {},
+                "targetType": {"reg": "minecraft:entity", "count": 1, "id": "mowziesmobs:umvuthi"},
+                "damageType": "",
+                "subtypes": true
+              },
+              "id": 0,
+              "type": "bq_standard:hunt"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 6,
+                "isLevels": true
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Cataclysm Bosses",
+      "desc": "Use Cataclysm’s eyes to locate boss structures in the relevant dimension.",
+      "icon": {"reg": "minecraft:item", "id": "cataclysm:monstrous_eye", "count": 1},
+      "quests": [
+        {
+          "id": 25,
+          "name": "Netherite Monstrosity",
+          "desc": "Locate the Soul Black Smith in the Nether with Eye of Monstrous and defeat the Netherite Monstrosity.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "cataclysm:monstrous_eye"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [],
+          "x": -96,
+          "y": 0,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "cataclysm:monstrous_eye"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            },
+            {
+              "data": {
+                "targetData": {},
+                "targetType": {"reg": "minecraft:entity", "count": 1, "id": "cataclysm:netherite_monstrosity"},
+                "damageType": "",
+                "subtypes": true
+              },
+              "id": 1,
+              "type": "bq_standard:hunt"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "rewards": [
+                  {"reg": "minecraft:item", "count": 4, "id": "minecraft:netherite_ingot"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:item"
+            },
+            {
+              "data": {
+                "amount": 10,
+                "isLevels": true
+              },
+              "id": 1,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 26,
+          "name": "Ignis, Lord of the Arena",
+          "desc": "Craft Eye of Flame to locate the Burning Arena and defeat Ignis.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "cataclysm:flame_eye"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [],
+          "x": -32,
+          "y": 0,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "cataclysm:flame_eye"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            },
+            {
+              "data": {
+                "targetData": {},
+                "targetType": {"reg": "minecraft:entity", "count": 1, "id": "cataclysm:ignis"},
+                "damageType": "",
+                "subtypes": true
+              },
+              "id": 1,
+              "type": "bq_standard:hunt"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "rewards": [
+                  {"reg": "minecraft:item", "count": 2, "id": "cataclysm:ignitium_ingot"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:item"
+            },
+            {
+              "data": {
+                "amount": 15,
+                "isLevels": true
+              },
+              "id": 1,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 27,
+          "name": "The Harbinger",
+          "desc": "Follow Eye of Mech to the Ancient Factory and destroy The Harbinger.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "cataclysm:mech_eye"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [],
+          "x": 32,
+          "y": 0,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "cataclysm:mech_eye"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            },
+            {
+              "data": {
+                "targetData": {},
+                "targetType": {"reg": "minecraft:entity", "count": 1, "id": "cataclysm:the_harbinger"},
+                "damageType": "",
+                "subtypes": true
+              },
+              "id": 1,
+              "type": "bq_standard:hunt"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 15,
+                "isLevels": true
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 28,
+          "name": "Ender Guardian",
+          "desc": "Venture to the Ruined Citadel in the End with Eye of Void and slay the Ender Guardian.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "cataclysm:void_eye"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [],
+          "x": 96,
+          "y": 0,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "cataclysm:void_eye"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            },
+            {
+              "data": {
+                "targetData": {},
+                "targetType": {"reg": "minecraft:entity", "count": 1, "id": "cataclysm:ender_guardian"},
+                "damageType": "",
+                "subtypes": true
+              },
+              "id": 1,
+              "type": "bq_standard:hunt"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 15,
+                "isLevels": true
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 29,
+          "name": "The Leviathan",
+          "desc": "Dive into the Sunken City using Eye of Abyss and defeat The Leviathan.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "cataclysm:abyss_eye"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [],
+          "x": -64,
+          "y": 60,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "cataclysm:abyss_eye"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            },
+            {
+              "data": {
+                "targetData": {},
+                "targetType": {"reg": "minecraft:entity", "count": 1, "id": "cataclysm:the_leviathan"},
+                "damageType": "",
+                "subtypes": true
+              },
+              "id": 1,
+              "type": "bq_standard:hunt"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 15,
+                "isLevels": true
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 30,
+          "name": "Ancient Remnant",
+          "desc": "Use Eye of Desert to enter the Cursed Pyramid and fell the Ancient Remnant.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "cataclysm:desert_eye"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [],
+          "x": 0,
+          "y": 60,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "cataclysm:desert_eye"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            },
+            {
+              "data": {
+                "targetData": {},
+                "targetType": {"reg": "minecraft:entity", "count": 1, "id": "cataclysm:ancient_remnant"},
+                "damageType": "",
+                "subtypes": true
+              },
+              "id": 1,
+              "type": "bq_standard:hunt"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 15,
+                "isLevels": true
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 31,
+          "name": "Maledictus",
+          "desc": "Follow Eye of Curse into the Frosted Prison and defeat Maledictus.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "cataclysm:cursed_eye"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [],
+          "x": 64,
+          "y": 60,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 1, "id": "cataclysm:cursed_eye"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            },
+            {
+              "data": {
+                "targetData": {},
+                "targetType": {"reg": "minecraft:entity", "count": 1, "id": "cataclysm:maledictus"},
+                "damageType": "",
+                "subtypes": true
+              },
+              "id": 1,
+              "type": "bq_standard:hunt"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "rewards": [
+                  {"reg": "minecraft:item", "count": 2, "id": "cataclysm:cursium_ingot"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:item"
+            },
+            {
+              "data": {
+                "amount": 15,
+                "isLevels": true
+              },
+              "id": 1,
+              "type": "bq_standard:xp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Dimensional Bosses",
+      "desc": "Track the four Bosses of Mass Destruction across the Overworld, Nether and End.",
+      "icon": {"reg": "minecraft:item", "id": "bosses_of_mass_destruction:soul_star", "count": 1},
+      "quests": [
+        {
+          "id": 32,
+          "name": "Night Lich",
+          "desc": "Gather 4 Soul Stars to locate a Lich Tower and defeat the Night Lich.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "bosses_of_mass_destruction:soul_star"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [],
+          "x": -90,
+          "y": 0,
+          "tasks": [
+            {
+              "data": {
+                "partialMatch": true,
+                "autoConsume": false,
+                "ignoreNBT": true,
+                "consume": false,
+                "requiredItems": [
+                  {"reg": "minecraft:item", "count": 4, "id": "bosses_of_mass_destruction:soul_star"}
+                ]
+              },
+              "id": 0,
+              "type": "bq_standard:retrieval"
+            },
+            {
+              "data": {
+                "targetData": {},
+                "targetType": {"reg": "minecraft:entity", "count": 1, "id": "bosses_of_mass_destruction:lich"},
+                "damageType": "",
+                "subtypes": true
+              },
+              "id": 1,
+              "type": "bq_standard:hunt"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 10,
+                "isLevels": true
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 33,
+          "name": "Void Blossom",
+          "desc": "Follow Void Lilies deep underground to slay the Void Blossom.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "bosses_of_mass_destruction:crystal_fruit"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [],
+          "x": -30,
+          "y": 0,
+          "tasks": [
+            {
+              "data": {
+                "targetData": {},
+                "targetType": {"reg": "minecraft:entity", "count": 1, "id": "bosses_of_mass_destruction:void_blossom"},
+                "damageType": "",
+                "subtypes": true
+              },
+              "id": 0,
+              "type": "bq_standard:hunt"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 10,
+                "isLevels": true
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 34,
+          "name": "Nether Gauntlet",
+          "desc": "Break into the Gauntlet Arena in the Nether and defeat the Nether Gauntlet.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "bosses_of_mass_destruction:blazing_eye"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [],
+          "x": 30,
+          "y": 0,
+          "tasks": [
+            {
+              "data": {
+                "targetData": {},
+                "targetType": {"reg": "minecraft:entity", "count": 1, "id": "bosses_of_mass_destruction:gauntlet"},
+                "damageType": "",
+                "subtypes": true
+              },
+              "id": 0,
+              "type": "bq_standard:hunt"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 12,
+                "isLevels": true
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        },
+        {
+          "id": 35,
+          "name": "Obsidilith",
+          "desc": "Build/locate an Obsidilith arena in the End and shatter the Obsidilith.",
+          "icon": {"reg": "minecraft:item", "count": 1, "id": "bosses_of_mass_destruction:obsidian_heart"},
+          "main": false,
+          "auto_claim": false,
+          "reqs": [],
+          "x": 90,
+          "y": 0,
+          "tasks": [
+            {
+              "data": {
+                "targetData": {},
+                "targetType": {"reg": "minecraft:entity", "count": 1, "id": "bosses_of_mass_destruction:obsidilith"},
+                "damageType": "",
+                "subtypes": true
+              },
+              "id": 0,
+              "type": "bq_standard:hunt"
+            }
+          ],
+          "rewards": [
+            {
+              "data": {
+                "amount": 15,
+                "isLevels": true
+              },
+              "id": 0,
+              "type": "bq_standard:xp"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

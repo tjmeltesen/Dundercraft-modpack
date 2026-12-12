@@ -259,8 +259,11 @@ All 129 entries from the [v1.0.13 manifest][release-manifest], including depende
 | --- | --- | --- |
 | Architectury API | Lets mods share code across different mod loaders. | Client + server |
 | Balm | Provides shared cross-loader tools for mods such as Waystones. | Client + server |
+| Better Questing | Tiered quest book and progression tracker. | Client + server |
+| Better Questing - Standard Expansion | Standard tasks and rewards for Better Questing. | Client + server |
 | Cloth Config API | Provides configuration screens for other mods. | Client + server |
 | Controlling | Adds search and conflict detection to the key bindings menu. | Client only |
+| Decursio Stages | Stage command rewards from Better Questing milestones (item restriction locks disabled). | Client + server |
 | Entity Model Features | Lets resource packs change entity models and animations. | Client only |
 | Entity Texture Features | Supports varied and emissive entity textures from resource packs. | Client only |
 | Fancy Hotbar | Lets resource packs style the hotbar. | Client only |
@@ -272,6 +275,8 @@ All 129 entries from the [v1.0.13 manifest][release-manifest], including depende
 | Nature's Compass | Helps locate a selected biome. | Client + server |
 | Polymorph | Lets you choose an output when recipes share the same inputs. | Client + server |
 | Searchables | Provides search tools for mods such as Controlling. | Client only |
+| Sophisticated Backpacks | Upgradeable backpacks with pickup, magnet, feeding, and compacting upgrades. | Client + server |
+| Sophisticated Core | Shared core library for Sophisticated Backpacks. | Client + server |
 | Waystones | Adds discoverable and craftable teleport points. | Client + server |
 
 </details>
