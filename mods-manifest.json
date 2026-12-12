@@ -1410,6 +1410,52 @@
       "source": "curseforge",
       "project_id": 238857,
       "file_id": 6266840
+    },
+    {
+      "slug": "sound-physics-remastered",
+      "file": "sound-physics-remastered-forge-1.20.1-1.5.1.jar",
+      "url": "https://cdn.modrinth.com/data/qyVF9oeo/versions/x0sJ9PeR/sound-physics-remastered-forge-1.20.1-1.5.1.jar",
+      "sha512": "5509a7b51ec1d57aae2af0a0200bda474539fcfe28303f3ff0158ba95b8e7a88ae023d8a9bd97d4626a6a8ce809506e19cdcb05b76e8be5bf8a0450c5d6a46b1",
+      "sha1": "944b4673bcab118f411d050b2cd6b693262bb664",
+      "size": 206984,
+      "side": "client-only",
+      "source": "modrinth"
+    },
+    {
+      "slug": "eerie-music",
+      "file": "eeriemusic-1.18.2-1.20.1-1.6.jar",
+      "url": "https://www.curseforge.com/api/v1/mods/924274/files/6195921/download",
+      "sha512": "a314c64d91a5c306dda6e54ae01ab2fdc0e93ac48bf779f9bc5355c4f0e0d7e0ecdbaa54b0ec256c7cbde7d21cd8de17f98e966a46a9c6b4524b34541a2b56e5",
+      "sha1": "3be6fbd71163363725039d8b8059234bbd2711e4",
+      "size": 209014747,
+      "side": "client-only",
+      "source": "curseforge",
+      "project_id": 924274,
+      "file_id": 6195921
+    },
+    {
+      "slug": "biome-music",
+      "file": "biomemusic-1.20.1-4.1.jar",
+      "url": "https://www.curseforge.com/api/v1/mods/840873/files/8318253/download",
+      "sha512": "498faabb9c78ed5c8e5612a65c777395fe87505403deba784a64f0e3379a4b02e13c6d8617a1fc6d767e899c8dc0f108325a8cd9e0075fde4aba47ffc9eb791a",
+      "sha1": "f802fa65812616761afd6a292c2b431955caec9d",
+      "size": 47528,
+      "side": "client-only",
+      "source": "curseforge",
+      "project_id": 840873,
+      "file_id": 8318253
+    },
+    {
+      "slug": "cupboard",
+      "file": "cupboard-1.20.1-4.2.jar",
+      "url": "https://www.curseforge.com/api/v1/mods/326652/files/8889041/download",
+      "sha512": "d13cb07941f30eee083d17dd65f50bdfe32e6d62d981ba850491fe6ae58bc47069f2969a54ec1dd6e07ffde081a471bc5659a1e4f4b78206495db04155abfd64",
+      "sha1": "db25dfc4935b7f1bde62c69f13a7b70e2ecd9f2f",
+      "size": 33422,
+      "side": "client-only",
+      "source": "curseforge",
+      "project_id": 326652,
+      "file_id": 8889041
     }
   ],
   "resourcepacks": [
