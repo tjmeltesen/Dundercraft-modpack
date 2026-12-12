@@ -72,27 +72,69 @@ for fname, m in wanted.items():
 print(f"Synced {len(wanted)} server mods into {mods_dir}")
 PYEOF
 
-if [ -d "$REPO_DIR/config" ]; then
-  cp -r "$REPO_DIR/config/." "$SERVER_DIR/config/"
-  if [ -f "$REPO_DIR/config/sem-common.toml" ]; then
-    # Only dedicated servers ship the PMC garrison rule.
-    sed -i 's/^\([[:space:]]*enableVillageGarrison = \)false/\1true/' "$SERVER_DIR/config/sem-common.toml"
-  fi
-fi
+"$PY" - "$REPO_DIR" "$SERVER_DIR" <<'PYEOF'
+import os, shutil, sys
+from pathlib import Path
 
-if [ -d "$REPO_DIR/defaultconfigs" ]; then
-  cp -r "$REPO_DIR/defaultconfigs/." "$SERVER_DIR/defaultconfigs/"
-fi
+repo_dir = Path(sys.argv[1])
+server_dir = Path(sys.argv[2])
+state_file = server_dir / ".dundercraft-synced-files"
+dp_dest = server_dir / ("world/datapacks" if (server_dir / "world").is_dir() else "datapacks-pending")
+groups = {
+    "config": server_dir / "config",
+    "defaultconfigs": server_dir / "defaultconfigs",
+    "datapacks": dp_dest,
+}
 
-# Ship datapacks into world/datapacks when world exists (else stage for first boot)
-if [ -d "$REPO_DIR/datapacks" ]; then
-  if [ -d "$SERVER_DIR/world" ]; then
-    mkdir -p "$SERVER_DIR/world/datapacks"
-    cp -r "$REPO_DIR/datapacks/." "$SERVER_DIR/world/datapacks/"
-  else
-    mkdir -p "$SERVER_DIR/datapacks-pending"
-    cp -r "$REPO_DIR/datapacks/." "$SERVER_DIR/datapacks-pending/"
-  fi
+# Remove pre-tracking stale files/dirs that were deleted before manifest tracking existed.
+for legacy in (
+    server_dir / "config/decursio_stages",
+    server_dir / "config/firstaid-common.toml",
+    server_dir / "defaultconfigs/firstaid-server.toml",
+):
+    if legacy.is_dir():
+        shutil.rmtree(legacy)
+    elif legacy.exists():
+        legacy.unlink()
+
+wanted = {}
+for name, dest_root in groups.items():
+    src_root = repo_dir / name
+    if not src_root.is_dir():
+        continue
+    for p in src_root.rglob("*"):
+        if p.is_file():
+            rel = p.relative_to(src_root).as_posix()
+            wanted[f"{name}/{rel}"] = (p, dest_root / rel, dest_root)
+
+if state_file.is_file():
+    for line in state_file.read_text(encoding="utf-8").splitlines():
+        key = line.strip()
+        if not key or key in wanted or "/" not in key:
+            continue
+        group, rel = key.split("/", 1)
+        dest_root = groups.get(group)
+        if not dest_root:
+            continue
+        stale = dest_root / rel
+        if stale.is_file():
+            print(f"Removing stale {group} file: {rel}")
+            stale.unlink()
+            parent = stale.parent
+            while parent != dest_root and parent.exists() and not any(parent.iterdir()):
+                parent.rmdir()
+                parent = parent.parent
+
+for src, dest, _ in wanted.values():
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src, dest)
+
+state_file.write_text("\n".join(sorted(wanted)) + "\n", encoding="utf-8")
+PYEOF
+
+if [ -f "$SERVER_DIR/config/sem-common.toml" ]; then
+  # Only dedicated servers ship the PMC garrison rule.
+  sed -i 's/^\([[:space:]]*enableVillageGarrison = \)false/\1true/' "$SERVER_DIR/config/sem-common.toml"
 fi
 
 # AssetSync forced resource packs (hash-check + enable on client; skip when current)

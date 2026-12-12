@@ -207,16 +207,6 @@
       "file_id": 7121624
     },
     {
-      "slug": "first-aid",
-      "file": "firstaid-1.20.1-1.1.jar",
-      "url": "https://cdn.modrinth.com/data/eTiYU57B/versions/JzYydXeE/firstaid-1.20.1-1.1.jar",
-      "sha512": "614e6f36bf1ef441446901710ed6512cb0d3878857d3b5a3bf707e50a26f53505af7330df7a4aa7b4d6efece80ae3cb34fbad549ed28986a755389bdef0538a9",
-      "sha1": "afebe3773bd8b3f902ef54c3c98864bfb0d1e00e",
-      "size": 450159,
-      "side": "both",
-      "source": "modrinth"
-    },
-    {
       "slug": "minecraft-comes-alive-reborn",
       "file": "minecraft-comes-alive-7.7.3+1.20.1-universal.jar",
       "url": "https://cdn.modrinth.com/data/1W98a849/versions/jcaQPEz7/minecraft-comes-alive-7.7.3%2B1.20.1-universal.jar",
@@ -1420,16 +1410,6 @@
       "source": "curseforge",
       "project_id": 238857,
       "file_id": 6266840
-    },
-    {
-      "slug": "decursio-stages",
-      "file": "decursio_stages-1.20.1-0.1.1b.jar",
-      "url": "https://cdn.modrinth.com/data/GjPVLTnO/versions/djhYOpcr/decursio_stages-1.20.1-0.1.1b.jar",
-      "sha512": "d0d95aaab3cb2eb76ef41063916714eca0c233a87deae232660add79a07b635aaafa60e579611978d344a8f9976b6ce90441cedd7ad16504c0e8dfe0abc38934",
-      "sha1": "f952562b258cc5bdfa8931d82cfb888f856e2fe2",
-      "size": 190862,
-      "side": "both",
-      "source": "modrinth"
     }
   ],
   "resourcepacks": [

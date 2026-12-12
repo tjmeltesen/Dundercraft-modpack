@@ -32,9 +32,9 @@ You have time for one more supply run before dark. Do you search the next buildi
 
 The [v1.0.13 download][download] contains the released experience above. These additions are in testing.
 
-- **A quest book with equipment milestones.** Better Questing gives early survival and scavenging a set of goals (press **Grave Accent** `` ` `` or check **Options → Controls → Key Binds** for BetterQuesting; there is no physical quest book item). Decursio Stages ties milestones to access to firearms and perimeter defenses, industrial equipment, and eventually AE2 storage. Sophisticated Backpacks give supply runs more carrying room.
+- **A quest book with equipment milestones.** Better Questing gives early survival and scavenging a set of goals (press **Grave Accent** `` ` `` or check **Options → Controls → Key Binds** for BetterQuesting; there is no physical quest book item), laying out milestones toward firearms and perimeter defenses, industrial equipment, and eventually AE2 storage. Sophisticated Backpacks give supply runs more carrying room.
 - **Different threats as hordes progress.** Playtest wave lists add crawlers and runners early, spitters in later waves, and brutes as the sequence advances. The mix draws from Mutants and Zombies and Infectious.
-- **Treat injuries and build a town.** First Aid adds body-part damage, so you may need to bandage an injured limb before your next run. [MCA Reborn][mca] gives villagers richer interactions and relationships, and fresh worlds start inside a walled Lost City village compound (`the_lost_city:villages_city`) with neighbors already nearby. Build homes and farms around your shelter, get to know your neighbors, and give your group a town to defend.
+- **Build and defend a town.** [MCA Reborn][mca] gives villagers richer interactions and relationships, and fresh worlds start inside a walled Lost City village compound (`the_lost_city:villages_city`) with neighbors already nearby. Build homes and farms around your shelter, get to know your neighbors, and give your group a town to defend.
 
 <details>
 <summary>Local playtest mod list</summary>
@@ -44,9 +44,7 @@ The [v1.0.13 download][download] contains the released experience above. These a
 | Advanced Wall Climber API | Dependency for Mutants and Zombies. | Client + server |
 | Better Questing | Pack quest book and progression milestones. | Client + server |
 | Better Questing Standard Expansion | Quest task and reward types. | Client + server |
-| Decursio Stages | Equipment and recipe access tied to milestones. | Client + server |
 | Dundercraft SEM Rules | Village guards and PMC weapon-drop changes. | Server only |
-| First Aid | Body-part damage and healing supplies. | Client + server |
 | Infectious | Additional undead in playtest waves. | Client + server |
 | MCA Reborn | Villager interactions and relationships for towns you build. | Client + server |
 | Mutants and Zombies | Mutants, crawlers, and other wave variants. | Client + server |
@@ -274,7 +272,6 @@ All 129 entries from the [v1.0.13 manifest][release-manifest], including depende
 | Better Questing - Standard Expansion | Standard tasks and rewards for Better Questing. | Client + server |
 | Cloth Config API | Provides configuration screens for other mods. | Client + server |
 | Controlling | Adds search and conflict detection to the key bindings menu. | Client only |
-| Decursio Stages | Stage command rewards from Better Questing milestones (item restriction locks disabled). | Client + server |
 | Entity Model Features | Lets resource packs change entity models and animations. | Client only |
 | Entity Texture Features | Supports varied and emissive entity textures from resource packs. | Client only |
 | Fancy Hotbar | Lets resource packs style the hotbar. | Client only |
