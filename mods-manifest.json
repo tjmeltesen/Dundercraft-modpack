@@ -105,6 +105,16 @@
       "note": "Built from tools/sem-rules with tools/build_sem_rules.py"
     },
     {
+      "slug": "dundercraft-boss-rules",
+      "file": "dundercraft-boss-rules-1.0.0.jar",
+      "sha512": "d607eac5674ed9980ec074c356a8f68c08fbc26aee6c9a13092bf737c9e1a18291928117492b8dc98729b537fc8254b0420f655e964d6893f42019ab0d4aa1d9",
+      "sha1": "a12f256822e689a5e19ed441509bb2b15eb150fc",
+      "size": 6093,
+      "side": "server-only",
+      "source": "local",
+      "note": "Built from tools/boss-rules with tools/build_boss_rules.py"
+    },
+    {
       "slug": "dundercraft-horde-rules",
       "file": "dundercraft-horde-rules-1.0.0.jar",
       "sha512": "7973a4cb9691089ada2f38a70c027ae7eae0108621c9dcf20e664831a569fb8d4ad30fb958d813bb4a68379a6afeb86f64d781edea6cf393f5404e1dd1213289",

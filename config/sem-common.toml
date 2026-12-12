@@ -34,7 +34,7 @@
 	#NORMAL: More static soldiers, slower combat pacing.
 	#ADVANCED: More dynamic and aggressive soldiers.
 	#Allowed Values: NORMAL, ADVANCED
-	difficulty = "NORMAL"
+	difficulty = "ADVANCED"
 
 [gun_ai_shooting_config]
 	#Maximum shooting distance
@@ -42,14 +42,14 @@
 	maxShootDistance = 40.0
 	#Base bullet spread (lower = more accurate)
 	#Range: 0.0 ~ 10.0
-	baseSpread = 1.4
+	baseSpread = 1.55
 	#Spread increase per block of distance to target (accuracy penalty at range)
 	#Range: 0.0 ~ 1.0
 	spreadIncrease = 0.012
 	#Maximum bullet spread limit
 	#Prevents accuracy penalties from increasing indefinitely at long range
 	#Range: 0.0 ~ 10.0
-	maxSpread = 1.2
+	maxSpread = 1.7
 	#Minimum shots per burst
 	#Range: 1 ~ 20
 	minBurst = 3

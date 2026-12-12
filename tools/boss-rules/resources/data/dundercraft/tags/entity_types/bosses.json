@@ -1,0 +1,14 @@
+{
+  "values": [
+    {"id": "#forge:bosses", "required": false},
+    {"id": "#c:bosses", "required": false},
+    "minecraft:ender_dragon",
+    "minecraft:wither",
+    {"id": "infectious:ancient_zombie_boss", "required": false},
+    {"id": "mca:grim_reaper", "required": false},
+    {"id": "mowziesmobs:ferrous_wroughtnaut", "required": false},
+    {"id": "mowziesmobs:frostmaw", "required": false},
+    {"id": "mowziesmobs:sculptor", "required": false},
+    {"id": "mowziesmobs:umvuthi", "required": false}
+  ]
+}

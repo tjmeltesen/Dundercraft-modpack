@@ -1,0 +1,17 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="MIT"
+
+[[mods]]
+modId="dundercraft_boss_rules"
+version="1.0.0"
+displayName="Dundercraft Boss Rules"
+displayTest="IGNORE_ALL_VERSION"
+description="Boss health and TaCZ damage balance."
+
+[[dependencies.dundercraft_boss_rules]]
+modId="tacz"
+mandatory=true
+versionRange="[1.2.0,)"
+ordering="AFTER"
+side="BOTH"
