@@ -1104,6 +1104,16 @@
       "project_id": 1783300,
       "file_id": 9433871,
       "note": "Hash-checks and enables server resource packs; skips prompt/reload when already current"
+    },
+    {
+      "slug": "too-fast",
+      "file": "toofast-1.20-0.4.3.5.jar",
+      "url": "https://cdn.modrinth.com/data/w6JSkKSH/versions/2pix3xrW/toofast-1.20-0.4.3.5.jar",
+      "sha512": "722b6788724c813978d468100f85532ea5a9f07830d4a0475aa6050434bef5da3e51ccd235ed7158b6797d938ab10b9b3f79422e72517c2e20761dd923c5d602",
+      "sha1": "a6163b39827b483fb2976c916d99fce6cbf247a9",
+      "size": 3875,
+      "side": "server-only",
+      "source": "modrinth"
     }
   ],
   "resourcepacks": [

@@ -176,6 +176,7 @@ Source of truth for files/hashes is [`mods-manifest.json`](mods-manifest.json). 
 - **spark** (`spark`, client + server) — spark is a performance profiler for Minecraft clients, servers and proxies.
 - **Clumps** (`clumps`, client + server) — Clumps XP orbs together to reduce lag
 - **Noisium** (`noisium`, client + server) — Optimises worldgen performance for a better gameplay experience.
+- **Too Fast** (`too-fast`, server only) — Removes vanilla "moved too quickly!" rubberbanding during tornados/fast travel
 - **ServerCore** (`servercore`, client + server) — A mod that aims to optimize the minecraft server.
 - **Alternate Current** (`alternate-current`, server only) — An efficient and non-locational redstone dust implementation
 - **Placebo** (`placebo`, client + server) — Placebo is a library used by most of my mods. It does not provide any game-relevant features on its own (save for maybe a couple debug commands).
