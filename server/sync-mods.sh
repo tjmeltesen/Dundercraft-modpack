@@ -18,6 +18,7 @@ fi
 
 "$PY" - "$MANIFEST" "$SERVER_DIR/mods" <<'PYEOF'
 import hashlib, json, os, sys, urllib.request
+from pathlib import Path
 
 manifest_path, mods_dir = sys.argv[1], sys.argv[2]
 with open(manifest_path, "r", encoding="utf-8") as f:
@@ -43,9 +44,12 @@ for fname, m in wanted.items():
                 h.update(chunk)
         if h.hexdigest().lower() == expected_sha:
             continue
-    print(f"Downloading [{m['side']}]: {fname}")
+    url = m.get("url")
+    if m.get("source") == "local" and not url:
+        url = (Path(manifest_path).resolve().parent / "mods-local" / fname).as_uri()
+    print(f"Syncing [{m['side']}]: {fname}")
     req = urllib.request.Request(
-        m["url"],
+        url,
         headers={
             "User-Agent": "Mozilla/5.0 (compatible; dundercraft-modpack-sync/1.0)",
             "Accept": "*/*",
@@ -70,6 +74,10 @@ PYEOF
 
 if [ -d "$REPO_DIR/config" ]; then
   cp -r "$REPO_DIR/config/." "$SERVER_DIR/config/"
+  if [ -f "$REPO_DIR/config/sem-common.toml" ]; then
+    # Only dedicated servers ship the PMC garrison rule.
+    sed -i 's/^\([[:space:]]*enableVillageGarrison = \)false/\1true/' "$SERVER_DIR/config/sem-common.toml"
+  fi
 fi
 
 if [ -d "$REPO_DIR/defaultconfigs" ]; then

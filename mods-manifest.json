@@ -95,6 +95,16 @@
       "source": "modrinth"
     },
     {
+      "slug": "dundercraft-sem-rules",
+      "file": "dundercraft-sem-rules-1.0.0.jar",
+      "sha512": "05e435fea1b024147e146a43a3b8f882df9d1b30678c4eb8b40fe7ce4a7d71cea225034154174c1bc3002d7bac3c01821988b9eb8211aa932c3c33ec6a964c8c",
+      "sha1": "e45bf78db83f12438b3424da4a6c47f1850a7539",
+      "size": 6359,
+      "side": "server-only",
+      "source": "local",
+      "note": "Built from tools/sem-rules with tools/build_sem_rules.py"
+    },
+    {
       "slug": "simply-swords",
       "file": "simplyswords-forge-neoforge-1.70.2-1.20.1.jar",
       "url": "https://cdn.modrinth.com/data/bK3Ubu9p/versions/Na6e94J1/simplyswords-forge-neoforge-1.70.2-1.20.1.jar",

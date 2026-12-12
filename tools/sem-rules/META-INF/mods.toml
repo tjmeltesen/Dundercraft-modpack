@@ -1,0 +1,17 @@
+modLoader="lowcodefml"
+loaderVersion="[47,48)"
+license="MIT"
+
+[[mods]]
+modId="dundercraft_sem_rules"
+version="1.0.0"
+displayName="Dundercraft SEM Rules"
+displayTest="IGNORE_ALL_VERSION"
+description="PMC-only SEM village garrisons and rare PMC firearm drops."
+
+[[dependencies.dundercraft_sem_rules]]
+modId="simpleenemymod"
+mandatory=true
+versionRange="[1.20.1-0.1.7-beta]"
+ordering="AFTER"
+side="SERVER"
