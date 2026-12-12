@@ -1098,20 +1098,15 @@
                               "slug":  "dundercraft-required-resources",
                               "file":  "Dundercraft-Required-Resources.zip",
                               "description":  "Tissou + Dark Atmosphere + Fancy Hotbar Apocalypse (server-forced)",
-                              "sha1":  "a6287ff8905edd60d8e7c8bb7cfd1d8cc77d231c",
-                              "sha512":  "443f143ffa33beb2ceef4daf933409c6a894e864ce1f96812bc5ea833f06e4f5789e41669cb5231bcbaf55019d16a5d0ced12057a337163334501ff43247a9e3",
-                              "size":  13898371,
-                              "required":  true,
-                              "sources":  [
-                                              "tissous-zombie-pack-optifine-1-7x-1-20",
-                                              "dark-atmosphere-and-dreadful-skies",
-                                              "fh-as"
-                                          ]
+                              "sha1":  "654ac084baa27b64a8f7fad66043f2ea37882f3b",
+                              "sha512":  "966761491d88cdd53d9ba5ebc66a4a41efb6c858369d433a3fb90fdccb3885d4aed8ed124f89e0d76133de284039d350b2d0383cddf89920528b07190e3d5e67",
+                              "size":  13896801,
+                              "required":  true
                           }
                       ],
     "required_resource_pack":  {
                                    "file":  "Dundercraft-Required-Resources.zip",
-                                   "sha1":  "a6287ff8905edd60d8e7c8bb7cfd1d8cc77d231c",
+                                   "sha1":  "654ac084baa27b64a8f7fad66043f2ea37882f3b",
                                    "prompt":  "Dundercraft requires Tissou zombies, Dark Atmosphere, and Fancy Hotbar Apocalypse."
                                }
 }
