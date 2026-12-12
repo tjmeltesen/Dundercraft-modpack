@@ -1114,6 +1114,36 @@
       "size": 3875,
       "side": "server-only",
       "source": "modrinth"
+    },
+    {
+      "slug": "abandoned-structures-by-berezka",
+      "file": "abandoned_structures-1.0.0.jar",
+      "url": "https://cdn.modrinth.com/data/uMDTnQAn/versions/E1fmxObW/abandoned_structures-1.0.0.jar",
+      "sha512": "c7e5b91727120b3da6f86319320e4371bb07359024c75556a68efe4e70f50ffc9c23141be192d4f093ece32a250be9e2a6e6e5cbb199411f2aeec833dd367367",
+      "sha1": "3eab23ebc815a41918dad4addcd2937916115b26",
+      "size": 89818,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "tls-saintsrows-pack",
+      "file": "tlc_saintsrows_pack-0.0.1-alpha.jar",
+      "url": "https://cdn.modrinth.com/data/5ujzFEcf/versions/yMEfNRM1/tlc_saintsrows_pack-0.0.1-alpha.jar",
+      "sha512": "54dd2c941faad6e0657a1e932c7510bed6a3f074854ca40185189f5a0d33263dbb9fd9f8e50e669b16e5dac8f3c0b9f0ee075c170adf2fed45d87e1f2ce77913",
+      "sha1": "936b9f7f5cf0a08481617a7bb68f9ab3f24d1129",
+      "size": 364344,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "abandoned-urban-remaster",
+      "file": "abandoned_urban-1.0.0-forge-1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/Rs9QYg83/versions/rbzKN6z3/abandoned_urban-1.0.0-forge-1.20.1.jar",
+      "sha512": "402dc324c65193ab026ef5a74fc11c62f4e886de5836271c8372dac9aaeaf6d48318b586b63c4f340a8974588533878e0d1dfa312e9c25aa2e0377aefc581470",
+      "sha1": "26ff79f8d46723558ea36be4092b18b1518b66aa",
+      "size": 243103,
+      "side": "both",
+      "source": "modrinth"
     }
   ],
   "resourcepacks": [

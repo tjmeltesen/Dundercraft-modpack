@@ -75,6 +75,9 @@ Source of truth for files/hashes is [`mods-manifest.json`](mods-manifest.json). 
 - **Simple Enemy** (`simple-enemy`, client + server) — An Addon that works with TaCZ and adds NPCs to the game equipped with weapons from the latter mod, with the goal of balancing the presence of weapons in the game. Now you will have a reason to carry a weapon.
 - **Berezka's library** (`berezka-library`, client + server) — API/library for Berezka structure mods.
 - **The Lost City** (`the-lost-city`, client + server) — Abandoned ruined towns and outposts (Berezka).
+- **Abandoned Structures (by Berezka)** (`abandoned-structures-by-berezka`, client + server) — 4 abandoned structures powered by Berezka API
+- **The Lost City Saintsrow's Pack** (`tls-saintsrows-pack`, client + server) — Extra city structure pack addon for The Lost City
+- **Abandoned Urban Remaster** (`abandoned-urban-remaster`, client + server) — Abandoned urban buildings and ruins
 - **Berezka API TaCZ addon** (`the-lost-city-and-tacz`, client + server) — TaCZ/Simple Enemy bridge for Berezka Lost City structures.
 - **Russian Army Structures** (`russian-army-structures`, client + server) — Russian faction camps/vehicles for Simple Enemy + TaCZ.
 - **US Army Structures** (`us-army-structures`, client + server) — US faction convoys/outposts for Simple Enemy + TaCZ.
