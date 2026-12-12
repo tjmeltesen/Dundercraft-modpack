@@ -1304,6 +1304,60 @@
       "size": 200341,
       "side": "both",
       "source": "modrinth"
+    },
+    {
+      "slug": "sophisticated-core",
+      "file": "sophisticatedcore-1.20.1-1.5.47.2523.jar",
+      "url": "https://cdn.modrinth.com/data/nmoqTijg/versions/dhjpc9g6/sophisticatedcore-1.20.1-1.5.47.2523.jar",
+      "sha512": "92fbb2ba92749d7fdf5a8aa16e282da0389e2ea1eed4f792ddbfa580d35637b8b6d17efc9586443893c1cdb83ab5ccc11aeb543c5bb3d4d485660f3f7b572b8a",
+      "sha1": "0e786d55da2089cd2faf151ef90e8d0ea345a501",
+      "size": 1811716,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "sophisticated-backpacks",
+      "file": "sophisticatedbackpacks-1.20.1-3.26.27.2293.jar",
+      "url": "https://cdn.modrinth.com/data/TyCTlI4b/versions/WVSWWqHW/sophisticatedbackpacks-1.20.1-3.26.27.2293.jar",
+      "sha512": "36f0ac4b20237f1e2fb5c5559f1cb2a528a45dc6e9e0a4ee8623ce1f435682083caff88cfdd223c11f2239c186a505f8d6b4ac7f35642aa48704f990a5a1abc8",
+      "sha1": "2cb4af9d24eea23fbf4844ecac915a5633b020ac",
+      "size": 1350084,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "better-questing",
+      "file": "BetterQuesting-Forge-1.20.1-4.0.71.jar",
+      "url": "https://edge.forgecdn.net/files/6266/824/BetterQuesting-Forge-1.20.1-4.0.71.jar",
+      "sha512": "2742c3c65f7598a19869905ecea369c575461d48d95e14d3f53da247da3c3d2d943d8c613f7f09fa55703376ee32b8c3ba61940b3962370b36faa289b77bbc58",
+      "sha1": "abdbe25edd5d5ac51394e8de05a909dea015d0b2",
+      "size": 1849278,
+      "side": "both",
+      "source": "curseforge",
+      "project_id": 238856,
+      "file_id": 6266824
+    },
+    {
+      "slug": "better-questing-standard-expansion",
+      "file": "StandardExpansion-Forge-1.20.1-4.0.36.jar",
+      "url": "https://edge.forgecdn.net/files/6266/840/StandardExpansion-Forge-1.20.1-4.0.36.jar",
+      "sha512": "816cc9583a226f448d3279355ace97d4800ca3262380f02ea24def65ff820d9ed4e76d1ef5a7eba6efcc409f83b4dbd7d882fc4fe436c99ce803b65fe81ddd30",
+      "sha1": "553fc88e954c5233e9ca1fd53464305c11542a72",
+      "size": 469282,
+      "side": "both",
+      "source": "curseforge",
+      "project_id": 238857,
+      "file_id": 6266840
+    },
+    {
+      "slug": "decursio-stages",
+      "file": "decursio_stages-1.20.1-0.1.1b.jar",
+      "url": "https://cdn.modrinth.com/data/GjPVLTnO/versions/djhYOpcr/decursio_stages-1.20.1-0.1.1b.jar",
+      "sha512": "d0d95aaab3cb2eb76ef41063916714eca0c233a87deae232660add79a07b635aaafa60e579611978d344a8f9976b6ce90441cedd7ad16504c0e8dfe0abc38934",
+      "sha1": "f952562b258cc5bdfa8931d82cfb888f856e2fe2",
+      "size": 190862,
+      "side": "both",
+      "source": "modrinth"
     }
   ],
   "resourcepacks": [

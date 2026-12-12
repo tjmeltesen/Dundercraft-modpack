@@ -2,7 +2,7 @@
 
 Common GitHub source of truth for the Minecraft **1.20.1 Forge (47.4.28)** modpack **Dundercraft** — designed to sync automatically to an **Oracle server** and install cleanly in **PrismLauncher**.
 
-**Mods in pack:** 129 (see [Mod list](#mod-list) below).
+**Mods in pack:** 134 (see [Mod list](#mod-list) below).
 
 ## 1. Oracle Server Setup (Auto-Download from GitHub)
 
@@ -181,6 +181,11 @@ Source of truth for files/hashes is [`mods-manifest.json`](mods-manifest.json). 
 - **Searchables** (`searchables`, client only) — Searchables is a library mod that adds helper methods that allow for searching and filtering elements based on components, as well as offering built in auto-complete functionality.
 - **Architectury API** (`architectury-api`, client + server) — An intermediary api aimed to ease developing multiplatform mods.
 - **Cloth Config API** (`cloth-config`, client + server) — Configuration Library for Minecraft Mods
+- **Sophisticated Core** (`sophisticated-core`, client + server) — Shared core library for Sophisticated Backpacks
+- **Sophisticated Backpacks** (`sophisticated-backpacks`, client + server) — Upgradeable backpacks with pickup, magnet, feeding, and compacting upgrades
+- **Better Questing** (`better-questing`, client + server) — Tiered quest book and progression tracker
+- **Better Questing - Standard Expansion** (`better-questing-standard-expansion`, client + server) — Standard tasks and rewards (crafting, retrieval, hunt, location, command) for Better Questing
+- **Decursio Stages** (`decursio-stages`, client + server) — Progression stage gating and JEI recipe hiding tied to Better Questing milestones
 - **[ETF] Entity Texture Features** (`entitytexturefeatures`, client only) — Emissive, Random & Custom texture support for entities in resourcepacks just like Optifine but for Fabric
 
 ### Performance, Backups & Server Utilities

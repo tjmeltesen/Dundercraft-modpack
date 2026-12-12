@@ -1,0 +1,25 @@
+{
+  "name": "Tier 2 - Firearms and Perimeter Defense",
+  "Restriction Data": {
+    "stage": "stage_tier2_firearms",
+    "modList": [
+      "tacz",
+      "turrettacz",
+      "simpleenemymod"
+    ]
+  },
+  "Settings": {
+    "advancedTooltips": "ALWAYS",
+    "itemsTitle": "Locked — Complete Tier 1 Milestone (Firearms)",
+    "itemsPickupDelay": 60,
+    "hideInJEI_REI": true,
+    "canPickupItems": false,
+    "dropItemsFromInventory": true,
+    "dropArmorFromInventory": true,
+    "canUseItems": false,
+    "canRightClickBlocks": false,
+    "canBreakBlocks": true,
+    "containerListWhitelist": false,
+    "applyToFakePlayers": false
+  }
+}
