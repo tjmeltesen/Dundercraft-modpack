@@ -132,7 +132,9 @@ public class GenQuests {
         sBq.setBoolean("party_enable", true);
         // EDIT_MODE default in BQ is true; unlock ticks are skipped while it is on,
         // which leaves every quest LOCKED (gray). Always force it off in generated data.
-        sBq.setBoolean("editMode", false);
+        // BQ ResourcePath lowercases identifiers, so the on-disk key must be "editmode"
+        // (writing "editMode" never loads and the default true sticks).
+        sBq.setBoolean("editmode", false);
         settings.setTag("betterquesting", sBq);
         File settingsFile = outDir.resolve("settings.xbt").toFile();
         XBTFileIO.writeFile(settings, settingsFile, true);
