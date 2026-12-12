@@ -2,7 +2,7 @@
 
 Common GitHub source of truth for the Minecraft **1.20.1 Forge (47.4.28)** modpack **Dundercraft** — designed to sync automatically to an **Oracle server** and install cleanly in **PrismLauncher**.
 
-**Mods in pack:** 134 (see [Mod list](#mod-list) below).
+**Mods in pack:** 137 (see [Mod list](#mod-list) below).
 
 ## 1. Oracle Server Setup (Auto-Download from GitHub)
 
@@ -61,6 +61,9 @@ Source of truth for files/hashes is [`mods-manifest.json`](mods-manifest.json). 
 - **Weather Storms & Tornadoes** (`weather-storms-tornadoes`, client + server) — Adds storms, tornadoes, wind, lots of particle effects and more.
 - **CoroUtil** (`coroutil`, client + server) — Shared library mod for Corosus's mods
 - **Undead Nights - Zombie Horde Nights / Hordes** (`undead-nights`, client + server) — This Mod adds Horde Nights to the game, with hordes of Zombies hunting the player in a Zombie Apocalypse.
+- **Mutants and Zombies** (`mutants-and-zombies`, client + server) — Extra mutant/zombie variants (crawlers, spitters, brutes) wired into Undead Nights horde waves; requires Advanced Wall Climber API.
+- **Advanced Wall Climber API** (`advanced-wall-climber-api`, client + server) — Climbing API required by Mutants and Zombies crawlers.
+- **Infectious - Zombie Apocalypse** (`infectious-zombie-apocalypse`, client + server) — Large zombie variant pack used in Undead Nights waves. Pack defaults: Infectious structures disabled via datapack; `enableInfection` gamerule false; Infectious guns/heavy gear gated behind Tier 2 Decursio.
 - **Zombie Awareness** (`zombie-awareness`, client + server) — Smarter more aware zombies (and others), they track you down via blood scent, sound, and light source awareness
 - **Enhanced Celestials** (`enhanced-celestials`, client + server) — A mod adding new Lunar Events like blood moons and harvest moons!
 - **Horde Moon** (`horde-moon`, client + server) — An add-on for Enhanced Celestials, adding a Zombie Horde Moon

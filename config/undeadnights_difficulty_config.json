@@ -37,7 +37,7 @@
       },
       "difficultySettingsHordeMobs": {
         "updateHordeMobAttributes": false,
-        "updateAttributesOfThirdPartyMobs": false,
+        "updateAttributesOfThirdPartyMobs": true,
         "healthAttributeScaleFactor": 1.0,
         "damageAttributeScaleFactor": 1.0,
         "speedAttributeScaleFactor": 1.0,
@@ -56,7 +56,9 @@
         "chanceForRandomHorde": 15,
         "hordeSelectionMode": "sequential",
         "listOfPossibleHordes": [
-          1
+          1,
+          2,
+          3
         ],
         "bossHordeEnabled": false,
         "bossHordeId": 1

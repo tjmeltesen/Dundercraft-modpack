@@ -1,18 +1,153 @@
 {
-  "configVariant": 1,
-  "maxWaveSize": 15,
-  "defaultMobId": "undeadnights:horde_zombie",
-  "extraSpawnInfo": "none",
-  "hordeMobs": [
+  "configVariant": 2,
+  "defaultHordeId": "1",
+  "hordes": [
     {
-      "mobId": "undeadnights:elite_zombie",
-      "spawnChance": "3",
-      "extraSpawnInfo": "none"
+      "hordeName": "Early Outbreak",
+      "horde1": [
+        {
+          "mobId": "undeadnights:horde_zombie",
+          "countMin": "8",
+          "countMax": "12"
+        },
+        {
+          "mobId": "mutantszombies:mutant_zombie",
+          "countMin": "2",
+          "countMax": "4"
+        },
+        {
+          "mobId": "mutantszombies:crawler",
+          "countMin": "2",
+          "countMax": "4"
+        },
+        {
+          "mobId": "infectious:infectious_zombie",
+          "countMin": "2",
+          "countMax": "3"
+        },
+        {
+          "mobId": "infectious:zombie_runner",
+          "countMin": "1",
+          "countMax": "2"
+        },
+        {
+          "mobId": "undeadnights:elite_zombie",
+          "countMin": "0",
+          "countMax": "1"
+        }
+      ]
     },
     {
-      "mobId": "undeadnights:demolition_zombie",
-      "spawnChance": "6",
-      "extraSpawnInfo": "tnt:5"
+      "hordeName": "Mid Mutation",
+      "horde2": [
+        {
+          "mobId": "undeadnights:horde_zombie",
+          "countMin": "6",
+          "countMax": "10"
+        },
+        {
+          "mobId": "mutantszombies:blister_zombie",
+          "countMin": "2",
+          "countMax": "3"
+        },
+        {
+          "mobId": "mutantszombies:split_head_zombie",
+          "countMin": "1",
+          "countMax": "3"
+        },
+        {
+          "mobId": "mutantszombies:spitter",
+          "countMin": "1",
+          "countMax": "2"
+        },
+        {
+          "mobId": "mutantszombies:crawler",
+          "countMin": "1",
+          "countMax": "3"
+        },
+        {
+          "mobId": "infectious:zombie_spiter",
+          "countMin": "1",
+          "countMax": "2"
+        },
+        {
+          "mobId": "infectious:acid_zombie",
+          "countMin": "1",
+          "countMax": "2"
+        },
+        {
+          "mobId": "infectious:swat_zombie",
+          "countMin": "0",
+          "countMax": "1"
+        },
+        {
+          "mobId": "undeadnights:demolition_zombie",
+          "countMin": "0",
+          "countMax": "1",
+          "extraSpawnInfo": "tnt:3"
+        }
+      ]
+    },
+    {
+      "hordeName": "Late Apocalypse",
+      "horde3": [
+        {
+          "mobId": "undeadnights:horde_zombie",
+          "countMin": "4",
+          "countMax": "8"
+        },
+        {
+          "mobId": "mutantszombies:zombie_brute",
+          "countMin": "1",
+          "countMax": "2"
+        },
+        {
+          "mobId": "mutantszombies:rotten_mutant",
+          "countMin": "1",
+          "countMax": "2"
+        },
+        {
+          "mobId": "mutantszombies:mutant_brute",
+          "countMin": "0",
+          "countMax": "1"
+        },
+        {
+          "mobId": "mutantszombies:spitter",
+          "countMin": "1",
+          "countMax": "2"
+        },
+        {
+          "mobId": "infectious:mutant_zombie",
+          "countMin": "1",
+          "countMax": "2"
+        },
+        {
+          "mobId": "infectious:giant_zombie",
+          "countMin": "0",
+          "countMax": "1"
+        },
+        {
+          "mobId": "infectious:swat_zombie",
+          "countMin": "1",
+          "countMax": "2"
+        },
+        {
+          "mobId": "infectious:acid_zombie",
+          "countMin": "1",
+          "countMax": "2"
+        },
+        {
+          "mobId": "undeadnights:elite_zombie",
+          "countMin": "1",
+          "countMax": "2"
+        },
+        {
+          "mobId": "undeadnights:demolition_zombie",
+          "countMin": "1",
+          "countMax": "1",
+          "extraSpawnInfo": "tnt:5"
+        }
+      ]
     }
   ],
   "internalConfigVersion": 1

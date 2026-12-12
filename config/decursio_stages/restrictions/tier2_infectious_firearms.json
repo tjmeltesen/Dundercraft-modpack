@@ -1,0 +1,30 @@
+{
+  "name": "Tier 2 - Infectious Firearms and Heavy Gear",
+  "Restriction Data": {
+    "stage": "stage_tier2_firearms",
+    "itemList": [
+      { "item": "infectious:mk_556" },
+      { "item": "infectious:mk_556_ammunition" },
+      { "item": "infectious:flamethrower" },
+      { "item": "infectious:flamethrower_fuel" },
+      { "item": "infectious:grenade" },
+      { "item": "infectious:turret_item" },
+      { "item": "infectious:nuke_item" },
+      { "item": "infectious:robotic_saw" }
+    ]
+  },
+  "Settings": {
+    "advancedTooltips": "ALWAYS",
+    "itemsTitle": "Locked — Complete Tier 1 Milestone (Firearms)",
+    "itemsPickupDelay": 60,
+    "hideInJEI_REI": true,
+    "canPickupItems": false,
+    "dropItemsFromInventory": true,
+    "dropArmorFromInventory": true,
+    "canUseItems": false,
+    "canRightClickBlocks": false,
+    "canBreakBlocks": true,
+    "containerListWhitelist": false,
+    "applyToFakePlayers": false
+  }
+}
