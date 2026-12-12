@@ -98,7 +98,7 @@
         {
           "id": 54,
           "name": "Follow the Tier Milestones",
-          "desc": "§lGo to Tier 1: Survival§r\nFind Unlock Firearms on the map. Use Zoom To Fit if you cannot see the whole map. Unlock Firearms, Unlock Industry and Unlock Digital Storage open the next three tiers in order.\n\nEach milestone automatically grants a stage through its reward. Check the milestone and its prerequisites if the next tier stays locked. Check off this step once you find the first milestone.",
+          "desc": "§lGo to Tier 1: Survival§r\nFind Unlock Firearms on the map. Use Zoom To Fit if you cannot see the whole map. Unlock Firearms, Unlock Industry and Unlock Digital Storage mark the next three tiers in order.\n\nEach milestone grants a stage reward as guidance. Item locks are off — higher-tier mods are usable anytime. Check off this step once you find the first milestone.",
           "icon": {"reg": "minecraft:item", "id": "minecraft:compass", "count": 1},
           "main": false,
           "auto_claim": false,
@@ -548,7 +548,7 @@
         {
           "id": 6,
           "name": "Craft the Gun Smith Table",
-          "desc": "Use three logs, four iron ingots and one block of iron to craft the TaCZ Gun Smith Table. After Unlock Firearms, search its name in JEI for the layout.",
+          "desc": "Use three logs, four iron ingots and one block of iron to craft the TaCZ Gun Smith Table. Search its name in JEI for the layout.",
           "icon": {"reg": "minecraft:item", "count": 1, "id": "tacz:gun_smith_table"},
           "main": false,
           "auto_claim": false,
@@ -586,7 +586,7 @@
         {
           "id": 7,
           "name": "Ammo Storage and Display",
-          "desc": "Craft Ammo Storage and a Gun Display Case. Set up a supply point near your bench. JEI shows the crafting recipes after the firearms unlock.",
+          "desc": "Craft Ammo Storage and a Gun Display Case. Set up a supply point near your bench. JEI shows the crafting recipes.",
           "icon": {"reg": "minecraft:item", "count": 1, "id": "tacz:ammo_storage"},
           "main": false,
           "auto_claim": false,

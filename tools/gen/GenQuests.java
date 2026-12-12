@@ -130,6 +130,8 @@ public class GenQuests {
         XBTTagCompound sBq = new XBTTagCompound();
         sBq.setString("pack_name", spec.get("pack_name").getAsString());
         sBq.setBoolean("party_enable", true);
+        // EDIT_MODE default in BQ is true; unlock ticks are skipped while it is on,
+        // which leaves every quest LOCKED (gray). Always force it off in generated data.
         sBq.setBoolean("editMode", false);
         settings.setTag("betterquesting", sBq);
         File settingsFile = outDir.resolve("settings.xbt").toFile();
@@ -149,7 +151,9 @@ public class GenQuests {
             chBq.setString("name", ch.get("name").getAsString());
             chBq.setString("desc", ch.get("desc").getAsString());
             chBq.setTag("icon", makeStack(ch.getAsJsonObject("icon")));
-            chBq.setString("visibility", "ALWAYS");
+            // NORMAL: show unlocked/completed plus the next frontier. ALWAYS paints the
+            // entire prereq tree gray and makes the book look fully locked.
+            chBq.setString("visibility", "NORMAL");
             chProps.setTag("betterquesting", chBq);
             chTag.setTag("properties", chProps);
 
@@ -185,7 +189,7 @@ public class GenQuests {
                 qBq.setBoolean("auto_claim", q.get("auto_claim").getAsBoolean());
                 qBq.setBoolean("is_global", false);
                 qBq.setBoolean("global_share", false);
-                qBq.setString("visibility", "ALWAYS");
+                qBq.setString("visibility", "NORMAL");
                 qBq.setString("task_logic", "AND");
                 qBq.setString("quest_logic", "AND");
                 qProps.setTag("betterquesting", qBq);

@@ -190,7 +190,7 @@ Source of truth for files/hashes is [`mods-manifest.json`](mods-manifest.json). 
 - **Sophisticated Backpacks** (`sophisticated-backpacks`, client + server) — Upgradeable backpacks with pickup, magnet, feeding, and compacting upgrades
 - **Better Questing** (`better-questing`, client + server) — Tiered quest book and progression tracker
 - **Better Questing - Standard Expansion** (`better-questing-standard-expansion`, client + server) — Standard tasks and rewards (crafting, retrieval, hunt, location, command) for Better Questing
-- **Decursio Stages** (`decursio-stages`, client + server) — Progression stage gating and JEI recipe hiding tied to Better Questing milestones
+- **Decursio Stages** (`decursio-stages`, client + server) — Stage command rewards from Better Questing milestones (item restriction locks disabled; restrictions folder empty)
 - **[ETF] Entity Texture Features** (`entitytexturefeatures`, client only) — Emissive, Random & Custom texture support for entities in resourcepacks just like Optifine but for Fabric
 
 ### Performance, Backups & Server Utilities
