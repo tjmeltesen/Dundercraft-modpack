@@ -1,0 +1,7 @@
+#Defines generation profile to use
+GenerationProfileName = "example_profile"
+#Defines buildings profile to use
+BuildingsProfileName = "example_profile"
+#Enables Experimental features.
+Experimental = false
+

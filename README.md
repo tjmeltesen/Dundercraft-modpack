@@ -1,4 +1,4 @@
-# Dundercraft 1.20.1 Modpack (Forge 47.4.28)
+﻿# Dundercraft 1.20.1 Modpack (Forge 47.4.28)
 
 Common GitHub source of truth for the Minecraft **1.20.1 Forge (47.4.28)** modpack **Dundercraft** — designed to sync automatically to an **Oracle server** and install cleanly in **PrismLauncher**.
 
@@ -91,14 +91,14 @@ Source of truth for files/hashes is [`mods-manifest.json`](mods-manifest.json). 
 - **Mowzie's Mobs** (`mowzies-mobs`, client + server) — Mowzie's Mobs adds a variety of fictional creatures to Minecraft, priding itself in unique AI, rich atmosphere, and fluid animations. Prove your might against new bosses and enemies and claim their magical abilities...
 - **AttributeFix** (`attributefix`, client + server) — Removes arbitrary limits on Minecraft's attribute system. Fixes MANY mods!
 
-### Structures (YUNG & Lost Cities)
+### Structures (YUNG & Berezka The Lost City)
 
 - **YUNG's API** (`yungs-api`, client + server) — Library mod for YUNG's mods.
 - **YUNG's Better Dungeons** (`yungs-better-dungeons`, client + server) — A complete redesign of Minecraft's dungeons!
 - **YUNG's Better Nether Fortresses** (`yungs-better-nether-fortresses`, client + server) — A complete redesign of Minecraft's Nether fortresses!
 - **YUNG's Better Strongholds** (`yungs-better-strongholds`, client + server) — A complete redesign of Minecraft's strongholds!
 - **YUNG's Better Mineshafts** (`yungs-better-mineshafts`, client + server) — A long-awaited and much-needed abandoned mineshaft overhaul!
-- **The Lost Cities** (`the-lost-cities`, client + server) — Allows the player to play in an old abandoned city instead of the normal overworld
+- **The Lost City** (`the-lost-city` + `berezka-library`, client + server) — Compact abandoned towns/roads (Berezka). McJty Lost Cities removed.
 
 ### Magic & Melee
 
@@ -189,3 +189,4 @@ Source of truth for files/hashes is [`mods-manifest.json`](mods-manifest.json). 
 - **FTB Ranks** (`ftb-ranks`, client + server) — Permission ranks for servers.
 - **FTB Backups 2** (`ftb-backups-2`, server only) — Scheduled automatic world backups.
 - **PolyLib** (`polylib`, server only) — A Minecraft lib used for all of CreeperHosts mods
+

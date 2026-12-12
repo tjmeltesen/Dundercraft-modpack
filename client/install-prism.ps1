@@ -1,16 +1,17 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 
 $RepoRaw = 'https://raw.githubusercontent.com/tjmeltesen/apocalypse-1.20.1-modpack/main'
 $PrismDir = if ($env:PRISM_DATA_DIR) { $env:PRISM_DATA_DIR } else { "$env:APPDATA\PrismLauncher" }
-$InstName$InstName = 'Dundercraft-1.20.1'
+$InstName = 'Dundercraft-1.20.1'
 $InstDir = Join-Path $PrismDir "instances\$InstName"
 $McDir = Join-Path $InstDir 'minecraft'
 $ModsDir = Join-Path $McDir 'mods'
 $ConfigDir = Join-Path $McDir 'config'
+$RpDir = Join-Path $McDir 'resourcepacks'
 $JavaDir = Join-Path $PrismDir 'java\temurin-17'
 
-New-Item -ItemType Directory -Force -Path $ModsDir, $ConfigDir | Out-Null
+New-Item -ItemType Directory -Force -Path $ModsDir, $ConfigDir, $RpDir | Out-Null
 
 # 1. Ensure Temurin 17 JRE for PrismLauncher
 if (-not (Test-Path "$JavaDir\bin\javaw.exe")) {
@@ -87,9 +88,14 @@ foreach ($entry in $wanted.GetEnumerator()) {
   }
   if (-not $ok) {
     Write-Output "Downloading [$($m.side)]: $fname"
-    Invoke-WebRequest -Uri $m.url -OutFile $dest -UseBasicParsing -TimeoutSec 300 -MaximumRedirection 8 -Headers @{
-      'User-Agent' = 'Mozilla/5.0 (compatible; dundercraft-prism-install/1.0)'
-      'Accept' = '*/*'
+    $localCandidate = if ($repoRoot) { Join-Path $repoRoot "mods-local\$fname" } else { $null }
+    if ($localCandidate -and (Test-Path $localCandidate)) {
+      Copy-Item $localCandidate $dest -Force
+    } else {
+      Invoke-WebRequest -Uri $m.url -OutFile $dest -UseBasicParsing -TimeoutSec 300 -MaximumRedirection 8 -Headers @{
+        'User-Agent' = 'Mozilla/5.0 (compatible; dundercraft-prism-install/1.0)'
+        'Accept' = '*/*'
+      }
     }
     if ($m.sha512) {
       $hash = (Get-FileHash -Path $dest -Algorithm SHA512).Hash.ToLower()
@@ -98,9 +104,53 @@ foreach ($entry in $wanted.GetEnumerator()) {
   }
 }
 
-# 5. Copy configs if running from local repo clone (or download config archive if present)
+# 5. Copy configs if running from local repo clone
 if ($repoRoot -and (Test-Path (Join-Path $repoRoot 'config'))) {
   Copy-Item -Path (Join-Path $repoRoot 'config\*') -Destination $ConfigDir -Recurse -Force
 }
 
+# 6. Sync required resource packs and enable the merged pack
+if ($repoRoot -and (Test-Path (Join-Path $repoRoot 'resourcepacks'))) {
+  Get-ChildItem (Join-Path $repoRoot 'resourcepacks') -File | ForEach-Object {
+    Copy-Item $_.FullName (Join-Path $RpDir $_.Name) -Force
+  }
+}
+
+$reqName = if ($manifest.required_resource_pack) { $manifest.required_resource_pack.file } else { 'Dundercraft-Required-Resources.zip' }
+$packEntry = "file/$reqName"
+if (Test-Path (Join-Path $RpDir $reqName)) {
+  $opt = Join-Path $McDir 'options.txt'
+  if (Test-Path $opt) {
+    $lines = Get-Content $opt
+    $found = $false
+    $newLines = foreach ($line in $lines) {
+      if ($line -like 'resourcePacks:*') {
+        $found = $true
+        if ($line -notlike "*$reqName*") {
+          if ($line -match '^resourcePacks:\[(.*)\]\s*$') {
+            $inner = $Matches[1].Trim()
+            if ([string]::IsNullOrWhiteSpace($inner)) {
+              "resourcePacks:[`"$packEntry`"]"
+            } else {
+              "resourcePacks:[$inner,`"$packEntry`"]"
+            }
+          } else {
+            "resourcePacks:[`"$packEntry`"]"
+          }
+        } else {
+          $line
+        }
+      } else {
+        $line
+      }
+    }
+    if (-not $found) { $newLines = @($newLines) + "resourcePacks:[`"$packEntry`"]" }
+    $newLines | Set-Content $opt -Encoding UTF8
+  } else {
+    "resourcePacks:[`"$packEntry`"]" | Set-Content $opt -Encoding UTF8
+  }
+  Write-Output "Enabled resource pack: $reqName"
+}
+
 Write-Output "PrismLauncher instance '$InstName' ready with $($wanted.Count) mods. Restart/refresh PrismLauncher to launch."
+

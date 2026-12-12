@@ -1,4 +1,5 @@
 *.mrpack
 *.zip
+!resourcepacks/*.zip
 tmp/
 .DS_Store

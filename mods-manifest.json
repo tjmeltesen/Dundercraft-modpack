@@ -855,16 +855,6 @@
                      "source":  "modrinth"
                  },
                  {
-                     "slug":  "more-zombie-variants",
-                     "file":  "more_zombie_variants-1.0.0_1.20.1_forge_byLeonHaller.jar",
-                     "url":  "https://cdn.modrinth.com/data/gYkpMZqO/versions/MPPCeVTK/more_zombie_variants-1.0.0_1.20.1_forge_byLeonHaller.jar",
-                     "sha512":  "50f8c7b6c97e93e305d4c266f2522e03ab97ee266299077e7e028a0292bc06beae66000a800aca1b624054d0e00e8f98496db2f1dfe6410531bc36034bfb2d41",
-                     "sha1":  "d76819a3bb82e2808e66969e6f41b28ac371b143",
-                     "size":  139132,
-                     "side":  "both",
-                     "source":  "modrinth"
-                 },
-                 {
                      "slug":  "entitytexturefeatures",
                      "file":  "entity_texture_features-7.2.9-1.20.1-forge.jar",
                      "url":  "https://cdn.modrinth.com/data/BVzZfTc1/versions/yls43rF8/entity_texture_features-7.2.9-1.20.1-forge.jar",
@@ -1035,14 +1025,93 @@
                      "source":  "modrinth"
                  },
                  {
-                     "slug":  "the-lost-cities",
-                     "file":  "lostcities-1.20-7.5.10.jar",
-                     "url":  "https://cdn.modrinth.com/data/8VDCUS3b/versions/uCXKEQFe/lostcities-1.20-7.5.10.jar",
-                     "sha512":  "e2c0560122fa099a04538bd325255846cbb1fb7a346557867d3c5bac7efd5bbb67e5625c0cb89d8e29c2c1c57e9fb8ef33bb4d835c9d4a12e9169064993734ea",
-                     "sha1":  "1cdffc11fe49e828b644276547caaaa060bcf054",
-                     "size":  1553056,
+                     "slug":  "dreadhollow-meteorite-compatibility-fix",
+                     "file":  "DREADHOLLOW-meteorite-fix-1.0.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/9442/141/DREADHOLLOW-meteorite-fix-1.0.1.jar",
+                     "sha512":  "568c0ad10aac3da935a2ad4c9b0ebfac275850930a17a4c920384633839e92ba45948dc841e200d6009200b4aba43524912828e672bed26c38daff83810b3c85",
+                     "sha1":  "6e6c15afaa902430971d63ab4fbdb6907d0f04c8",
+                     "size":  3079,
                      "side":  "both",
+                     "source":  "curseforge",
+                     "project_id":  1784120,
+                     "file_id":  9442141
+                 },
+                 {
+                     "slug":  "fog-looks-good-now-port",
+                     "file":  "foglooksgoodnow-1.0.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/BiVApO4O/versions/Au4nr4iP/foglooksgoodnow-1.0.1.jar",
+                     "sha512":  "f34f83d93e1fd270a2b0fbe0afe56e97b6a2bd35dfd55cf34de89e7f03252fb62ebd1cea0872e74efe964d0d8f54217f5f4b0e8b55f98f97af4b98afdbeefacd",
+                     "sha1":  "f9f237e96146f3a4a11527e901733f6446247f20",
+                     "size":  1334645,
+                     "side":  "client-only",
                      "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "connector",
+                     "file":  "Connector-1.0.0-beta.49+1.20.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/u58R1TMW/versions/1MQDrKN7/Connector-1.0.0-beta.49%2B1.20.1.jar",
+                     "sha512":  "c6f029b95bbb868a37eb3fe1dc71d696e7016584b10cadec36357b03c710f0f715d57c0bba5c467c0679bc32e6e5d8e366cf4edbb7d7b3edcf47f7794191e626",
+                     "sha1":  "2b167110353c0622939a674b80ae35b1ed6b5625",
+                     "size":  5046109,
+                     "side":  "client-only",
+                     "source":  "modrinth",
+                     "version":  "1.0.0-beta.49+1.20.1"
+                 },
+                 {
+                     "slug":  "forgified-fabric-api",
+                     "file":  "fabric-api-0.92.6+1.11.15+1.20.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/Aqlf1Shp/versions/g0MxcWXy/fabric-api-0.92.6%2B1.11.15%2B1.20.1.jar",
+                     "sha512":  "da1e59fa754edb24d8a3b6023ef648d6431a8297a9e873d18bfe866aca9384f491af1b438c2c4b75dbf9bd4b9a11daf717a8d1469e9efaed145e5c53f9cbcf37",
+                     "sha1":  "a37689ff8da8a32f82304ea4a1011873bb4c7eca",
+                     "size":  3065833,
+                     "side":  "client-only",
+                     "source":  "modrinth",
+                     "version":  "0.92.6+1.11.15+1.20.1"
+                 },
+                 {
+                     "slug":  "fancy-hotbar",
+                     "file":  "FancyHotbar-Fabric-1.0.0.jar",
+                     "url":  "https://edge.forgecdn.net/files/5856/891/FancyHotbar-Fabric-1.0.0.jar",
+                     "sha512":  "492cde897db7703a4c4ddfc545c86b211f33d55f652f1561037978ac999f0722bdaf78af2550905b87efbea709723f8426ec2fea0de8b9f9c79b014cab2e4beb",
+                     "sha1":  "b0f61532f8d6d3360c1c6c6dae60986b7a15e411",
+                     "size":  10325,
+                     "side":  "client-only",
+                     "source":  "curseforge",
+                     "project_id":  1130667,
+                     "file_id":  5856891,
+                     "note":  "Fabric mod; requires Sinytra Connector on Forge"
+                 },
+                 {
+                     "slug":  "necronomicon",
+                     "file":  "Necronomicon-Fabric-1.6.0+1.20.1-connector.jar",
+                     "url":  "https://raw.githubusercontent.com/tjmeltesen/apocalypse-1.20.1-modpack/main/mods-local/Necronomicon-Fabric-1.6.0+1.20.1-connector.jar",
+                     "sha512":  "85f92d5aa4dfbc3e34a1b8debc58110124773998cb64038d64bae0d2eb40341e87aae150bae5697431066399318c567283a0ed1460c2b71f2fbc3a90fc96d344",
+                     "sha1":  "1f0121832ed7e88275a986c026769066fb5b62dd",
+                     "size":  35545,
+                     "side":  "client-only",
+                     "source":  "local",
+                     "note":  "Fabric-only (Forge metadata stripped) so Sinytra Connector loads it for Fancy Hotbar"
                  }
-             ]
+             ],
+    "resourcepacks":  [
+                          {
+                              "slug":  "dundercraft-required-resources",
+                              "file":  "Dundercraft-Required-Resources.zip",
+                              "description":  "Tissou + Dark Atmosphere + Fancy Hotbar Apocalypse (server-forced)",
+                              "sha1":  "a6287ff8905edd60d8e7c8bb7cfd1d8cc77d231c",
+                              "sha512":  "443f143ffa33beb2ceef4daf933409c6a894e864ce1f96812bc5ea833f06e4f5789e41669cb5231bcbaf55019d16a5d0ced12057a337163334501ff43247a9e3",
+                              "size":  13898371,
+                              "required":  true,
+                              "sources":  [
+                                              "tissous-zombie-pack-optifine-1-7x-1-20",
+                                              "dark-atmosphere-and-dreadful-skies",
+                                              "fh-as"
+                                          ]
+                          }
+                      ],
+    "required_resource_pack":  {
+                                   "file":  "Dundercraft-Required-Resources.zip",
+                                   "sha1":  "a6287ff8905edd60d8e7c8bb7cfd1d8cc77d231c",
+                                   "prompt":  "Dundercraft requires Tissou zombies, Dark Atmosphere, and Fancy Hotbar Apocalypse."
+                               }
 }
