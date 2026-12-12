@@ -2,7 +2,7 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SERVER_DIR="${1:-$HOME/apocalypse-server}"
+SERVER_DIR="${1:-$HOME/dundercraft-server}"
 MANIFEST="$REPO_DIR/mods-manifest.json"
 
 mkdir -p "$SERVER_DIR/mods" "$SERVER_DIR/config" "$SERVER_DIR/defaultconfigs"
@@ -47,7 +47,7 @@ for fname, m in wanted.items():
     req = urllib.request.Request(
         m["url"],
         headers={
-            "User-Agent": "Mozilla/5.0 (compatible; apocalypse-modpack-sync/1.0)",
+            "User-Agent": "Mozilla/5.0 (compatible; dundercraft-modpack-sync/1.0)",
             "Accept": "*/*",
         },
     )

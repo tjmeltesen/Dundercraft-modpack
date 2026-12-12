@@ -2,7 +2,7 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SERVER_DIR="${1:-$HOME/apocalypse-server}"
+SERVER_DIR="${1:-$HOME/dundercraft-server}"
 MC_VER="1.20.1"
 FORGE_VER="47.4.28"
 

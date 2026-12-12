@@ -2,16 +2,16 @@
 
 Common GitHub source of truth for the Minecraft **1.20.1 Forge (47.4.28)** modpack **Dundercraft** — designed to sync automatically to an **Oracle server** and install cleanly in **PrismLauncher**.
 
-**Mods in pack:** 104 (see [Mod list](#mod-list) below).
+**Mods in pack:** 129 (see [Mod list](#mod-list) below).
 
 ## 1. Oracle Server Setup (Auto-Download from GitHub)
 
 Run on your Oracle Linux / Ubuntu VM:
 
 ```bash
-git clone https://github.com/tjmeltesen/Dundercraft-modpack.git ~/apocalypse-mc-repo
-cd ~/apocalypse-mc-repo
-bash server/install-oracle.sh ~/apocalypse-server
+git clone https://github.com/tjmeltesen/Dundercraft-modpack.git ~/Dundercraft-modpack
+cd ~/Dundercraft-modpack
+bash server/install-oracle.sh ~/dundercraft-server
 ```
 
 This automatically:
@@ -19,12 +19,12 @@ This automatically:
 - Installs **Minecraft Forge 1.20.1-47.4.28** dedicated server
 - Downloads & SHA-512 verifies all `server-only` and `both` mods from `mods-manifest.json`
 - Applies `config/`, `defaultconfigs/`, `eula.txt`, `user_jvm_args.txt`, and `server.properties`
-- Creates `~/apocalypse-server/start.sh` and `~/apocalypse-server/update.sh` (`git pull` + mod sync)
+- Creates `~/dundercraft-server/start.sh` and `~/dundercraft-server/update.sh` (`git pull` + mod sync)
 
 To update mods later after editing `mods-manifest.json` on GitHub:
 
 ```bash
-~/apocalypse-server/update.sh
+~/dundercraft-server/update.sh
 ```
 
 ## 2. PrismLauncher Client Install
