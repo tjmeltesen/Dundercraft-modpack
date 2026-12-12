@@ -47,7 +47,7 @@ if (Test-Path (Join-Path $repoRoot 'resourcepacks')) {
 $index = [pscustomobject]@{
   formatVersion = 1
   game = 'minecraft'
-  versionId = '1.0.10'
+  versionId = '1.0.11'
   name = $manifest.name
   summary = '1.20.1 Forge survival/tech/weapons/weather modpack'
   dependencies = @{
