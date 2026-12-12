@@ -117,13 +117,18 @@ Source of truth for files/hashes is [`mods-manifest.json`](mods-manifest.json). 
 
 ### Tech, Power & Storage
 
-- **CoFH Core** (`cofh-core`, client + server) — Core Library for all CoFH mods.
-- **Thermal Foundation** (`thermal-foundation`, client + server) — The Foundation of a Thermally-enhanced world!
-- **Thermal Expansion** (`thermal-expansion`, client + server) — Expanding Minecraft Thermally! A server-friendly and content-rich blend of magic and technology!
-- **Thermal Dynamics** (`thermal-dynamics`, client + server) — Thermal gets Dynamic! Logistics and Transport.
-- **Thermal Integration** (`thermal-integration`, client + server) — Thermal integrates with others!
 - **Immersive Engineering** (`immersiveengineering`, client + server) — Retrofuturism, industry and multiblocks!
 - **Immersive Petroleum** (`immersivepetroleum`, client + server) — Adds oil and oil processing to Immersive Engineering
+- **Immersive Convergence** (`immersive-convergence`, client + server) — API required by Immersive Technology
+- **Immersive Technology** (`mct-immersive-technology`, client + server) — Steam boilers, turbines, alternators, and solar towers for IE
+- **Immersive Fixes** (`immersive-fixes`, client + server) — Bug fixes and QoL backports for IE 1.20.1
+- **More Immersive Wires** (`more-immersive-wires`, client + server) — IE wire relays & cables for AE2 ME networks
+- **Immersive Posts** (`immersiveposts`, client + server) — Extendable treated-wood, aluminum, and steel utility posts
+- **Alternating Flux** (`alternating-flux-neoforge`, client + server) — Long-distance, low-loss super-high-voltage IE power tier
+- **Engineered Schematics** (`engineered-schematics`, client + server) — Holographic build guides for IE multiblocks
+- **Just Enough Immersive Multiblocks** (`jei-multiblocks`, client only) — JEI recipes and material lists for IE multiblocks
+- **Engineer's Decor Re:Vived** (`engineers-decor-revived`, client + server) — Industrial workshop decor, hoppers, and machines
+- **Immersive Balance + Ore Doubling** (`immersive-engineering-ore-doubling`, server only) — Restores 2x IE ore doubling
 - **Applied Energistics 2** (`ae2`, client + server) — AE2: A popular automation and storage mod
 - **GuideME** (`guideme`, client + server) — A guidebook toolkit for mods and modpack makers alike with comfortable markdown formatting, and live 3d scenes!
 - **Ender IO** (`enderio`, client + server) — Ender IO is a full-featured tech mod. It has armor, tools, weapons, machines, conduits, inventory management, mobs, etc.

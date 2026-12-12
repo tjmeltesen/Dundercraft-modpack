@@ -535,56 +535,6 @@
       "source": "modrinth"
     },
     {
-      "slug": "thermal-foundation",
-      "file": "thermal_foundation-1.20.1-11.0.6.70.jar",
-      "url": "https://cdn.modrinth.com/data/Xvg6q5Wp/versions/44ilyZbi/thermal_foundation-1.20.1-11.0.6.70.jar",
-      "sha512": "721908e776fa037c6b4e7a229f453b7e50efb62a935bfa67d4ee3ac68fbdf860e615b5cf54b0d2221504dd7c736e3d70659c3ea4a0abaa7e688ce5acdb98f87f",
-      "sha1": "7c1fbd79c9bda7478560faa886eaadf0dd8d181f",
-      "size": 4549423,
-      "side": "both",
-      "source": "modrinth"
-    },
-    {
-      "slug": "thermal-expansion",
-      "file": "thermal_expansion-1.20.1-11.0.1.29.jar",
-      "url": "https://cdn.modrinth.com/data/hmD6rrUJ/versions/Ux2Z0ow1/thermal_expansion-1.20.1-11.0.1.29.jar",
-      "sha512": "cce9e05126064aa60d8c10955c8bcfef92b4080d042dfb663054565fefc9de8268c28b4cb025ed8e3bc9c3da1a9f1266e640c9ea9b799868b6ab4b758de6f3d0",
-      "sha1": "c79fe5b922653d109cdcee45f4bca24c86daf6c0",
-      "size": 574141,
-      "side": "both",
-      "source": "modrinth"
-    },
-    {
-      "slug": "thermal-dynamics",
-      "file": "thermal_dynamics-1.20.1-11.0.1.23.jar",
-      "url": "https://cdn.modrinth.com/data/t8bmWGI2/versions/KaJ5ADIU/thermal_dynamics-1.20.1-11.0.1.23.jar",
-      "sha512": "c670bd8ca004342561b40eefa9f7b35232c6fa725c5d4b23eafc3ba5dd9980f71debad1bb02f1d551a6d42011ab693d62796402d0630542a8a68455105d3224c",
-      "sha1": "7a9b3691dfca81e52d3e34738c6bc0a98b58bf93",
-      "size": 622948,
-      "side": "both",
-      "source": "modrinth"
-    },
-    {
-      "slug": "thermal-integration",
-      "file": "thermal_integration-1.20.1-11.0.1.27.jar",
-      "url": "https://cdn.modrinth.com/data/Ro7yiyD4/versions/hFWGuy24/thermal_integration-1.20.1-11.0.1.27.jar",
-      "sha512": "955d6820b0e73f860e6aab805c2e169e3a17c3b5939d48b656740a62758418340d08d34e815de5f3d4d6f9bfa49b4047b8abdd3b3f153adeb5e9037ea32164f0",
-      "sha1": "8d6ecb5e6c8b7dc0a95eeaba012c6bcd1b75e77d",
-      "size": 333350,
-      "side": "both",
-      "source": "modrinth"
-    },
-    {
-      "slug": "cofh-core",
-      "file": "cofh_core-1.20.1-11.0.2.56.jar",
-      "url": "https://cdn.modrinth.com/data/OWSRM4vD/versions/kglS53Hd/cofh_core-1.20.1-11.0.2.56.jar",
-      "sha512": "5a62bc6dcaaf3cf77234f3e0559eb6d2ec7db05b39feeba56dbdd46f3378aec6d97bd2078e220fe33891384abc40e1a705affe9d77ae4e35cf60185e07c11a73",
-      "sha1": "6f7c0056fece31bf393df450d79482810ed444af",
-      "size": 1509649,
-      "side": "both",
-      "source": "modrinth"
-    },
-    {
       "slug": "immersiveengineering",
       "file": "ImmersiveEngineering-1.20.1-10.2.0-183.jar",
       "url": "https://cdn.modrinth.com/data/tIm2nV03/versions/WUzj4tgJ/ImmersiveEngineering-1.20.1-10.2.0-183.jar",
@@ -1143,6 +1093,106 @@
       "sha1": "26ff79f8d46723558ea36be4092b18b1518b66aa",
       "size": 243103,
       "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "immersive-convergence",
+      "file": "ImmersiveConvergence-1.20.1-1.0.0-b100-release.jar",
+      "url": "https://cdn.modrinth.com/data/qb6tndiJ/versions/knz21b7D/ImmersiveConvergence-1.20.1-1.0.0-b100-release.jar",
+      "sha512": "b283b772fe99db8fb60211464226a7d1321d3b7ba75f071533aa69fb30c2c45a7182d4ecdad5bfbff28d6b9596f2c6a690716368ed26d471450d2d7f96349132",
+      "sha1": "956ecfea430d17b24cb5f045d0498269e3fa727d",
+      "size": 1717063,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "mct-immersive-technology",
+      "file": "MCT-ImmersiveTechnology-1.20.1-2.1.0-b7457-release.jar",
+      "url": "https://cdn.modrinth.com/data/DvaEUke2/versions/YdLOk1oE/MCT-ImmersiveTechnology-1.20.1-2.1.0-b7457-release.jar",
+      "sha512": "0b3a2e6826eecfcd1b436c2a6c5601388ecea096088754f08bda316c060e0a8ee11070a3e8c654ffd8c717623d742ee403d4489c0a27490b9d2f78ec05a68f55",
+      "sha1": "2a4de3df3f9fb7006c0c405c7a110c29c3e38db8",
+      "size": 9157121,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "immersive-fixes",
+      "file": "immersivefixes-1.9.0.jar",
+      "url": "https://cdn.modrinth.com/data/AWRXGq2t/versions/cKoERECC/immersivefixes-1.9.0.jar",
+      "sha512": "640e34aa4a8f5d0eee86522529a2fb270972f4782f70e827037bdf72bda315083b5cd968ad015a2394f04bd9bba0baa8b31b6e79096ef92ae9b0fa40902fddb8",
+      "sha1": "87e9f0c36435023b8f8b7a3c4d0862c3c977cd53",
+      "size": 716195,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "more-immersive-wires",
+      "file": "more-immersive-wires-1.20.1-1.1.4.jar",
+      "url": "https://cdn.modrinth.com/data/ekzqyEZL/versions/rOtPDeCT/more-immersive-wires-1.20.1-1.1.4.jar",
+      "sha512": "4a3f12e19b8fdeaf74cc99aff5a926179f61866e88802eacaa21478b7fd88dfafde013dfb2fbb93c1728f876fcab0d3132aa421877de7d8d4a5c459a02c3fcbd",
+      "sha1": "945ed579243b40546455ff14360f7675069d41c0",
+      "size": 355293,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "immersiveposts",
+      "file": "ImmersivePosts-1.20.1-4.3.0-15.jar",
+      "url": "https://cdn.modrinth.com/data/UXrbgsTE/versions/D4NAZQ5x/ImmersivePosts-1.20.1-4.3.0-15.jar",
+      "sha512": "8dde764672584e41402c0ca6ce99c236b58e30d4ccfe5f13dd5e5623586e4a8a8ae00cb9b4dd2a361543de8010b7dbd4c63aed1b2c9843672406138b5691efc4",
+      "sha1": "efa20103d8cd3b2d97e1e11cd8dd6c72c7317bd8",
+      "size": 555640,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "alternating-flux-neoforge",
+      "file": "alternatingflux-1.20.1-1.0.6.jar",
+      "url": "https://cdn.modrinth.com/data/aT1p9B5V/versions/LEByZ69r/alternatingflux-1.20.1-1.0.6.jar",
+      "sha512": "94639253989f378cf26a12a89f932f4e28db26f30b2ab2b5f859d1ea8d37614ed8204b2272170b1187675202ac4d5b2e252d9c0cebe2424c781d19e9dc8fd076",
+      "sha1": "d91cee1ec9db76f5e613cc0f0ffa1d9b0659b2aa",
+      "size": 61023,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "engineered-schematics",
+      "file": "EngineeredSchematics-1.3.jar",
+      "url": "https://cdn.modrinth.com/data/t4meWc1o/versions/ULyQ9vYB/EngineeredSchematics-1.3.jar",
+      "sha512": "6ae0079195285bf46f76598318f37fbf8d46040489061c21bd86c1c45ee6a1cac0289365ef9e4740fed28f88d23bda572a0c4a5cd67386637b29ca74e09e06ee",
+      "sha1": "d82bf4d66f0511087005a26ecb4e564e8525564e",
+      "size": 280990,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "jei-multiblocks",
+      "file": "jeimultiblocks-1.20.1-1.0.6.jar",
+      "url": "https://cdn.modrinth.com/data/ffLYPaWN/versions/h8VFHckm/jeimultiblocks-1.20.1-1.0.6.jar",
+      "sha512": "d427324b381d7301aa960493284107d8c17f69026d41b9e591b7c4a20651c03a254681dece05fd9892540ddc4b255add0a2dca55902e9375b2761c0158601c50",
+      "sha1": "e1aea2a60db221bbf2c2dc476b8969501186f48a",
+      "size": 15818,
+      "side": "client-only",
+      "source": "modrinth"
+    },
+    {
+      "slug": "engineers-decor-revived",
+      "file": "engineersdecor-1.3.33.jar",
+      "url": "https://cdn.modrinth.com/data/hTzwY5Z7/versions/XyNNTylO/engineersdecor-1.3.33.jar",
+      "sha512": "0103d64d4473a17617bacb9a8555e050601d4cd6943b3bac7832a02c0577ae3d63203515283de1d9cfec3dbd67f068238ef229572a6f068ca0a7e42206bd825e",
+      "sha1": "fafc809c1722e97bb53e51d4b5ca287b4d879a01",
+      "size": 1538303,
+      "side": "both",
+      "source": "modrinth"
+    },
+    {
+      "slug": "immersive-engineering-ore-doubling",
+      "file": "immersive-engineering-ore-doubling-2.5.jar",
+      "url": "https://cdn.modrinth.com/data/54NJLhnd/versions/1xpgkbrr/immersive-engineering-ore-doubling-2.5.jar",
+      "sha512": "bc81ac876f3ec4291ba823bf2ac4c5e2291da74e80a085935a1f064a87191f0d42dc85b07651c5780436e38e7991056a0caee7b44392fa9f9477574f1328e793",
+      "sha1": "4c0e4615e8de0a68ca79a523b880f61bed081aef",
+      "size": 9339,
+      "side": "server-only",
       "source": "modrinth"
     }
   ],
