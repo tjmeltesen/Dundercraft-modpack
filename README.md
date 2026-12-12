@@ -32,9 +32,9 @@ You have time for one more supply run before dark. Do you search the next buildi
 
 The [v1.0.13 download][download] contains the released experience above. These additions are in testing.
 
-- **A quest book with equipment milestones.** Better Questing gives early survival and scavenging a set of goals. Decursio Stages ties milestones to access to firearms and perimeter defenses, industrial equipment, and eventually AE2 storage. Sophisticated Backpacks give supply runs more carrying room.
+- **A quest book with equipment milestones.** Better Questing gives early survival and scavenging a set of goals (press **Grave Accent** `` ` `` or check **Options → Controls → Key Binds** for BetterQuesting; there is no physical quest book item). Decursio Stages ties milestones to access to firearms and perimeter defenses, industrial equipment, and eventually AE2 storage. Sophisticated Backpacks give supply runs more carrying room.
 - **Different threats as hordes progress.** Playtest wave lists add crawlers and runners early, spitters in later waves, and brutes as the sequence advances. The mix draws from Mutants and Zombies and Infectious.
-- **Treat injuries and build a town.** First Aid adds body-part damage, so you may need to bandage an injured limb before your next run. [MCA Reborn][mca] gives villagers richer interactions and relationships. Build homes and farms around your shelter, get to know your neighbors, and give your group a town to defend.
+- **Treat injuries and build a town.** First Aid adds body-part damage, so you may need to bandage an injured limb before your next run. [MCA Reborn][mca] gives villagers richer interactions and relationships, and fresh worlds start inside a walled Lost City village compound (`the_lost_city:villages_city`) with neighbors already nearby. Build homes and farms around your shelter, get to know your neighbors, and give your group a town to defend.
 
 <details>
 <summary>Local playtest mod list</summary>
@@ -54,6 +54,17 @@ The [v1.0.13 download][download] contains the released experience above. These a
 | Sophisticated Core | Dependency for Sophisticated Backpacks. | Client + server |
 
 </details>
+
+### MCA Reborn: interacting with villagers
+
+On first join, MCA opens character customization (`launchIntoDestiny`) while keeping you in the village compound (`allowDestinyTeleportation` is disabled). Vanilla villagers and zombie villagers are replaced by MCA villagers.
+
+- **Talk and build rapport.** Right-click a villager to open the interaction wheel and choose **Interact** (chat, joke, greet, story, flirt). Match topics to each villager's **Personality** and current **Mood**; repeating interactions triggers temporary fatigue.
+- **Gifts and friendship.** Use **Gift** (or right-click with an item) to raise hearts. Vary what you give to avoid gift desaturation, and note that buckets are blocked from villager interactions. Reaching **40 hearts** makes a villager a **Friend**.
+- **Chores, hiring, and guards.** Open **Command** to tell villagers to **Follow Me**, **Stay Here**, or **Go Home**, or **Hire** them for **Work** chores (**Chopping**, **Harvesting**, **Fishing**, **Hunting**, **Prospecting**, **Cooking**—supply matching tools). In a managed village, **Special → Professions** lets you assign **Guard** or **Archer** roles and toggle **Armor** or **Combat** (`guardsTargetMonsters` is off by default; dedicated servers add PMC garrisons via Dundercraft SEM Rules).
+- **Romance, marriage, and family.** Gift a **Bouquet** at **10 hearts**, an **Engagement Ring** (or Rose Gold variant) at **50 hearts**, and a **Wedding Ring** at **100 hearts** to marry. Married spouses can **Procreate** (keep a **Crib** ready; Golden Apples speed up child growth) and children can also run chores. Use a **Whistle** to call family, a **Villager Tracker** to locate named villagers, a **Matchmaker's Ring** to pair adult villagers, or **Divorce Papers** from a Cleric to separate.
+- **Villages, Blueprints, and ranks.** Craft a **Blueprint** (`mca:blueprint`) and right-click inside your settlement to open the village map, villager list, and **Catalog**, or register rooms with **Add Room** / **Add Building** (at least **3 buildings** form a village). Meeting rank tasks—population, total hearts, and buildings such as a **Town Center**, **Infirmary**, **Inn**, **Armory**, **Library**, or **Graveyard**—promotes you from **Peasant** through **Merchant**, **Noble**, **Mayor**, and **Monarch**, unlocking higher marriage/birth limits, guard slots, and emerald **Taxes**.
+- **Infection and revival.** Gift a Golden Apple to cure an infected villager. Dead villagers are buried in nearby **Graveyard** headstones and can be revived with a **Staff of Life** or the Grim Reaper's **Scythe**.
 
 ## Install with Prism Launcher
 
