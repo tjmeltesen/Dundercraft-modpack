@@ -9,12 +9,14 @@ import java.util.*;
 /**
  * Generates BetterQuesting 4.x pack data.
  * BQ 4.x SimpleDatabase packs IDs as (ref << 8) | salt; getRefID is id >>> 8.
- * Sequential ids 0,1 collide on the same ref bit — always use packId(ref).
+ * Sequential IDs 0 and 1 collide on the same ref bit. Use packId(ref).
  */
 public class GenQuests {
     /** Stable packed DB id: ref in high bits, nonzero low byte. */
     static int packId(int ref) {
-        if (ref < 0) throw new IllegalArgumentException("ref < 0");
+        if (ref < 0 || ref > (Integer.MAX_VALUE >>> 8)) {
+            throw new IllegalArgumentException("Reference ID out of range: " + ref);
+        }
         return (ref << 8) | 1;
     }
 
@@ -23,6 +25,7 @@ public class GenQuests {
         c.setString("reg", o.get("reg").getAsString());
         c.setString("id", o.get("id").getAsString());
         c.setInt("count", o.get("count").getAsInt());
+        if (o.has("data")) c.setTag("data", jsonToXbt(o.getAsJsonObject("data")));
         return c;
     }
 
@@ -61,13 +64,67 @@ public class GenQuests {
         return c;
     }
 
+    static void validate(JsonArray chapters) {
+        Map<Integer, JsonArray> prerequisites = new HashMap<>();
+        int chapterId = 0;
+        for (JsonElement chapter : chapters) {
+            JsonObject ch = chapter.getAsJsonObject();
+            // The Forge config loader reads chapters by database ID.
+            if (ch.get("id").getAsInt() != chapterId++) {
+                throw new IllegalArgumentException("Chapter IDs must follow book order");
+            }
+            for (JsonElement quest : ch.getAsJsonArray("quests")) {
+                JsonObject q = quest.getAsJsonObject();
+                int id = q.get("id").getAsInt();
+                packId(id);
+                if (prerequisites.putIfAbsent(id, q.getAsJsonArray("reqs")) != null) {
+                    throw new IllegalArgumentException("Duplicate quest ID: " + id);
+                }
+                for (String key : List.of("tasks", "rewards")) {
+                    Set<Integer> ids = new HashSet<>();
+                    int index = 0;
+                    for (JsonElement element : q.getAsJsonArray(key)) {
+                        JsonObject entry = element.getAsJsonObject();
+                        int ref = entry.has("id") ? entry.get("id").getAsInt() : index;
+                        index++;
+                        if (!ids.add(packId(ref))) {
+                            throw new IllegalArgumentException("Duplicate " + key + " ID in quest " + id);
+                        }
+                    }
+                }
+            }
+        }
+        Set<Integer> checked = new HashSet<>();
+        Set<Integer> visiting = new HashSet<>();
+        for (int id : prerequisites.keySet()) {
+            checkPrerequisites(id, prerequisites, checked, visiting);
+        }
+    }
+
+    static void checkPrerequisites(int id, Map<Integer, JsonArray> prerequisites,
+                                   Set<Integer> checked, Set<Integer> visiting) {
+        if (checked.contains(id)) return;
+        if (!prerequisites.containsKey(id)) {
+            throw new IllegalArgumentException("Missing prerequisite quest: " + id);
+        }
+        if (!visiting.add(id)) {
+            throw new IllegalArgumentException("Circular prerequisites at quest " + id);
+        }
+        for (JsonElement prerequisite : prerequisites.get(id)) {
+            checkPrerequisites(prerequisite.getAsInt(), prerequisites, checked, visiting);
+        }
+        visiting.remove(id);
+        checked.add(id);
+    }
+
     public static void main(String[] args) throws Exception {
         Path specPath = Paths.get(args[0]);
         Path outDir = Paths.get(args[1]);
+        JsonObject spec = JsonParser.parseString(Files.readString(specPath, StandardCharsets.UTF_8)).getAsJsonObject();
+        validate(spec.getAsJsonArray("chapters"));
+
         Files.createDirectories(outDir.resolve("chapters"));
         Files.createDirectories(outDir.resolve("quests"));
-
-        JsonObject spec = JsonParser.parseString(Files.readString(specPath, StandardCharsets.UTF_8)).getAsJsonObject();
 
         XBTTagCompound settings = new XBTTagCompound();
         XBTTagCompound sBq = new XBTTagCompound();
@@ -85,6 +142,7 @@ public class GenQuests {
             int cid = ch.get("id").getAsInt();
             XBTTagCompound chTag = new XBTTagCompound();
             chTag.setInt("chapterID", packId(cid));
+            chTag.setInt("order", cid);
 
             XBTTagCompound chProps = new XBTTagCompound();
             XBTTagCompound chBq = new XBTTagCompound();
