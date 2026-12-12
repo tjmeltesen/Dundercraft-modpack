@@ -1,0 +1,3 @@
+#Whether to display the AssetSync download HUD.
+enableDownloadHud = true
+

@@ -1,0 +1,15 @@
+#Port used for HTTP transport when enabled.
+#Range: 1024 ~ 65535
+httpPort = 11880
+#Maximum size for a single loose asset file.
+#Range: 1 ~ 536870912
+maxFileSizeBytes = 33554432
+#Maximum allowed size for a zip texture pack.
+#Range: 1 ~ 1073741824
+maxPackSizeBytes = 268435456
+#Maximum total size for all transferred assets per sync.
+#Range: > 1
+maxTotalTransferBytes = 536870912
+#Selects the transport mode: CHANNEL or HTTP.
+transportMode = "CHANNEL"
+

@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "pack_format": 15,
+    "description": "Fixes biome spawner minCount=0 errors in The Lost City"
+  }
+}

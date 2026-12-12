@@ -181,7 +181,6 @@ Source of truth for files/hashes is [`mods-manifest.json`](mods-manifest.json). 
 - **Placebo** (`placebo`, client + server) — Placebo is a library used by most of my mods. It does not provide any game-relevant features on its own (save for maybe a couple debug commands).
 - **FastFurnace** (`fastfurnace`, client + server) — Performance optimizations for the furnace
 - **FastSuite** (`fastsuite`, client + server) — Optimizations for the entire recipe system!
-- **Smooth Boot (Reloaded)** (`smooth-boot-reloaded`, client + server) — Tweaks for Minecraft CPU scheduling and unofficial fork of Smooth Boot mod for Minecraft Forge 1.18.2+
 - **FTB Library** (`ftb-library`, client + server) — Shared library required by FTB mods.
 - **FTB Teams** (`ftb-teams`, client + server) — Team/party system used by FTB Chunks and related mods.
 - **FTB Chunks** (`ftb-chunks`, client + server) — Chunk claiming and map overlay for teams.
