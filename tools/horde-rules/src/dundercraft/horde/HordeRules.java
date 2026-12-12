@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.Registries;
@@ -21,6 +20,8 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.TntBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -62,7 +63,7 @@ public final class HordeRules {
         return TagKey.m_203882_(Registries.f_256747_, ResourceLocation.parse("dundercraft:" + name));
     }
 
-    private static boolean isHordeMob(Entity entity) {
+    public static boolean isHordeMob(Entity entity) {
         return entity != null && !entity.m_9236_().m_5776_() && UndeadNights.serverState != null
             && UndeadNights.serverState.spawnedHordeMobs.contains(entity.m_20148_());
     }
@@ -176,7 +177,15 @@ public final class HordeRules {
     }
 
     public static boolean canBreakBarrier(Entity mob, Level level, BlockPos pos) {
-        return isHordeMob(mob) && canDamageTerrain(level, pos, WEAK_BARRIERS);
+        if (!isHordeMob(mob) || pos == null) {
+            return false;
+        }
+        BlockState state = level.m_8055_(pos);
+        if (state.m_60734_() instanceof DoorBlock && state.m_61143_(DoorBlock.f_52727_)
+            || state.m_60734_() instanceof FenceGateBlock && state.m_61143_(FenceGateBlock.f_53341_)) {
+            return false;
+        }
+        return canDamageTerrain(level, pos, WEAK_BARRIERS);
     }
 
     private static boolean isProtected(Level level, BlockPos pos) {
@@ -194,13 +203,8 @@ public final class HordeRules {
         if (!claims.isManagerLoaded() || claims.getManager().getChunk(new ChunkDimPos(level, pos)) != null) {
             return false;
         }
-        // A supported block or TNT next to the breach must survive neighbor updates.
-        for (Direction direction : Direction.values()) {
-            if (isProtected(level, pos.m_121945_(direction))) {
-                return false;
-            }
-        }
-        return true;
+        // Protect blocks directly supporting a protected block above (e.g., iron door, bed, chest).
+        return !isProtected(level, pos.m_7494_());
     }
 
     @SubscribeEvent

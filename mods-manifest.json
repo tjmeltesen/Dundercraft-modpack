@@ -107,9 +107,9 @@
     {
       "slug": "dundercraft-horde-rules",
       "file": "dundercraft-horde-rules-1.0.0.jar",
-      "sha512": "43fb584a3dea99442ca1d24d602bb0e2921f262927dce387e92d1bc15bedb4d02c6a7c514dd6ba9cf4ad42fedfb933512b0b47f2845da5972e47549288cf1195",
-      "sha1": "d9cf933371fe1df56d9b7226e197c84108de888e",
-      "size": 27228,
+      "sha512": "508385f59b131825723475c8f1f2a11751346e3626a8826161ac07deefc553f3630c6b058a0ae83fbd356830e1038508e49bd9e9b2929a9c3bf6691532575aae",
+      "sha1": "84ff29200c55134246f488712bd8e5684da4561d",
+      "size": 32749,
       "side": "server-only",
       "source": "local",
       "note": "Built from tools/horde-rules with tools/build_horde_rules.py"
