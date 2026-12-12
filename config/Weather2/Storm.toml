@@ -91,7 +91,7 @@
 	Storm_PercentChanceOf_C5_Cyclone = 10
 	#-
 	#Range: > -2147483648
-	Storm_ParticleSpawnDelay = 3
+	Storm_ParticleSpawnDelay = 8
 	#-
 	#Range: > -2147483648
 	Player_Storm_Deadly_OddsTo1 = 30
