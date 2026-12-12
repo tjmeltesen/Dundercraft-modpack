@@ -86,3 +86,11 @@ if [ -d "$REPO_DIR/datapacks" ]; then
     cp -r "$REPO_DIR/datapacks/." "$SERVER_DIR/datapacks-pending/"
   fi
 fi
+
+# AssetSync forced resource packs (hash-check + enable on client; skip when current)
+AS_PACKS="$SERVER_DIR/server/assetsync/upload/packs"
+mkdir -p "$AS_PACKS"
+if [ -f "$REPO_DIR/resourcepacks/Dundercraft-Required-Resources.zip" ]; then
+  cp -f "$REPO_DIR/resourcepacks/Dundercraft-Required-Resources.zip" "$AS_PACKS/"
+  echo "AssetSync pack staged in $AS_PACKS (run: assetsync apply)"
+fi

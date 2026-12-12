@@ -1101,6 +1101,19 @@
                      "size":  861615,
                      "side":  "client-only",
                      "source":  "modrinth"
+                 },
+                 {
+                     "slug":  "assetsync",
+                     "file":  "assetsync1.0.0.jar",
+                     "url":  "https://edge.forgecdn.net/files/9433/871/assetsync1.0.0.jar",
+                     "sha512":  "54ba90644864fd89e1ddb0ca506e87930f93446461d2ceb3cbd9545a047d13ec7e6537eb33dc560155b20bf87edf09b918c773975ff7b03e15a53f0af9b19b3a",
+                     "sha1":  "33076a731fc7e7a68c9731fb36248486316335a6",
+                     "size":  42560,
+                     "side":  "both",
+                     "source":  "curseforge",
+                     "project_id":  1783300,
+                     "file_id":  9433871,
+                     "note":  "Hash-checks and enables server resource packs; skips prompt/reload when already current"
                  }
              ],
     "resourcepacks":  [

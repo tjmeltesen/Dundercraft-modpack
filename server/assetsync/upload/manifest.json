@@ -1,0 +1,13 @@
+{
+  "revision": 3,
+  "files": [],
+  "packs": [
+    {
+      "packId": "dundercraft-required-resources",
+      "fileName": "Dundercraft-Required-Resources.zip",
+      "size": 14541754,
+      "sha256": "5936ec29c5de5918f9ac800bb9235adf8883fdc4c2a2976a346e3832693bb7d9",
+      "version": "unknown"
+    }
+  ]
+}
