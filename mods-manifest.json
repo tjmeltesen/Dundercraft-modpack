@@ -105,6 +105,16 @@
       "note": "Built from tools/sem-rules with tools/build_sem_rules.py"
     },
     {
+      "slug": "dundercraft-horde-rules",
+      "file": "dundercraft-horde-rules-1.0.0.jar",
+      "sha512": "43fb584a3dea99442ca1d24d602bb0e2921f262927dce387e92d1bc15bedb4d02c6a7c514dd6ba9cf4ad42fedfb933512b0b47f2845da5972e47549288cf1195",
+      "sha1": "d9cf933371fe1df56d9b7226e197c84108de888e",
+      "size": 27228,
+      "side": "server-only",
+      "source": "local",
+      "note": "Built from tools/horde-rules with tools/build_horde_rules.py"
+    },
+    {
       "slug": "simply-swords",
       "file": "simplyswords-forge-neoforge-1.70.2-1.20.1.jar",
       "url": "https://cdn.modrinth.com/data/bK3Ubu9p/versions/Na6e94J1/simplyswords-forge-neoforge-1.70.2-1.20.1.jar",

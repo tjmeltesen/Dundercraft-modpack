@@ -20,35 +20,35 @@
   },
   "difficultyLevels": [
     {
-      "difficultyName": "Level 1",
+      "difficultyName": "Early Outbreak",
       "minStartDay": 0,
       "maxStartDay": 0,
       "chanceForDifficultyLevelSwitch": 100,
       "difficultySettingsHordeNights": {
         "daysBetweenHordeNights": 5,
         "chanceForHordeNight": 100,
-        "spawnAdditionalWaves": true,
-        "requirePreviousWaveClear": false,
-        "cooldownBetweenWaves": 45,
-        "chanceForAdditionalWave": 7,
+        "spawnAdditionalWaves": false,
+        "requirePreviousWaveClear": true,
+        "cooldownBetweenWaves": 100,
+        "chanceForAdditionalWave": 100,
         "allDayLongHordeNights": false,
-        "maxHordesPerHordeNight": 0,
-        "numberOfPlayersToGetHordePerHordeEvent": 5
+        "maxHordesPerHordeNight": 3,
+        "numberOfPlayersToGetHordePerHordeEvent": 3
       },
       "difficultySettingsHordeMobs": {
         "updateHordeMobAttributes": false,
-        "updateAttributesOfThirdPartyMobs": true,
+        "updateAttributesOfThirdPartyMobs": false,
         "healthAttributeScaleFactor": 1.0,
         "damageAttributeScaleFactor": 1.0,
         "speedAttributeScaleFactor": 1.0,
         "armorAttributeScaleFactor": 1.0,
         "hordeMobsTrackingRange": 128.0,
-        "hordeZombiesBurnInTheSun": false,
+        "hordeZombiesBurnInTheSun": true,
         "vanillaZombiesBurnInTheSun": true,
         "hordeZombiesAreFasterOnWater": false,
-        "hordeMobsCanClimbEachOther": true,
-        "blockBreaking": false,
-        "blockBreakingTier": 1
+        "hordeMobsCanClimbEachOther": false,
+        "blockBreaking": true,
+        "blockBreakingTier": 2
       },
       "difficultySettingsHordes": {
         "hordeSizeScaleFactor": 1.0,
@@ -56,21 +56,123 @@
         "chanceForRandomHorde": 15,
         "hordeSelectionMode": "sequential",
         "listOfPossibleHordes": [
-          1,
-          2,
+          1
+        ],
+        "bossHordeEnabled": false,
+        "bossHordeId": 1
+      },
+      "difficultySettingsLureEffect": {
+        "enableLureHordeEffect": false,
+        "nonHordeZombiesCanCauseLureHordeEffect": false,
+        "chanceForLureHordeEffect": 0.07,
+        "durationForLureHordeEffect": 60,
+        "lureHordeEffectSpawnsHorde": false,
+        "chanceForLureEffectToSpawnHorde": 0.2,
+        "strongLureHordeEffectSpawnsHorde": false
+      }
+    },
+    {
+      "difficultyName": "Mid Mutation",
+      "minStartDay": 12,
+      "maxStartDay": 12,
+      "chanceForDifficultyLevelSwitch": 100,
+      "difficultySettingsHordeNights": {
+        "daysBetweenHordeNights": 5,
+        "chanceForHordeNight": 100,
+        "spawnAdditionalWaves": true,
+        "requirePreviousWaveClear": true,
+        "cooldownBetweenWaves": 100,
+        "chanceForAdditionalWave": 100,
+        "allDayLongHordeNights": false,
+        "maxHordesPerHordeNight": 3,
+        "numberOfPlayersToGetHordePerHordeEvent": 3
+      },
+      "difficultySettingsHordeMobs": {
+        "updateHordeMobAttributes": false,
+        "updateAttributesOfThirdPartyMobs": false,
+        "healthAttributeScaleFactor": 1.0,
+        "damageAttributeScaleFactor": 1.0,
+        "speedAttributeScaleFactor": 1.0,
+        "armorAttributeScaleFactor": 1.0,
+        "hordeMobsTrackingRange": 128.0,
+        "hordeZombiesBurnInTheSun": true,
+        "vanillaZombiesBurnInTheSun": true,
+        "hordeZombiesAreFasterOnWater": false,
+        "hordeMobsCanClimbEachOther": true,
+        "blockBreaking": true,
+        "blockBreakingTier": 2
+      },
+      "difficultySettingsHordes": {
+        "hordeSizeScaleFactor": 1.0,
+        "enableRandomHordes": false,
+        "chanceForRandomHorde": 15,
+        "hordeSelectionMode": "sequential",
+        "listOfPossibleHordes": [
+          2
+        ],
+        "bossHordeEnabled": false,
+        "bossHordeId": 1
+      },
+      "difficultySettingsLureEffect": {
+        "enableLureHordeEffect": false,
+        "nonHordeZombiesCanCauseLureHordeEffect": false,
+        "chanceForLureHordeEffect": 0.07,
+        "durationForLureHordeEffect": 60,
+        "lureHordeEffectSpawnsHorde": false,
+        "chanceForLureEffectToSpawnHorde": 0.2,
+        "strongLureHordeEffectSpawnsHorde": false
+      }
+    },
+    {
+      "difficultyName": "Late Siege",
+      "minStartDay": 24,
+      "maxStartDay": 24,
+      "chanceForDifficultyLevelSwitch": 100,
+      "difficultySettingsHordeNights": {
+        "daysBetweenHordeNights": 5,
+        "chanceForHordeNight": 100,
+        "spawnAdditionalWaves": true,
+        "requirePreviousWaveClear": true,
+        "cooldownBetweenWaves": 70,
+        "chanceForAdditionalWave": 100,
+        "allDayLongHordeNights": false,
+        "maxHordesPerHordeNight": 3,
+        "numberOfPlayersToGetHordePerHordeEvent": 3
+      },
+      "difficultySettingsHordeMobs": {
+        "updateHordeMobAttributes": false,
+        "updateAttributesOfThirdPartyMobs": false,
+        "healthAttributeScaleFactor": 1.0,
+        "damageAttributeScaleFactor": 1.0,
+        "speedAttributeScaleFactor": 1.0,
+        "armorAttributeScaleFactor": 1.0,
+        "hordeMobsTrackingRange": 128.0,
+        "hordeZombiesBurnInTheSun": true,
+        "vanillaZombiesBurnInTheSun": true,
+        "hordeZombiesAreFasterOnWater": false,
+        "hordeMobsCanClimbEachOther": true,
+        "blockBreaking": true,
+        "blockBreakingTier": 2
+      },
+      "difficultySettingsHordes": {
+        "hordeSizeScaleFactor": 1.0,
+        "enableRandomHordes": false,
+        "chanceForRandomHorde": 15,
+        "hordeSelectionMode": "sequential",
+        "listOfPossibleHordes": [
           3
         ],
         "bossHordeEnabled": false,
         "bossHordeId": 1
       },
       "difficultySettingsLureEffect": {
-        "enableLureHordeEffect": true,
-        "nonHordeZombiesCanCauseLureHordeEffect": true,
+        "enableLureHordeEffect": false,
+        "nonHordeZombiesCanCauseLureHordeEffect": false,
         "chanceForLureHordeEffect": 0.07,
         "durationForLureHordeEffect": 60,
-        "lureHordeEffectSpawnsHorde": true,
+        "lureHordeEffectSpawnsHorde": false,
         "chanceForLureEffectToSpawnHorde": 0.2,
-        "strongLureHordeEffectSpawnsHorde": true
+        "strongLureHordeEffectSpawnsHorde": false
       }
     }
   ],

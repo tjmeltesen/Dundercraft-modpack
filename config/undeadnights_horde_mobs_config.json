@@ -7,33 +7,24 @@
       "horde1": [
         {
           "mobId": "undeadnights:horde_zombie",
-          "countMin": "8",
-          "countMax": "12"
-        },
-        {
-          "mobId": "mutantszombies:mutant_zombie",
-          "countMin": "2",
-          "countMax": "4"
-        },
-        {
-          "mobId": "mutantszombies:crawler",
-          "countMin": "2",
-          "countMax": "4"
+          "countMin": "5",
+          "countMax": "7"
         },
         {
           "mobId": "infectious:infectious_zombie",
-          "countMin": "2",
+          "countMin": "1",
           "countMax": "3"
+        },
+        {
+          "mobId": "mutantszombies:crawler",
+          "countMin": "1",
+          "countMax": "1"
         },
         {
           "mobId": "infectious:zombie_runner",
           "countMin": "1",
-          "countMax": "2"
-        },
-        {
-          "mobId": "undeadnights:elite_zombie",
-          "countMin": "0",
-          "countMax": "1"
+          "countMax": "1",
+          "spawnChance": 50
         }
       ]
     },
@@ -42,110 +33,79 @@
       "horde2": [
         {
           "mobId": "undeadnights:horde_zombie",
-          "countMin": "6",
-          "countMax": "10"
+          "countMin": "7",
+          "countMax": "9"
         },
         {
-          "mobId": "mutantszombies:blister_zombie",
+          "mobId": "mutantszombies:mutant_zombie",
           "countMin": "2",
-          "countMax": "3"
-        },
-        {
-          "mobId": "mutantszombies:split_head_zombie",
-          "countMin": "1",
-          "countMax": "3"
-        },
-        {
-          "mobId": "mutantszombies:spitter",
-          "countMin": "1",
-          "countMax": "2"
+          "countMax": "4"
         },
         {
           "mobId": "mutantszombies:crawler",
           "countMin": "1",
-          "countMax": "3"
-        },
-        {
-          "mobId": "infectious:zombie_spiter",
-          "countMin": "1",
-          "countMax": "2"
-        },
-        {
-          "mobId": "infectious:acid_zombie",
-          "countMin": "1",
-          "countMax": "2"
-        },
-        {
-          "mobId": "infectious:swat_zombie",
-          "countMin": "0",
-          "countMax": "1"
-        },
-        {
-          "mobId": "undeadnights:demolition_zombie",
-          "countMin": "0",
-          "countMax": "1",
-          "extraSpawnInfo": "tnt:3"
-        }
-      ]
-    },
-    {
-      "hordeName": "Late Apocalypse",
-      "horde3": [
-        {
-          "mobId": "undeadnights:horde_zombie",
-          "countMin": "4",
-          "countMax": "8"
-        },
-        {
-          "mobId": "mutantszombies:zombie_brute",
-          "countMin": "1",
-          "countMax": "2"
-        },
-        {
-          "mobId": "mutantszombies:rotten_mutant",
-          "countMin": "1",
-          "countMax": "2"
-        },
-        {
-          "mobId": "mutantszombies:mutant_brute",
-          "countMin": "0",
           "countMax": "1"
         },
         {
           "mobId": "mutantszombies:spitter",
           "countMin": "1",
-          "countMax": "2"
-        },
-        {
-          "mobId": "infectious:mutant_zombie",
-          "countMin": "1",
-          "countMax": "2"
-        },
-        {
-          "mobId": "infectious:giant_zombie",
-          "countMin": "0",
-          "countMax": "1"
+          "countMax": "3"
         },
         {
           "mobId": "infectious:swat_zombie",
           "countMin": "1",
-          "countMax": "2"
-        },
-        {
-          "mobId": "infectious:acid_zombie",
-          "countMin": "1",
-          "countMax": "2"
+          "countMax": "3"
         },
         {
           "mobId": "undeadnights:elite_zombie",
           "countMin": "1",
-          "countMax": "2"
-        },
+          "countMax": "1"
+        }
+      ]
+    },
+    {
+      "hordeName": "Late Siege",
+      "horde3": [
         {
           "mobId": "undeadnights:demolition_zombie",
           "countMin": "1",
           "countMax": "1",
-          "extraSpawnInfo": "tnt:5"
+          "extraSpawnInfo": "tnt:1"
+        },
+        {
+          "mobId": "undeadnights:horde_zombie",
+          "countMin": "8",
+          "countMax": "10"
+        },
+        {
+          "mobId": "undeadnights:elite_zombie",
+          "countMin": "2",
+          "countMax": "4"
+        },
+        {
+          "mobId": "mutantszombies:zombie_brute",
+          "countMin": "2",
+          "countMax": "4"
+        },
+        {
+          "mobId": "mutantszombies:rotten_mutant",
+          "countMin": "1",
+          "countMax": "3"
+        },
+        {
+          "mobId": "mutantszombies:spitter",
+          "countMin": "2",
+          "countMax": "2"
+        },
+        {
+          "mobId": "infectious:swat_zombie",
+          "countMin": "2",
+          "countMax": "4"
+        },
+        {
+          "mobId": "infectious:mutant_zombie",
+          "countMin": "1",
+          "countMax": "1"
         }
       ]
     }
