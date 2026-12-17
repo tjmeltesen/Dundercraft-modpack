@@ -3,6 +3,7 @@
 !resourcepacks/*.zip
 !server/assetsync/upload/packs/*.zip
 tmp/
+artifacts/
 .DS_Store
 tools/bq-jars/
 tools/bq-extract/

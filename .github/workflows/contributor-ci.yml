@@ -1,0 +1,113 @@
+name: Contributor CI
+
+# Contributor validation and isolated headless Forge server smoke suite.
+# Safe for public-repo pull_request (including fork PRs): read-only GITHUB_TOKEN,
+# pinned third-party action SHAs, GitHub-hosted runner, and zero prod secrets.
+# Item 17 can also invoke this file via workflow_call as a predeploy gate on main.
+on:
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  validate:
+    name: Pack Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Check shell script syntax
+        run: bash -n server/install-oracle.sh server/sync-mods.sh tools/ci/smoke_server.sh
+
+      - name: Validate manifest, hashes, packaging, and configs
+        run: python tools/ci/validate_pack.py --log-dir artifacts/validation
+
+      - name: Run CI self-tests (including intentional failures)
+        run: python -m unittest discover -s tools/ci -p "test_*.py" -v
+
+      - name: Upload validation logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: validation-logs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/validation
+          retention-days: 14
+
+  smoke:
+    name: Forge Server Smoke
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Java 17 (Temurin)
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # Trustworthy caching: Forge runtime and mod jars are cached separately from
+      # world/config state, and server/sync-mods.sh re-verifies every jar's SHA-512
+      # against mods-manifest.json before launch.
+      - name: Cache Forge runtime libraries
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.cache/dundercraft-ci/libraries
+          key: ${{ runner.os }}-forge-1.20.1-47.4.28-${{ hashFiles('server/install-oracle.sh') }}
+
+      - name: Cache verified server mods
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.cache/dundercraft-ci/mods
+          key: ${{ runner.os }}-server-mods-${{ hashFiles('mods-manifest.json') }}
+          restore-keys: |
+            ${{ runner.os }}-server-mods-
+
+      - name: Run isolated headless Forge boot, status, and shutdown test
+        run: bash tools/ci/smoke_server.sh --cache-dir "$HOME/.cache/dundercraft-ci" --log-dir artifacts/smoke --timeout 360
+
+      - name: Upload smoke test logs and crash reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: forge-smoke-logs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/smoke
+          retention-days: 14
+
+  gate:
+    name: Contributor CI Gate
+    if: always()
+    needs: [validate, smoke]
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify required CI jobs succeeded
+        shell: bash
+        run: |
+          echo "Pack Validation: ${{ needs.validate.result }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Forge Server Smoke: ${{ needs.smoke.result }}" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "${{ needs.validate.result }}" != "success" || "${{ needs.smoke.result }}" != "success" ]]; then
+            echo "Contributor CI Gate failed (validate=${{ needs.validate.result }}, smoke=${{ needs.smoke.result }})" >&2
+            exit 1
+          fi
