@@ -267,25 +267,21 @@ case "${{1:-}}" in
   logs)
     echo "Simulated boot failure"
     ;;
-  compose)
-    shift
-    while [ "$#" -gt 0 ]; do
-      case "$1" in
-        -f) shift 2 ;;
-        stop) echo "stopped|none" > "$STATE_FILE"; exit 0 ;;
-        up)
-          n=$(($(cat "$COUNT_FILE") + 1))
-          echo "$n" > "$COUNT_FILE"
-          if [ "$n" -eq 1 ]; then
-            echo "exited|unhealthy" > "$STATE_FILE"
-          else
-            echo "running|healthy" > "$STATE_FILE"
-          fi
-          exit 0
-          ;;
-        *) shift ;;
-      esac
-    done
+  stop)
+    echo "stopped|none" > "$STATE_FILE"
+    ;;
+  start)
+    n=$(($(cat "$COUNT_FILE") + 1))
+    echo "$n" > "$COUNT_FILE"
+    if [ "$n" -eq 1 ]; then
+      echo "exited|unhealthy" > "$STATE_FILE"
+    else
+      echo "running|healthy" > "$STATE_FILE"
+    fi
+    ;;
+  *)
+    echo "Unexpected docker command: $*" >&2
+    exit 97
     ;;
 esac
 """,
@@ -303,7 +299,6 @@ esac
                     "--server-dir", str(server),
                     "--world-dir", str(world),
                     "--backup-root", str(backups),
-                    "--compose-file", str(t / "compose.yml"),
                     "--sha", "3" * 40,
                     "--health-timeout", "10",
                     "--skip-downloads",

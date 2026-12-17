@@ -7,7 +7,7 @@ modId="dundercraft_sem_rules"
 version="1.0.0"
 displayName="Dundercraft SEM Rules"
 displayTest="IGNORE_ALL_VERSION"
-description="PMC-only SEM village garrisons and rare PMC firearm drops."
+description="PMC-only SEM village garrisons and uniform firearm drop cap across all soldier units."
 
 [[dependencies.dundercraft_sem_rules]]
 modId="simpleenemymod"

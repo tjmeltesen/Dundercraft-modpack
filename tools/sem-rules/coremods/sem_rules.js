@@ -1,18 +1,18 @@
 function initializeCoreMod() {
     var Opcodes = Java.type('org.objectweb.asm.Opcodes');
+    var FieldInsnNode = Java.type('org.objectweb.asm.tree.FieldInsnNode');
     var InsnList = Java.type('org.objectweb.asm.tree.InsnList');
     var InsnNode = Java.type('org.objectweb.asm.tree.InsnNode');
-    var IntInsnNode = Java.type('org.objectweb.asm.tree.IntInsnNode');
     var JumpInsnNode = Java.type('org.objectweb.asm.tree.JumpInsnNode');
     var LabelNode = Java.type('org.objectweb.asm.tree.LabelNode');
     var MethodInsnNode = Java.type('org.objectweb.asm.tree.MethodInsnNode');
     var TypeInsnNode = Java.type('org.objectweb.asm.tree.TypeInsnNode');
-    var VarInsnNode = Java.type('org.objectweb.asm.tree.VarInsnNode');
 
     var sem = 'net/nekoyuni/SimpleEnemyMod/';
     var pmc = sem + 'entity/unit/PmcUnitEntity';
     var dropsEvent = 'net/minecraftforge/event/entity/living/LivingDropsEvent';
     var random = 'java/util/concurrent/ThreadLocalRandom';
+    var dropsConfig = sem + 'config/common/DropsConfig';
 
     function expect(actual, expected, path) {
         if (actual !== expected) {
@@ -48,7 +48,8 @@ function initializeCoreMod() {
         return method;
     }
 
-    function patchGunDrop(method, ownedPmc) {
+    // Apply DropsConfig.GUN_DROP_CHANCE to recruited PMCs so all unit types share the same drop cap.
+    function patchOwnedGunDrop(method) {
         var adds = [];
         for (var insn = method.instructions.getFirst(); insn !== null; insn = insn.getNext()) {
             if (insn.getOpcode() === Opcodes.INVOKEINTERFACE && insn.owner === 'java/util/Collection' &&
@@ -56,23 +57,21 @@ function initializeCoreMod() {
                 adds.push(insn);
             }
         }
-        // SEM strips original guns from the captured drops first. Gun is the first add, ammo the second.
-        expect(adds.length, ownedPmc ? 1 : 2, method.name + ' drop additions');
+        expect(adds.length, 1, method.name + ' drop additions');
         var add = adds[0];
         var keep = new LabelNode();
         var done = new LabelNode();
         var gate = new InsnList();
-        if (!ownedPmc) {
-            gate.add(new VarInsnNode(Opcodes.ALOAD, 0));
-            gate.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL, dropsEvent, 'getEntity',
-                '()Lnet/minecraft/world/entity/LivingEntity;', false));
-            gate.add(new TypeInsnNode(Opcodes.INSTANCEOF, pmc));
-            gate.add(new JumpInsnNode(Opcodes.IFEQ, keep));
-        }
         gate.add(new MethodInsnNode(Opcodes.INVOKESTATIC, random, 'current', '()L' + random + ';', false));
-        gate.add(new IntInsnNode(Opcodes.SIPUSH, 1000));
-        gate.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL, random, 'nextInt', '(I)I', false));
-        gate.add(new JumpInsnNode(Opcodes.IFEQ, keep));
+        gate.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL, random, 'nextDouble', '()D', false));
+        gate.add(new FieldInsnNode(Opcodes.GETSTATIC, dropsConfig, 'GUN_DROP_CHANCE',
+            'Lnet/minecraftforge/common/ForgeConfigSpec$DoubleValue;'));
+        gate.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL, 'net/minecraftforge/common/ForgeConfigSpec$DoubleValue',
+            'get', '()Ljava/lang/Object;', false));
+        gate.add(new TypeInsnNode(Opcodes.CHECKCAST, 'java/lang/Double'));
+        gate.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL, 'java/lang/Double', 'doubleValue', '()D', false));
+        gate.add(new InsnNode(Opcodes.DCMPL));
+        gate.add(new JumpInsnNode(Opcodes.IFLE, keep));
         // Skip Collection.add and leave its false result for the original POP.
         gate.add(new InsnNode(Opcodes.POP2));
         gate.add(new InsnNode(Opcodes.ICONST_0));
@@ -92,19 +91,12 @@ function initializeCoreMod() {
             },
             transformer: patchGarrison
         },
-        unowned_pmc_gun_drop: {
-            target: {
-                type: 'METHOD', class: dropHandler,
-                methodName: 'onUnitDrops', methodDesc: '(L' + dropsEvent + ';)V'
-            },
-            transformer: function (method) { return patchGunDrop(method, false); }
-        },
         owned_pmc_gun_drop: {
             target: {
                 type: 'METHOD', class: dropHandler,
                 methodName: 'dropPmcWeapon', methodDesc: '(L' + pmc + ';L' + dropsEvent + ';)V'
             },
-            transformer: function (method) { return patchGunDrop(method, true); }
+            transformer: patchOwnedGunDrop
         }
     };
 }
