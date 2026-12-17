@@ -6,7 +6,6 @@ REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 SERVER_DIR="/home/ubuntu/minecraft-servers/servers/dundercraft/data"
 WORLD_DIR="/home/ubuntu/minecraft-servers/worlds/dundercraft"
 BACKUP_ROOT="/home/ubuntu/minecraft-servers/backups"
-COMPOSE_FILE="/home/ubuntu/minecraft-servers/docker-compose.yml"
 CONTAINER="mc-dundercraft"
 BASELINE_REPO_DIR=""
 TARGET_SHA=""
@@ -21,7 +20,6 @@ while [ "$#" -gt 0 ]; do
     --server-dir) SERVER_DIR="$2"; shift 2 ;;
     --world-dir) WORLD_DIR="$2"; shift 2 ;;
     --backup-root) BACKUP_ROOT="$2"; shift 2 ;;
-    --compose-file) COMPOSE_FILE="$2"; shift 2 ;;
     --container) CONTAINER="$2"; shift 2 ;;
     --baseline-repo-dir) BASELINE_REPO_DIR="$2"; shift 2 ;;
     --sha) TARGET_SHA="$2"; shift 2 ;;
@@ -148,7 +146,7 @@ if [ "$NO_DOCKER" -eq 0 ]; then
     docker exec "$CONTAINER" rcon-cli "say [Deploy] Applying modpack update ${SHORT_SHA}; restarting shortly." >/dev/null 2>&1 || true
     docker exec "$CONTAINER" rcon-cli "save-all" >/dev/null 2>&1 || true
     sleep 2
-    docker compose -f "$COMPOSE_FILE" stop -t 120 "$CONTAINER"
+    docker stop -t 120 "$CONTAINER"
   fi
 fi
 
@@ -158,13 +156,13 @@ fi
 restore_backup() {
   echo "[ROLLBACK] Restoring backup from $BACKUP_DIR..." >&2
   if [ "$NO_DOCKER" -eq 0 ]; then
-    docker compose -f "$COMPOSE_FILE" stop -t 120 "$CONTAINER" >/dev/null 2>&1 || true
+    docker stop -t 120 "$CONTAINER" >/dev/null 2>&1 || true
   fi
   if [ -f "$BACKUP_DIR/state.tar.gz" ]; then
     "$PY" "$HELPER" restore --server-dir "$SERVER_DIR" ${WORLD_DIR:+--world-dir "$WORLD_DIR"} --backup-dir "$BACKUP_DIR"
   fi
   if [ "$NO_DOCKER" -eq 0 ] && [ "$WAS_RUNNING" -eq 1 ]; then
-    docker compose -f "$COMPOSE_FILE" up -d "$CONTAINER"
+    docker start "$CONTAINER"
     wait_for_healthy || true
   fi
   echo "[ROLLBACK] Complete." >&2
@@ -180,7 +178,7 @@ if [ "$APPLY_FAILED" -eq 0 ] && ! "$PY" "$HELPER" verify-live --repo-dir "$REPO_
 fi
 
 if [ "$APPLY_FAILED" -eq 0 ] && [ "$NO_DOCKER" -eq 0 ]; then
-  if ! docker compose -f "$COMPOSE_FILE" up -d "$CONTAINER" || ! wait_for_healthy; then
+  if ! docker start "$CONTAINER" || ! wait_for_healthy; then
     docker logs --tail 80 "$CONTAINER" >&2 || true
     APPLY_FAILED=1
   else
