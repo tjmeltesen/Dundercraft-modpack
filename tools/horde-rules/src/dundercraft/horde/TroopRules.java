@@ -1,5 +1,8 @@
 package dundercraft.horde;
 
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.tacz.guns.api.TimelessAPI;
 import com.tacz.guns.api.entity.IGunOperator;
 import com.tacz.guns.api.event.common.EntityHurtByGunEvent;
@@ -9,11 +12,15 @@ import com.tacz.guns.api.item.builder.GunItemBuilder;
 import com.tacz.guns.api.item.gun.FireMode;
 import com.tacz.guns.entity.EntityKineticBullet;
 import com.tacz.guns.resource.index.CommonGunIndex;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -28,6 +35,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
@@ -40,7 +48,12 @@ import net.nekoyuni.SimpleEnemyMod.entity.unit.PmcUnitEntity;
 import net.nekoyuni.SimpleEnemyMod.entity.unit.RUunitEntity;
 import net.nekoyuni.SimpleEnemyMod.entity.unit.USunitEntity;
 import net.petemc.undeadnights.UndeadNights;
+import net.petemc.undeadnights.config.HordeConfig;
+import net.petemc.undeadnights.config.MainConfig;
 import net.petemc.undeadnights.config.difficulty.DifficultyLevel;
+import net.petemc.undeadnights.util.RandomExtention;
+import net.petemc.undeadnights.util.SpawnProcess;
+import net.petemc.undeadnights.world.spawner.HordeSpawner;
 
 /**
  * Day-gated weapon tiers, day+tier-scaled combat strength, and server-wide
@@ -62,6 +75,7 @@ public final class TroopRules {
 
     private static long lastRuAlertTick = -RAID_ALERT_COOLDOWN_TICKS;
     private static long lastUsAlertTick = -RAID_ALERT_COOLDOWN_TICKS;
+    private static final ThreadLocal<Integer> FORCED_HORDE_ID = new ThreadLocal<>();
 
     private record GunSpec(ResourceLocation gunId, int ammoCount, FireMode fireMode) {
         private static GunSpec of(String id, int ammo, FireMode mode) {
@@ -390,6 +404,98 @@ public final class TroopRules {
             for (ServerPlayer player : server.m_6846_().m_11314_()) {
                 player.m_6330_(horn, SoundSource.HOSTILE, 0.7f, 1.0f);
             }
+        }
+    }
+
+    @SubscribeEvent
+    public static void registerCommands(RegisterCommandsEvent event) {
+        LiteralArgumentBuilder<CommandSourceStack> summonRaid = Commands.m_82127_("summon_raid")
+            .requires(source -> source.m_6761_(2))
+            .executes(ctx -> summonRaid(ctx, true, null));
+
+        for (String faction : List.of("ru", "us")) {
+            boolean isRu = "ru".equals(faction);
+            summonRaid.then(Commands.m_82127_(faction)
+                .executes(ctx -> summonRaid(ctx, isRu, null))
+                .then(Commands.m_82129_("targets", EntityArgument.m_91470_())
+                    .executes(ctx -> summonRaid(ctx, isRu, EntityArgument.m_91477_(ctx, "targets")))));
+        }
+
+        event.getDispatcher().register(
+            Commands.m_82127_("sem")
+                .requires(source -> source.m_6761_(2))
+                .then(summonRaid));
+    }
+
+    private static int summonRaid(
+            CommandContext<CommandSourceStack> context,
+            boolean isRu,
+            Collection<ServerPlayer> explicitTargets) throws CommandSyntaxException {
+        CommandSourceStack source = context.getSource();
+        if (UndeadNights.serverState == null || UndeadNights.difficultyConfig == null) {
+            source.m_81352_(Component.m_237113_("Undead Nights state is not initialized yet."));
+            return 0;
+        }
+        if (HordeConfig.getConfigVariant() != 2) {
+            source.m_81352_(Component.m_237113_("Troop raids require Undead Nights horde configVariant 2."));
+            return 0;
+        }
+        int hordeId = (isRu ? 4 : 5) + resolveDifficultyTier() * 2;
+        if (hordeId > HordeConfig.getHordes().size()) {
+            source.m_81352_(Component.m_237113_("Configured Undead Nights hordes list is missing horde" + hordeId + "."));
+            return 0;
+        }
+
+        Collection<ServerPlayer> targets;
+        if (explicitTargets != null) {
+            targets = explicitTargets;
+        } else {
+            ServerPlayer sender = source.m_230896_();
+            if (sender == null) {
+                source.m_81352_(Component.m_237113_(
+                    "No player target; use /sem summon_raid <ru|us> <targets> or /execute as <player> run sem summon_raid [ru|us]."));
+                return 0;
+            }
+            targets = List.of(sender);
+        }
+
+        String hordeName = HordeConfig.getHordes().get(hordeId - 1).hordeName();
+        int spawnedRaids = 0;
+        for (ServerPlayer target : targets) {
+            if (UndeadNights.globalSpawnCounter >= MainConfig.getHordeMobsSpawnCap()) {
+                source.m_81352_(Component.m_237113_(String.format(
+                    "Horde mob spawn cap reached (%d/%d).",
+                    UndeadNights.globalSpawnCounter, MainConfig.getHordeMobsSpawnCap())));
+                break;
+            }
+            HordeSpawner.SpawnHordeResult result = summonHordeForPlayer(target, hordeId);
+            if (result == HordeSpawner.SpawnHordeResult.DONE) {
+                spawnedRaids++;
+                source.m_288197_(() -> Component.m_237113_(String.format(
+                    "Summoned %s (horde%d) for %s.",
+                    hordeName, hordeId, target.m_7755_().getString())), true);
+            } else {
+                source.m_81352_(Component.m_237113_(String.format(
+                    "Failed to summon %s (horde%d) for %s (no valid spawn location or spawn cap reached).",
+                    hordeName, hordeId, target.m_7755_().getString())));
+            }
+        }
+        return spawnedRaids;
+    }
+
+    public static Integer getForcedHordeId() {
+        return FORCED_HORDE_ID.get();
+    }
+
+    private static HordeSpawner.SpawnHordeResult summonHordeForPlayer(ServerPlayer target, int hordeId) {
+        int savedHordeId = HordeSpawner.hordeIdFromHordesConfig;
+        HordeSpawner.hordeIdFromHordesConfig = hordeId;
+        FORCED_HORDE_ID.set(hordeId);
+        try {
+            return SpawnProcess.synchronousHordeSpawner(target.m_284548_(), target, new RandomExtention());
+        } finally {
+            FORCED_HORDE_ID.remove();
+            HordeSpawner.hordeIdFromHordesConfig = savedHordeId;
         }
     }
 

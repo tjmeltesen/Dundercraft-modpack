@@ -100,6 +100,25 @@ Replace `python` with `python3` on Linux. Override the server directory with `--
    > [!NOTE]
    > `server/server.properties` enables `online-mode=true` by default. For offline local tests only, edit `.local-server/server.properties` (`online-mode=false`), which is preserved across `sync` and `reset`.
 
+### Testing Troop Raids (`/sem summon_raid`)
+`dundercraft-horde-rules` adds an operator-only (permission level `2`) command `/sem summon_raid` that triggers Undead Nights RU/US troop raids (`horde4`–`horde9`) using native spawn safety, day-gated loadouts, damage scaling, and server alerts without advancing natural horde rotation (`possibleHordesIndex`):
+
+- **In-game (OP player)**:
+  - `/sem summon_raid` — predictable default: spawns an **RU** raid matching the current Undead Nights difficulty tier (`horde4` Early Outbreak, `horde6` Mid Mutation, `horde8` Late Siege).
+  - `/sem summon_raid ru` / `/sem summon_raid us` — spawns the RU (`horde4`/`6`/`8`) or US (`horde5`/`7`/`9`) troop raid for the executing player.
+  - `/sem summon_raid <ru|us> <targets>` — spawns the RU or US raid for explicit player targets (e.g. `@a` or a player name).
+- **Testing higher tiers & weapon days**:
+  - Change raid tier via `/undeadnights difficulty set <1|2|3>` (`1` = Early Outbreak `horde4`/`5`, `2` = Mid Mutation `horde6`/`7`, `3` = Late Siege `horde8`/`9`), and advance day-gated weapon tiers (`TroopRules`) via `/time set 6d`, `12d`, or `24d`.
+- **Server console (`python server/local.py cmd "..."`)**:
+  - Target an online player directly: `sem summon_raid ru <player>` or `sem summon_raid us <player>`.
+  - Or supply a vanilla player execution context when omitting `<targets>`:
+    ```bash
+    python server/local.py cmd "execute as <player> run sem summon_raid"
+    python server/local.py cmd "execute as <player> run sem summon_raid us"
+    python server/local.py cmd "execute as <player> run undeadnights difficulty set 2"
+    ```
+    (`undeadnights` built-in commands also require a player context via `execute as <player> run ...` from the console.)
+
 ## Isolation, Backups, and Reset Semantics
 
 - **Tracked vs. local runtime**: Tracked directories (`config/`, `defaultconfigs/`, `datapacks/`, `mods-local/`, `resourcepacks/`, `server/`) are read-only inputs to `sync_pack.py`. All generated worlds, logs, player data, Forge libraries, and `eula.txt` stay inside `.local-server/` (or `DUNDERCRAFT_SERVER_DIR`).
