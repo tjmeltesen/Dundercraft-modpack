@@ -263,17 +263,18 @@ def run_smoke(
                 break
 
         if booted:
-            for attempt in range(20):
+            # Forge mods (e.g. VillageSpawn) run ServerStartingEvent after Done; allow up to 60s for SLP players readiness.
+            slp_deadline = min(start_ts + boot_timeout, time.monotonic() + 60.0)
+            while True:
                 try:
                     slp = query_mc_status("127.0.0.1", port, timeout=10.0)
-                    if isinstance(slp, dict) and "players" in slp:
-                        status["slp"] = slp
-                        break
                     status["slp"] = slp
-                except OSError:
-                    if attempt == 19:
-                        raise
-                if attempt == 19:
+                    if isinstance(slp, dict) and "players" in slp:
+                        break
+                except OSError as exc:
+                    if time.monotonic() >= slp_deadline:
+                        raise RuntimeError(f"SLP connection failed after Done: {exc}") from exc
+                if time.monotonic() >= slp_deadline:
                     raise RuntimeError(f"SLP never became ready (last payload: {status['slp']!r})")
                 time.sleep(0.5)
             assert proc.stdin is not None
