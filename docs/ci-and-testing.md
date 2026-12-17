@@ -1,6 +1,6 @@
-# Dundercraft Contributor CI and Smoke Testing
+# Dundercraft Contributor CI and Staging Testing
 
-Contributor CI validates modpack integrity on every PR and boots a bounded, isolated headless Forge 1.20.1 (`47.4.28`) server on GitHub-hosted runners without production credentials or touching the live Oracle server.
+Contributor CI validates modpack integrity on every PR and executes a pre-merge staging deployment on an ephemeral GitHub-hosted Linux runner (`staging` environment) with a disposable server/world directory, without production credentials, SSH, `.local-server`, or touching the live Oracle server.
 
 ## Local Test Commands
 
@@ -10,28 +10,30 @@ Run from the repository root with Python 3.11+ (`tomllib` stdlib, zero third-par
 # 1. Fast offline manifest, hash, side/packaging, config, datapack, and resourcepack check
 python tools/ci/validate_pack.py --log-dir artifacts/validation
 
-# 2. Validation and smoke-harness unit tests (includes intentional failure cases)
+# 2. Validation, staging-deploy, and smoke-harness unit tests (includes intentional failure cases)
 python -m unittest discover -s tools/ci -p "test_*.py" -v
+python -m unittest discover -s server/tests -p "test_*.py" -v
 
-# 3. Bash syntax check + full isolated headless Forge boot/status/shutdown smoke (Linux/macOS; needs Java 17 + network)
+# 3. Bash syntax check + disposable staging deploy verification + Forge boot/status/shutdown smoke (Linux/macOS; needs Java 17 + network)
 bash tools/ci/smoke_server.sh --log-dir artifacts/smoke --timeout 360
 ```
 
-Failure logs are written under the `--log-dir` directory (`validate-pack.log`, `install.log`, `server-console.log`, `latest.log`, `status.json`, `crash-reports/`) and uploaded in GitHub Actions with `if: always()` (`retention-days: 14`).
+Failure logs are written under the `--log-dir` directory (`validate-pack.log`, `install.log`, `deploy-verify.log`, `deployed-manifest.json`, `server-console.log`, `latest.log`, `status.json`, `crash-reports/`) and uploaded in GitHub Actions with `if: always()` (`retention-days: 14`).
 
 ## Gate Matrix and Triggers
 
-Workflow: [`.github/workflows/contributor-ci.yml`](../.github/workflows/contributor-ci.yml) (`permissions: contents: read`, pinned action SHAs, `ubuntu-latest`).
+Workflow: [`.github/workflows/contributor-ci.yml`](../.github/workflows/contributor-ci.yml) (`permissions: contents: read`, pinned action SHAs, `ubuntu-latest`, no `paths:` filter so PRs targeting `main` including resyncs never strand the gate).
 
 | Job / Check Name | Triggers | What Runs | Failure Mode |
 | --- | --- | --- | --- |
-| `Pack Validation` | `pull_request`, `workflow_call`, `workflow_dispatch` | `bash -n`, `validate_pack.py`, `unittest` (`test_ci.py`) | Fails fast (<10s) on manifest, hash, side/orphan jar, TOML/JSON/XBT, backslash zip, version drift, or secret/path leaks |
-| `Forge Server Smoke` | After `Pack Validation` | Reuses `server/install-oracle.sh` + `server/sync-mods.sh`, stages `datapacks-pending`, boots headless Forge (`nogui`), verifies `Done`, TCP SLP status ping, console `list`, and clean `stop` exit `0` | Fails on mod download/hash failure, fatal Forge load error, missing `Done` within 360s, failed SLP/`list`, or unclean shutdown |
-| `Contributor CI Gate` | `if: always()`, needs both jobs | Aggregates `Pack Validation` and `Forge Server Smoke` into one stable PR check | Blocks merge if either job fails or is cancelled |
+| `Pack Validation` | `pull_request`, `workflow_call`, `workflow_dispatch` | `bash -n`, `validate_pack.py`, `unittest` (`tools/ci` and `server/tests`) | Fails fast (<15s) on manifest, hash, side/orphan jar, TOML/JSON/XBT, backslash zip, version drift, rollback regression, or secret/path leaks |
+| `Staging Deployment` | After `Pack Validation` (`environment: staging`) | Reuses `server/install-oracle.sh` + `server/sync-mods.sh` + `server/deploy-oracle.sh --no-docker` (`server/deploy_sync.py`) into `$RUNNER_TEMP/dundercraft-staging`, verifies installed manifest/hashes and `.dundercraft-deployed-sha`, boots headless Forge (`nogui`), verifies `Done`, TCP SLP status ping, console `list`, and clean `stop` exit `0` | Fails on mod download/hash mismatch, `deploy_sync.py verify-live` failure, fatal Forge load error, missing `Done` within 360s, failed SLP/`list`, or unclean shutdown |
+| `Contributor CI Gate` | `if: always()`, needs both jobs | Aggregates `Pack Validation` and `Staging Deployment` into one stable PR check | Blocks merge if either job fails or is cancelled |
 
-## Fork PRs, Caching, and Download/License Constraints
+## Fork PRs, Staging Environment Identity, and Approvals
 
-- **Fork PRs:** `pull_request` executes with a read-only `GITHUB_TOKEN`, zero repository secrets, and no production runner access (never `pull_request_target`). Fork PRs can read caches seeded on `main`, while new caches written during a fork PR stay isolated to that PR branch.
+- **Fork PRs and approvals:** `pull_request` executes with a read-only `GITHUB_TOKEN`, zero repository/environment secrets, and no production runner access (never `pull_request_target`). First-time or outside-contributor fork PR runs wait in `action_required` until a maintainer clicks **Approve and run**. Keep the `staging` GitHub Environment secretless with no required reviewers so approved fork PRs do not need a second manual environment approval, and never add a privileged public-fork workflow. Fork PRs can read caches seeded on `main`, while new caches written during a fork PR stay isolated to that PR branch.
+- **Verified PR ref/SHA identity and `required_deployments`:** Under `pull_request`, `actions/checkout` checks out the ephemeral test-merge commit (`github.sha`), while GitHub Actions' native `environment: staging` creates the `staging` Deployment tied to **`pull_request.head.sha`** and **`pull_request.head.ref`** (`performed_via_github_app: github-actions`, transitioning `in_progress` -> `success` after readiness tests pass). Because `deployment.sha == pull_request.head.sha`, `required_deployments` (`staging`) can be satisfied natively without `deployments: write` or `pull_request_target`. Note that `required_deployments` validates `head.sha` alone; keep **`Contributor CI Gate`** enabled with `strict_required_status_checks_policy` ("Require branches to be up to date before merging") as the primary required check so stale PRs must still re-test against current `main`.
 - **Trustworthy dependency caching:** Only Forge `libraries/` (keyed on `server/install-oracle.sh`) and downloaded server `mods/` (keyed on `mods-manifest.json`) are cached. `world/`, `logs/`, `server.properties`, and `config/` are never cached, and `server/sync-mods.sh` re-verifies every jar's SHA-512 against `mods-manifest.json` before launch.
 - **Download and license constraints:** `mods-manifest.json` pulls server jars from Modrinth CDN, ForgeCDN (`edge.forgecdn.net`), CurseForge API download redirects (`www.curseforge.com/api/v1/.../download`), and tracked repo jars (`mods-local/`). On GitHub-hosted runner IPs, CurseForge third-party opt-out or Cloudflare rate/bot gates can return HTTP 403 (`smoke_server.py` surfaces this explicitly in `install.log`). Use supported Modrinth or ForgeCDN links in `mods-manifest.json` when available; never bypass anti-bot gates. Client-only mods (including `Necronomicon-Fabric` in `mods-local/` and CurseForge client-only entries) are hash/schema-checked offline and excluded from the headless server smoke test.
 
@@ -81,5 +83,5 @@ Because `contributor-ci.yml` declares `permissions: contents: read` and accepts 
 
 ## Verification Evidence
 
-- Local `validate_pack.py` and `test_ci.py` (6/6 tests including intentional validation and smoke-failure tests): pass on PR branch.
-- Live GitHub Actions PR #8 run (`49971635408`): `Pack Validation` (7s), `Forge Server Smoke` (3m3s cold cache, Forge boot `59.03s`, `list_ok=true`, `exit_code=0`, uploaded `forge-smoke-logs-49971635408-1`), and `Contributor CI Gate` (3s) all passed. Subsequent commit verifies full SLP `players` readiness check on cache-warmed runner.
+- Local `validate_pack.py`, `tools/ci/test_ci.py` (8/8 tests including intentional validation, smoke-failure, and staging-deploy hash-mismatch tests), and `server/tests/test_deploy_oracle.py` pass.
+- Live GitHub Actions PR #16 run (`49978776469`) on `50b5966a00d0f88d16e6b5bb610ff153f4dddfe5` (test-merge `fab17f55ac64cc1b4d54d6471ea5b93d778d8244`): `Pack Validation` (10s, 8/8 `test_ci.py` + 5/5 `test_deploy_oracle.py`), `Staging Deployment` (3m10s, `deploy_ok=true`, `deployed_mods=126`, `boot_seconds=85.27`, `list_ok=true`, `exit_code=0`), and `Contributor CI Gate` (4s) all passed; GitHub recorded `staging` deployment `8622359651` (`sha=50b5966a00d0f88d16e6b5bb610ff153f4dddfe5`, `ref=tjmeltesen/required-staging-deploy`, status `success`).
