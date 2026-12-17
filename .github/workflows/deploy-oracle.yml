@@ -1,0 +1,101 @@
+name: Deploy Oracle Server
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: "Exact commit SHA on main to deploy (defaults to workflow SHA)"
+        required: false
+        type: string
+      dry_run:
+        description: "Stage and validate on Oracle without modifying files or restarting"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: deploy-oracle-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 20
+    steps:
+      - name: Resolve and validate target SHA
+        id: target
+        env:
+          INPUT_SHA: ${{ inputs.sha }}
+          EVENT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          TARGET_SHA="${INPUT_SHA:-$EVENT_SHA}"
+          if ! [[ "$TARGET_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "ERROR: Target SHA must be a 40-character lowercase hex commit SHA (got: '$TARGET_SHA')" >&2
+            exit 1
+          fi
+          echo "sha=$TARGET_SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout exact target SHA
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.target.outputs.sha }}
+          fetch-depth: 0
+
+      - name: Verify target SHA belongs to origin/main
+        env:
+          TARGET_SHA: ${{ steps.target.outputs.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          git merge-base --is-ancestor "$TARGET_SHA" origin/main
+
+      - name: Run preflight validation on target SHA
+        run: |
+          set -euo pipefail
+          bash -n server/deploy-oracle.sh
+          bash -n server/install-oracle.sh
+          bash -n server/sync-mods.sh
+          python3 server/deploy_sync.py validate-manifest --repo-dir .
+          python3 -m unittest discover -s server/tests -v
+
+      - name: Deploy exact SHA to Oracle production
+        env:
+          TARGET_SHA: ${{ steps.target.outputs.sha }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          ORACLE_HOST: ${{ secrets.ORACLE_HOST }}
+          ORACLE_SSH_USER: ${{ secrets.ORACLE_SSH_USER }}
+          ORACLE_SSH_KEY: ${{ secrets.ORACLE_SSH_KEY }}
+          ORACLE_HOST_KEY: ${{ secrets.ORACLE_HOST_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$ORACLE_HOST" ] || [ -z "$ORACLE_SSH_USER" ] || [ -z "$ORACLE_SSH_KEY" ] || [ -z "$ORACLE_HOST_KEY" ]; then
+            echo "ERROR: Missing production environment SSH secrets." >&2
+            exit 1
+          fi
+          umask 077
+          mkdir -p "$HOME/.ssh"
+          printf '%s\n' "$ORACLE_SSH_KEY" > "$HOME/.ssh/deploy_key"
+          printf '%s %s\n' "$ORACLE_HOST" "$ORACLE_HOST_KEY" > "$HOME/.ssh/known_hosts"
+          MODE="deploy"
+          if [ "$DRY_RUN" = "true" ]; then
+            MODE="dry-run"
+          fi
+          ssh -i "$HOME/.ssh/deploy_key" \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            -o BatchMode=yes \
+            -o ConnectTimeout=15 \
+            "${ORACLE_SSH_USER}@${ORACLE_HOST}" "${MODE} ${TARGET_SHA}"
+
+      - name: Clean up ephemeral SSH material
+        if: always()
+        run: rm -rf "$HOME/.ssh/deploy_key" "$HOME/.ssh/known_hosts"
