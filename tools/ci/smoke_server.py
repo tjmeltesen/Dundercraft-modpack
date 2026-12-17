@@ -263,14 +263,19 @@ def run_smoke(
                 break
 
         if booted:
-            for attempt in range(5):
+            for attempt in range(20):
                 try:
-                    status["slp"] = query_mc_status("127.0.0.1", port, timeout=10.0)
-                    break
+                    slp = query_mc_status("127.0.0.1", port, timeout=10.0)
+                    if isinstance(slp, dict) and "players" in slp:
+                        status["slp"] = slp
+                        break
+                    status["slp"] = slp
                 except OSError:
-                    if attempt == 4:
+                    if attempt == 19:
                         raise
-                    time.sleep(0.5)
+                if attempt == 19:
+                    raise RuntimeError(f"SLP never became ready (last payload: {status['slp']!r})")
+                time.sleep(0.5)
             assert proc.stdin is not None
             proc.stdin.write("list\n")
             proc.stdin.flush()
