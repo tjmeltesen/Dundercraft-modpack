@@ -20,6 +20,7 @@ while [ "$#" -gt 0 ]; do
     --server-dir) SERVER_DIR="$2"; shift 2 ;;
     --world-dir) WORLD_DIR="$2"; shift 2 ;;
     --backup-root) BACKUP_ROOT="$2"; shift 2 ;;
+    --compose-file) shift 2 ;; # Legacy deploy gate argument; lifecycle uses direct container operations.
     --container) CONTAINER="$2"; shift 2 ;;
     --baseline-repo-dir) BASELINE_REPO_DIR="$2"; shift 2 ;;
     --sha) TARGET_SHA="$2"; shift 2 ;;
