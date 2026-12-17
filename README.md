@@ -8,7 +8,7 @@ You have time for one more supply run before dark. Do you search the next buildi
 
 **Minecraft Java Edition 1.20.1 · Forge 47.4.28 · Java 17**
 
-**[Download v1.0.13 for Prism Launcher][download]** · [Release notes][release] · [Mod list](#mods-in-v1013) · [Host a server](#host-a-server)
+**[Download v1.0.13 for Prism Launcher][download]** · [Release notes][release] · [Mod list](#mods-in-v1013) · [Host a server](#host-a-server) · [Contributing](CONTRIBUTING.md)
 
 ## Play v1.0.13
 
