@@ -246,7 +246,7 @@ def cmd_plan_and_stage(args: argparse.Namespace) -> int:
             elif group == "defaultconfigs":
                 world_rel = "ftbessentials.snbt" if rel == "ftbessentials-server.snbt" else rel
                 checks = [(server_dir / "defaultconfigs" / rel)]
-                if world_dir and world_dir.is_dir() and rel in ("ftbessentials-server.snbt", "ftbranks/ranks.snbt"):
+                if world_dir and world_dir.is_dir() and rel == "ftbessentials-server.snbt":
                     checks.append(world_dir / "serverconfig" / world_rel)
                 if any((not dest.is_file()) or sha256_file(dest) != digest for dest in checks):
                     copy_list.append(rel)
@@ -366,7 +366,7 @@ def cmd_apply(args: argparse.Namespace) -> int:
             for rel in actions["copy"]:
                 src = stage_dir / group / rel
                 dests = [root / rel]
-                if group == "defaultconfigs" and world_dir and world_dir.is_dir() and rel in ("ftbessentials-server.snbt", "ftbranks/ranks.snbt"):
+                if group == "defaultconfigs" and world_dir and world_dir.is_dir() and rel == "ftbessentials-server.snbt":
                     world_rel = "ftbessentials.snbt" if rel == "ftbessentials-server.snbt" else rel
                     dests.append(world_dir / "serverconfig" / world_rel)
                 for dest in dests:
@@ -413,7 +413,7 @@ def cmd_verify_live(args: argparse.Namespace) -> int:
                 dest = root / rel
                 if not dest.is_file() or sha256_file(dest) != digest:
                     raise RuntimeError(f"Live {group} mismatch at {dest}")
-                if group == "defaultconfigs" and world_dir and world_dir.is_dir() and rel in ("ftbessentials-server.snbt", "ftbranks/ranks.snbt"):
+                if group == "defaultconfigs" and world_dir and world_dir.is_dir() and rel == "ftbessentials-server.snbt":
                     world_rel = "ftbessentials.snbt" if rel == "ftbessentials-server.snbt" else rel
                     world_dest = world_dir / "serverconfig" / world_rel
                     if not world_dest.is_file() or sha256_file(world_dest) != digest:
