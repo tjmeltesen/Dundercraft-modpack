@@ -1,0 +1,126 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "dimensional_bosses"
+	group: "1000000000000003"
+	icon: "bosses_of_mass_destruction:soul_star"
+	id: "200000000000000A"
+	order_index: 9
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"&lLich Tower (Overworld)&r"
+				"Gather &e4 Soul Stars&r to locate a Lich Tower and defeat the &eNight Lich&r."
+			]
+			icon: "bosses_of_mass_destruction:soul_star"
+			id: "3000000000000049"
+			rewards: [
+				{
+					id: "500000000000006B"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "400000000000008D"
+					item: "bosses_of_mass_destruction:soul_star"
+					type: "item"
+				}
+				{
+					entity: "bosses_of_mass_destruction:lich"
+					id: "400000000000008E"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Night Lich"
+			x: -3.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&lDeep Underground (Overworld)&r"
+				"Follow Void Lilies deep underground to find and slay the &eVoid Blossom&r."
+			]
+			icon: "bosses_of_mass_destruction:crystal_fruit"
+			id: "300000000000004A"
+			rewards: [
+				{
+					id: "500000000000006C"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			tasks: [
+				{
+					entity: "bosses_of_mass_destruction:void_blossom"
+					id: "400000000000008F"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Void Blossom"
+			x: -1.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&lGauntlet Arena (Nether)&r"
+				"Break into a Gauntlet Arena in the Nether and defeat the &eNether Gauntlet&r."
+			]
+			icon: "bosses_of_mass_destruction:blazing_eye"
+			id: "300000000000004B"
+			rewards: [
+				{
+					id: "500000000000006D"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+			]
+			tasks: [
+				{
+					entity: "bosses_of_mass_destruction:gauntlet"
+					id: "4000000000000090"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Nether Gauntlet"
+			x: 1.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&lObsidilith Arena (The End)&r"
+				"Locate an Obsidilith Arena in the End and shatter the &eObsidilith&r."
+			]
+			icon: "bosses_of_mass_destruction:obsidian_heart"
+			id: "300000000000004C"
+			rewards: [
+				{
+					id: "500000000000006E"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			tasks: [
+				{
+					entity: "bosses_of_mass_destruction:obsidilith"
+					id: "4000000000000091"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Obsidilith"
+			x: 3.0d
+			y: 0.0d
+		}
+	]
+	subtitle: [
+		"Hunt the four Bosses of Mass Destruction across Overworld, Nether, and End."
+	]
+	title: "Dimensional Bosses"
+}

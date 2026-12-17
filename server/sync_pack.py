@@ -99,6 +99,7 @@ def sync_configs_and_datapacks(
     }
 
     for legacy in (
+        server_dir / "config" / "betterquesting",
         server_dir / "config" / "decursio_stages",
         server_dir / "config" / "firstaid-common.toml",
         server_dir / "defaultconfigs" / "firstaid-server.toml",

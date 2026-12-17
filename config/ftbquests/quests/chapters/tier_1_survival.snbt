@@ -1,0 +1,584 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "tier_1_survival"
+	group: "1000000000000001"
+	icon: "spartanweaponry:iron_halberd"
+	id: "2000000000000002"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"&lSmelt Copper and Iron&r"
+				"Mine and smelt &e16 Copper Ingots&r and &e16 Iron Ingots&r to forge physical weapons, shields, and armor."
+				""
+				"Claim the &eCopper Dagger&r as a fast offhand or close-quarters backup blade."
+			]
+			icon: "minecraft:iron_ingot"
+			id: "3000000000000007"
+			rewards: [
+				{
+					id: "500000000000000E"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "500000000000000F"
+					item: "spartanweaponry:copper_dagger"
+					type: "item"
+				}
+				{
+					count: 8
+					id: "5000000000000010"
+					item: "minecraft:coal"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "400000000000000A"
+					item: "minecraft:copper_ingot"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "400000000000000B"
+					item: "minecraft:iron_ingot"
+					type: "item"
+				}
+			]
+			title: "Metal & Munitions"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3000000000000007"]
+			description: [
+				"&lControl Engagement Distance&r"
+				"Upgrade a Simple Pole with string, wool, or leather to make a &ePole&r, then craft a &eCopper Spear&r."
+				""
+				"Extended melee reach lets you poke zombies and crawlers through doorways and over half-slabs before they can swing back."
+			]
+			icon: "spartanweaponry:copper_spear"
+			id: "3000000000000008"
+			rewards: [
+				{
+					id: "5000000000000011"
+					type: "xp"
+					xp: 125
+				}
+				{
+					id: "5000000000000012"
+					item: "spartanweaponry:pole"
+					type: "item"
+				}
+				{
+					count: 4
+					id: "5000000000000013"
+					item: "minecraft:iron_ingot"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "400000000000000C"
+					item: "spartanweaponry:copper_spear"
+					type: "item"
+				}
+			]
+			title: "Reach Out: Copper Spear"
+			x: -2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3000000000000008"]
+			description: [
+				"&lSoften Targets Before Contact&r"
+				"Craft a &eCopper Javelin&r. Hold right-click to charge and throw it at approaching mobs, then pick it back up after the fight."
+				""
+				"Throwing weapons give you ranged burst without spending scarce arrows or gunpowder."
+			]
+			icon: "spartanweaponry:copper_javelin"
+			id: "3000000000000009"
+			rewards: [
+				{
+					id: "5000000000000014"
+					type: "xp"
+					xp: 125
+				}
+				{
+					id: "5000000000000015"
+					item: "spartanweaponry:iron_throwing_knife"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "400000000000000D"
+					item: "spartanweaponry:copper_javelin"
+					type: "item"
+				}
+			]
+			title: "Skirmisher: Throwing Javelin"
+			x: -4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3000000000000007"]
+			description: [
+				"&lPre-Firearm Precision&r"
+				"Craft a &eLeather Heavy Crossbow&r and &e16 Bolts&r. Heavy Crossbows fire high-velocity bolts that hit harder than vanilla bows while you save gunpowder for Tier 2."
+				""
+				"Store the reward bolts in the &eSmall Bolt Quiver&r to save inventory space."
+			]
+			icon: "spartanweaponry:leather_heavy_crossbow"
+			id: "300000000000000A"
+			rewards: [
+				{
+					id: "5000000000000016"
+					type: "xp"
+					xp: 150
+				}
+				{
+					count: 32
+					id: "5000000000000017"
+					item: "spartanweaponry:bolt"
+					type: "item"
+				}
+				{
+					id: "5000000000000018"
+					item: "spartanweaponry:small_bolt_quiver"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "400000000000000E"
+					item: "spartanweaponry:leather_heavy_crossbow"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "400000000000000F"
+					item: "spartanweaponry:bolt"
+					type: "item"
+				}
+			]
+			title: "Heavy Crossbow & Bolts"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3000000000000007"]
+			description: [
+				"&lSurvive Armed Patrols and Hordes&r"
+				"Craft a full set of &eIron Armor&r. Unarmored players melt fast against Simple Enemy gunshots and Horde Night runners."
+			]
+			icon: "minecraft:iron_chestplate"
+			id: "300000000000000B"
+			rewards: [
+				{
+					id: "5000000000000019"
+					type: "xp"
+					xp: 150
+				}
+				{
+					id: "500000000000001A"
+					item: "minecraft:golden_apple"
+					type: "item"
+				}
+				{
+					count: 4
+					id: "500000000000001B"
+					item: "minecraft:iron_ingot"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000010"
+					item: "minecraft:iron_helmet"
+					type: "item"
+				}
+				{
+					id: "4000000000000011"
+					item: "minecraft:iron_chestplate"
+					type: "item"
+				}
+				{
+					id: "4000000000000012"
+					item: "minecraft:iron_leggings"
+					type: "item"
+				}
+				{
+					id: "4000000000000013"
+					item: "minecraft:iron_boots"
+					type: "item"
+				}
+			]
+			title: "Iron Armor"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"3000000000000008"
+				"300000000000000B"
+			]
+			description: [
+				"&lStep Up to Iron Blades & Polearms&r"
+				"Craft a &eSimply Swords Iron Longsword&r (check the item tooltip or &7simplyswords&r in JEI). Simply Swords weapons feature distinct attack speeds, sweeps, and combat styles."
+				""
+				"Claim a &eSpartan Weaponry Iron Halberd&r and &eDynamite&r for clearing dense zombie waves."
+			]
+			icon: "simplyswords:iron_longsword"
+			id: "300000000000000C"
+			rewards: [
+				{
+					id: "500000000000001C"
+					type: "xp"
+					xp: 200
+				}
+				{
+					id: "500000000000001D"
+					item: "spartanweaponry:iron_halberd"
+					type: "item"
+				}
+				{
+					count: 4
+					id: "500000000000001E"
+					item: "spartanweaponry:dynamite"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000014"
+					item: "simplyswords:iron_longsword"
+					type: "item"
+				}
+			]
+			title: "Heavy Melee: Simply Swords"
+			x: -1.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"300000000000000A"
+				"300000000000000B"
+			]
+			description: [
+				"&lDefend Every Fifth Night&r"
+				"Undead Nights sends escalating hordes every &e5 in-game days&r. Some zombies dig, stack, or carry demolition charges."
+				""
+				"Build a roofed fighting position with a closeable chokepoint and a fallback exit. Carry a &eShield&r and &e32 Cobblestone&r for quick wall repairs."
+			]
+			icon: "minecraft:shield"
+			id: "300000000000000D"
+			rewards: [
+				{
+					id: "500000000000001F"
+					type: "xp"
+					xp: 150
+				}
+				{
+					count: 16
+					id: "5000000000000020"
+					item: "minecraft:cooked_beef"
+					type: "item"
+				}
+				{
+					count: 2
+					id: "5000000000000021"
+					item: "spartanweaponry:dynamite"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000015"
+					item: "minecraft:shield"
+					type: "item"
+				}
+				{
+					count: 32L
+					id: "4000000000000016"
+					item: "minecraft:cobblestone"
+					type: "item"
+				}
+			]
+			title: "Prepare for the Horde"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"300000000000000C"
+				"300000000000000D"
+			]
+			description: [
+				"&lDefeat 10 Horde Zombies&r"
+				"Watch for the Horde Night warning, fight from elevated or funnelled cover, and defeat &e10 Undead Nights Horde Zombies&r."
+				""
+				"Note: ordinary zombies and special horde variants may not count toward this counter."
+			]
+			icon: "undeadnights:horde_zombie_spawn_egg"
+			id: "300000000000000E"
+			rewards: [
+				{
+					id: "5000000000000022"
+					type: "xp"
+					xp: 250
+				}
+				{
+					id: "5000000000000023"
+					item: "waystones:warp_stone"
+					type: "item"
+				}
+				{
+					count: 2
+					id: "5000000000000024"
+					item: "minecraft:diamond"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					entity: "undeadnights:horde_zombie"
+					id: "4000000000000017"
+					type: "kill"
+					value: 10L
+				}
+			]
+			title: "Hold Off the Horde"
+			x: 1.0d
+			y: 6.0d
+		}
+		{
+			description: [
+				"&lExpand Your Loot Capacity&r"
+				"Craft a &eBackpack&r and an &eUpgrade Base&r. Claim the &ePickup Upgrade&r and slot it inside the backpack UI so salvaged loot goes straight into your pack."
+			]
+			icon: "sophisticatedbackpacks:backpack"
+			id: "300000000000000F"
+			rewards: [
+				{
+					id: "5000000000000025"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "5000000000000026"
+					item: "sophisticatedbackpacks:pickup_upgrade"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000018"
+					item: "sophisticatedbackpacks:backpack"
+					type: "item"
+				}
+				{
+					id: "4000000000000019"
+					item: "sophisticatedbackpacks:upgrade_base"
+					type: "item"
+				}
+			]
+			title: "Pack and Upgrade"
+			x: -4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["300000000000000F"]
+			description: [
+				"&lAuto-Eat on Supply Runs&r"
+				"Upgrade to an &eIron Backpack&r and craft a &eFeeding Upgrade&r so you recover hunger during long fights without opening your inventory."
+			]
+			icon: "sophisticatedbackpacks:iron_backpack"
+			id: "3000000000000010"
+			rewards: [
+				{
+					id: "5000000000000027"
+					type: "xp"
+					xp: 150
+				}
+				{
+					id: "5000000000000028"
+					item: "sophisticatedbackpacks:compacting_upgrade"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "400000000000001A"
+					item: "sophisticatedbackpacks:iron_backpack"
+					type: "item"
+				}
+				{
+					id: "400000000000001B"
+					item: "sophisticatedbackpacks:feeding_upgrade"
+					type: "item"
+				}
+			]
+			title: "Iron Backpack and Feeding"
+			x: -4.0d
+			y: 4.0d
+		}
+		{
+			description: [
+				"&lMCA Reborn Villages&r"
+				"New worlds begin inside a walled Lost City village compound. Craft a &eBlueprint&r (8 Paper around Blue Dye) and right-click inside your town to inspect villagers, ranks, and buildings."
+				""
+				"Talk to neighbors and give varied gifts (never buckets) to build friendship."
+			]
+			icon: "mca:blueprint"
+			id: "3000000000000011"
+			rewards: [
+				{
+					id: "5000000000000029"
+					type: "xp"
+					xp: 100
+				}
+				{
+					count: 4
+					id: "500000000000002A"
+					item: "minecraft:emerald"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "400000000000001C"
+					item: "mca:blueprint"
+					type: "item"
+				}
+			]
+			title: "Survey a Settlement"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3000000000000011"]
+			description: [
+				"&lRegister Rooms & Rank Up&r"
+				"Craft &eConstruction work&r from a Book and a Blueprint. Read the room requirements, then use a Blueprint inside a closed room with a door and bed and click &eAdd Room&r."
+				""
+				"Keep Horde Night battles outside the compound walls."
+			]
+			icon: "mca:book_blueprint"
+			id: "3000000000000012"
+			rewards: [
+				{
+					id: "500000000000002B"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "500000000000002C"
+					item: "minecraft:golden_apple"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "400000000000001D"
+					item: "mca:book_blueprint"
+					type: "item"
+				}
+			]
+			title: "Read the Village Guide"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["300000000000000C"]
+			description: [
+				"&lGather Munitions Reserves&r"
+				"Set aside &e32 Copper Ingots&r, &e16 Gunpowder&r, and &e4 Diamonds&r to fund your Gun Smith Table and initial ammunition."
+			]
+			icon: "minecraft:gunpowder"
+			id: "3000000000000013"
+			rewards: [
+				{
+					id: "500000000000002D"
+					type: "xp"
+					xp: 150
+				}
+				{
+					count: 16
+					id: "500000000000002E"
+					item: "minecraft:gunpowder"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 32L
+					id: "400000000000001E"
+					item: "minecraft:copper_ingot"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "400000000000001F"
+					item: "minecraft:gunpowder"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "4000000000000020"
+					item: "minecraft:diamond"
+					type: "item"
+				}
+			]
+			title: "Stockpile for Firearms"
+			x: -1.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"300000000000000E"
+				"300000000000000F"
+				"3000000000000013"
+			]
+			description: [
+				"&lTier 1 Milestone -> Tier 2: Firearms&r"
+				"With a backpack, munitions stockpile, and a Horde Night survived, compact &e4 Iron Blocks&r to transition into Tier 2: Firearms."
+			]
+			icon: "minecraft:iron_block"
+			id: "3000000000000014"
+			rewards: [
+				{
+					id: "500000000000002F"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "5000000000000030"
+					item: "marbledsarsenal:combat_helmet"
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					count: 4L
+					id: "4000000000000021"
+					item: "minecraft:iron_block"
+					type: "item"
+				}
+			]
+			title: "Unlock Firearms"
+			x: 0.0d
+			y: 8.0d
+		}
+	]
+	subtitle: [
+		"Master physical weapons, armor, backpacks, and survive the Horde."
+	]
+	title: "Tier 1: Survival"
+}

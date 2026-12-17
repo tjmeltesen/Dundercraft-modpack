@@ -1,0 +1,228 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "ars_nouveau"
+	group: "1000000000000002"
+	icon: "ars_nouveau:novice_spell_book"
+	id: "2000000000000007"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"&lFirst Spellcasting&r"
+				"Craft a &eNovice Spell Book&r. Open its spell UI, pick a Form (such as Touch or Projectile) followed by an Effect, and read the &eWorn Notebook&r for glyph basics."
+			]
+			icon: "ars_nouveau:novice_spell_book"
+			id: "3000000000000035"
+			rewards: [
+				{
+					id: "5000000000000054"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					id: "400000000000006C"
+					item: "ars_nouveau:novice_spell_book"
+					type: "item"
+				}
+			]
+			title: "Make a Novice Spell Book"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3000000000000035"]
+			description: [
+				"&lHarvest Magical Energy&r"
+				"Craft an &eImbuement Chamber&r, &eSource Jar&r, and &eAgronomic Sourcelink&r. Place the Sourcelink beside growing crops near a Source Jar and imbue Lapis into &eSource Gems&r."
+			]
+			icon: "ars_nouveau:source_jar"
+			id: "3000000000000036"
+			rewards: [
+				{
+					id: "5000000000000055"
+					type: "xp"
+					xp: 200
+				}
+			]
+			tasks: [
+				{
+					id: "400000000000006D"
+					item: "ars_nouveau:imbuement_chamber"
+					type: "item"
+				}
+				{
+					id: "400000000000006E"
+					item: "ars_nouveau:source_jar"
+					type: "item"
+				}
+				{
+					id: "400000000000006F"
+					item: "ars_nouveau:agronomic_sourcelink"
+					type: "item"
+				}
+			]
+			title: "Gather Source and Make Gems"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3000000000000036"]
+			description: [
+				"&lUnlock Tier 2 Glyphs&r"
+				"Craft the &eApprentice Spell Book&r, &eEnchanting Apparatus&r, and &eScribe's Table&r to unlock new glyphs and magical gear."
+			]
+			icon: "ars_nouveau:apprentice_spell_book"
+			id: "3000000000000037"
+			rewards: [
+				{
+					id: "5000000000000056"
+					type: "xp"
+					xp: 300
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000070"
+					item: "ars_nouveau:apprentice_spell_book"
+					type: "item"
+				}
+				{
+					id: "4000000000000071"
+					item: "ars_nouveau:enchanting_apparatus"
+					type: "item"
+				}
+				{
+					id: "4000000000000072"
+					item: "ars_nouveau:scribes_table"
+					type: "item"
+				}
+			]
+			title: "Build a Scribe's Workshop"
+			x: -1.5d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3000000000000036"]
+			description: [
+				"&lAutomated Magic Defense&r"
+				"Craft a &eBasic Spell Turret&r and &eVolcanic Sourcelink&r. Supply a nearby filled Source Jar and imprint a spell parchment onto the turret away from base walkways."
+			]
+			icon: "ars_nouveau:basic_spell_turret"
+			id: "3000000000000038"
+			rewards: [
+				{
+					id: "5000000000000057"
+					type: "xp"
+					xp: 250
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000073"
+					item: "ars_nouveau:basic_spell_turret"
+					type: "item"
+				}
+				{
+					id: "4000000000000074"
+					item: "ars_nouveau:volcanic_sourcelink"
+					type: "item"
+				}
+			]
+			title: "Cast from a Spell Turret"
+			x: 1.5d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3000000000000037"]
+			description: [
+				"&lMultiblock Enchanting&r"
+				"Craft an &eArcane Core&r and &e4 Arcane Pedestals&r. Place the Enchanting Apparatus on top of the Core, arrange pedestals around it, and keep a filled Source Jar nearby."
+			]
+			icon: "ars_nouveau:arcane_core"
+			id: "3000000000000039"
+			rewards: [
+				{
+					id: "5000000000000058"
+					type: "xp"
+					xp: 200
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000075"
+					item: "ars_nouveau:arcane_core"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "4000000000000076"
+					item: "ars_nouveau:arcane_pedestal"
+					type: "item"
+				}
+			]
+			title: "Set Up the Apparatus"
+			x: -1.5d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3000000000000037"]
+			description: [
+				"&lCraft Your First Glyph&r"
+				"At the Scribe's Table, craft the &eLight Glyph&r using a Lantern, Torch, and XP. Right-click to learn it after the task checks off."
+			]
+			icon: "ars_nouveau:glyph_light"
+			id: "300000000000003A"
+			rewards: [
+				{
+					id: "5000000000000059"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000077"
+					item: "ars_nouveau:glyph_light"
+					type: "item"
+				}
+			]
+			title: "Light Up the Trail"
+			x: 0.5d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3000000000000037"]
+			description: [
+				"&lTier 3 Spellcasting&r"
+				"Upgrade your Apprentice Spell Book to an &eArchmage Spell Book&r (click the item for JEI) to unlock endgame glyphs and maximum mana regen."
+			]
+			icon: "ars_nouveau:archmage_spell_book"
+			id: "300000000000003B"
+			rewards: [
+				{
+					id: "500000000000005A"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000078"
+					item: "ars_nouveau:archmage_spell_book"
+					type: "item"
+				}
+			]
+			title: "Make an Archmage Spell Book"
+			x: -3.5d
+			y: 6.0d
+		}
+	]
+	subtitle: [
+		"Start casting spells, gather Source, and build an enchanting workshop."
+	]
+	title: "Ars Nouveau"
+}

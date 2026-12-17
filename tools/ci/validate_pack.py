@@ -142,6 +142,8 @@ def validate_manifest(repo: Path, errors: list[str]) -> dict | None:
             continue
         slug = mod.get("slug", "")
         fname = mod.get("file", "")
+        if "betterquesting" in slug.lower() or "better-questing" in slug.lower() or "betterquesting" in fname.lower():
+            errors.append(f"{ctx} ({slug}): legacy BetterQuesting mod must not be present")
         side = mod.get("side", "")
         source = mod.get("source", "")
         url = mod.get("url")
@@ -264,6 +266,97 @@ def validate_resourcepacks(repo: Path, manifest: dict, errors: list[str]) -> Non
             errors.append(f"server/assetsync/upload/packs/{req_file}: out of sync with resourcepacks/{req_file}")
 
 
+def _check_snbt_balanced(rel: str, text: str, errors: list[str]) -> bool:
+    """Verify balanced braces/brackets/strings in an FTB Quests SNBT file."""
+    stack: list[str] = []
+    in_str = False
+    i, n = 0, len(text)
+    while i < n:
+        ch = text[i]
+        if in_str:
+            if ch == "\\":
+                i += 2
+                continue
+            if ch == '"':
+                in_str = False
+        elif ch == '"':
+            in_str = True
+        elif ch in "{[":
+            stack.append("}" if ch == "{" else "]")
+        elif ch in "}]":
+            if not stack or stack.pop() != ch:
+                errors.append(f"{rel}: unbalanced SNBT delimiter '{ch}'")
+                return False
+        i += 1
+    if in_str or stack:
+        errors.append(f"{rel}: unterminated SNBT string or container")
+        return False
+    return True
+
+
+def validate_ftb_quests(repo: Path, errors: list[str]) -> None:
+    if (repo / "config" / "betterquesting").exists():
+        errors.append("config/betterquesting: legacy BetterQuesting config directory must be removed")
+
+    quests_root = repo / "config" / "ftbquests" / "quests"
+    if not quests_root.is_dir():
+        return
+
+    data_file = quests_root / "data.snbt"
+    groups_file = quests_root / "chapter_groups.snbt"
+    chapters_dir = quests_root / "chapters"
+    for req in (data_file, groups_file):
+        if not req.is_file():
+            errors.append(f"Missing FTB Quests file: {req.relative_to(repo).as_posix()}")
+            return
+
+    data_text = data_file.read_text(encoding="utf-8-sig")
+    groups_text = groups_file.read_text(encoding="utf-8-sig")
+    _check_snbt_balanced("config/ftbquests/quests/data.snbt", data_text, errors)
+    _check_snbt_balanced("config/ftbquests/quests/chapter_groups.snbt", groups_text, errors)
+    if not re.search(r"^\s*version:\s*13\b", data_text, re.MULTILINE):
+        errors.append("config/ftbquests/quests/data.snbt: expected version: 13")
+
+    hex_id_re = re.compile(r'id:\s*"([0-9A-Fa-f]{16})"')
+    group_ids = set(hex_id_re.findall(groups_text))
+    if not group_ids:
+        errors.append("config/ftbquests/quests/chapter_groups.snbt: no chapter group IDs found")
+
+    chapter_files = sorted(chapters_dir.glob("*.snbt")) if chapters_dir.is_dir() else []
+    if not chapter_files:
+        errors.append("config/ftbquests/quests/chapters: no chapter .snbt files found")
+        return
+
+    seen_ids: dict[str, str] = {}
+    quest_ids: set[str] = set()
+    dep_refs: list[tuple[str, str]] = []
+    for ch_path in chapter_files:
+        rel = ch_path.relative_to(repo).as_posix()
+        text = ch_path.read_text(encoding="utf-8-sig")
+        if not _check_snbt_balanced(rel, text, errors):
+            continue
+        fn_m = re.search(r'^\tfilename:\s*"([^"]+)"', text, re.MULTILINE)
+        if not fn_m or fn_m.group(1) != ch_path.stem:
+            errors.append(f"{rel}: filename field must match '{ch_path.stem}'")
+        grp_m = re.search(r'^\tgroup:\s*"([0-9A-Fa-f]{16})"', text, re.MULTILINE)
+        if not grp_m or grp_m.group(1) not in group_ids:
+            errors.append(f"{rel}: chapter group ID missing or unknown")
+        for id_match in hex_id_re.finditer(text):
+            oid = id_match.group(1)
+            if oid in seen_ids:
+                errors.append(f"{rel}: duplicate FTB Quests ID '{oid}' (already in {seen_ids[oid]})")
+            seen_ids[oid] = rel
+        for q_match in re.finditer(r'^\t\t\{\n.*?^\t\t\tid:\s*"([0-9A-Fa-f]{16})"', text, re.MULTILINE | re.DOTALL):
+            quest_ids.add(q_match.group(1))
+        for dep_block in re.finditer(r"dependencies:\s*\[([^\]]*)\]", text, re.DOTALL):
+            for dep_id in re.findall(r'"([0-9A-Fa-f]{16})"', dep_block.group(1)):
+                dep_refs.append((rel, dep_id))
+
+    for rel, dep_id in dep_refs:
+        if dep_id not in quest_ids:
+            errors.append(f"{rel}: dependency '{dep_id}' does not match any quest ID")
+
+
 def validate_configs_and_datapacks(repo: Path, errors: list[str]) -> None:
     for root_name in ("config", "defaultconfigs", "datapacks", "tools"):
         root = repo / root_name
@@ -315,19 +408,7 @@ def validate_configs_and_datapacks(repo: Path, errors: list[str]) -> None:
             if not (pack / "data").is_dir():
                 errors.append(f"datapacks/{pack.name}: missing data/ directory")
 
-    quests_spec = repo / "tools" / "gen" / "quests.json"
-    bq_data = repo / "config" / "betterquesting" / "data"
-    if quests_spec.is_file() and bq_data.is_dir():
-        spec = json.loads(quests_spec.read_text(encoding="utf-8-sig"))
-        chapters = spec.get("chapters", [])
-        expected_quests = sum(len(ch.get("quests", [])) for ch in chapters)
-        actual_chapters = len(list((bq_data / "chapters").glob("chapter_*.xbt")))
-        actual_quests = len(list((bq_data / "quests").glob("quest_*.xbt")))
-        if actual_chapters != len(chapters) or actual_quests != expected_quests:
-            errors.append(
-                f"BetterQuesting XBT count mismatch: quests.json has {len(chapters)} chapters/{expected_quests} quests, "
-                f"data/ has {actual_chapters}/{actual_quests}"
-            )
+    validate_ftb_quests(repo, errors)
 
 
 def validate_server_files_and_secrets(repo: Path, errors: list[str]) -> None:

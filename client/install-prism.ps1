@@ -107,7 +107,7 @@ foreach ($entry in $wanted.GetEnumerator()) {
 # 5. Copy configs if running from local repo clone (and prune stale pack configs)
 $srcConfigDir = if ($repoRoot) { Join-Path $repoRoot 'config' } else { $null }
 if ($srcConfigDir -and (Test-Path $srcConfigDir)) {
-  foreach ($legacy in @('decursio_stages', 'firstaid-common.toml')) {
+  foreach ($legacy in @('betterquesting', 'decursio_stages', 'firstaid-common.toml')) {
     $legacyPath = Join-Path $ConfigDir $legacy
     if (Test-Path $legacyPath) { Remove-Item $legacyPath -Recurse -Force }
   }

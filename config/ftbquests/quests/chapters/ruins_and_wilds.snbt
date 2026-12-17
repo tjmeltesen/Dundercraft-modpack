@@ -1,0 +1,169 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "ruins_and_wilds"
+	group: "1000000000000002"
+	icon: "minecraft:spyglass"
+	id: "2000000000000008"
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"&lUrban Exploration&r"
+				"Enter a &eLost City&r structure in the Overworld. Watch for armed patrols and mark your route out on JourneyMap."
+			]
+			icon: "the_lost_city:secret_paper"
+			id: "300000000000003C"
+			rewards: [
+				{
+					id: "500000000000005B"
+					type: "xp"
+					xp: 250
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000079"
+					structure: "the_lost_city:city"
+					type: "structure"
+				}
+			]
+			title: "Scout the Lost City"
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&lAbandoned Urban Remaster&r"
+				"Locate and enter an &eAbandoned Urban City&r. Clear doorways carefully before looting enclosed floors."
+			]
+			icon: "minecraft:compass"
+			id: "300000000000003D"
+			rewards: [
+				{
+					id: "500000000000005C"
+					type: "xp"
+					xp: 250
+				}
+			]
+			tasks: [
+				{
+					id: "400000000000007A"
+					structure: "abandoned_urban:city"
+					type: "structure"
+				}
+			]
+			title: "Visit an Abandoned City"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&lBerezka Roadside Ruins&r"
+				"Enter a &eGas Station&r structure and check nearby ruined buildings for early supplies."
+			]
+			icon: "minecraft:lantern"
+			id: "300000000000003E"
+			rewards: [
+				{
+					id: "500000000000005D"
+					type: "xp"
+					xp: 200
+				}
+			]
+			tasks: [
+				{
+					id: "400000000000007B"
+					structure: "abandoned_structures:gas_station"
+					type: "structure"
+				}
+			]
+			title: "Visit a Roadside Gas Station"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&lWrought Chamber&r"
+				"Find an underground Wrought Chamber and defeat the &eFerrous Wroughtnaut&r. Wait for his heavy axe slam to stick in the ground, then strike his exposed back."
+			]
+			icon: "mowziesmobs:wrought_axe"
+			id: "300000000000003F"
+			rewards: [
+				{
+					id: "500000000000005E"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			tasks: [
+				{
+					entity: "mowziesmobs:ferrous_wroughtnaut"
+					id: "400000000000007C"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Ferrous Wroughtnaut"
+			x: -2.0d
+			y: 2.0d
+		}
+		{
+			description: [
+				"&lFrozen Peaks Predator&r"
+				"Track down a sleeping &eFrostmaw&r in snowy biomes and defeat it to claim its Ice Crystal."
+			]
+			icon: "mowziesmobs:ice_crystal"
+			id: "3000000000000040"
+			rewards: [
+				{
+					id: "500000000000005F"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			tasks: [
+				{
+					entity: "mowziesmobs:frostmaw"
+					id: "400000000000007D"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Frostmaw"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			description: [
+				"&lUmvuthana Grove&r"
+				"Seek out &eUmvuthi&r in a Savanna Umvuthana Grove and survive its solar strikes."
+			]
+			icon: "mowziesmobs:sol_visage"
+			id: "3000000000000041"
+			rewards: [
+				{
+					id: "5000000000000060"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+			]
+			tasks: [
+				{
+					entity: "mowziesmobs:umvuthi"
+					id: "400000000000007E"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Umvuthi, the Sunbird"
+			x: 2.0d
+			y: 2.0d
+		}
+	]
+	subtitle: [
+		"Reconnoiter abandoned settlements and face Mowzie's creatures."
+	]
+	title: "Ruins and Wilds"
+}

@@ -196,6 +196,27 @@ class ValidatePackTests(unittest.TestCase):
             self.assertFalse(ok)
             self.assertTrue(any("backslash" in e for e in errors))
 
+    def test_intentional_ftb_quests_and_legacy_bq_mistakes_fail(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            _build_valid_fixture(repo)
+            (repo / "config" / "betterquesting").mkdir(parents=True)
+            qdir = repo / "config" / "ftbquests" / "quests" / "chapters"
+            qdir.mkdir(parents=True)
+            (repo / "config" / "ftbquests" / "quests" / "data.snbt").write_text("{\n\tversion: 13\n}\n", encoding="utf-8")
+            (repo / "config" / "ftbquests" / "quests" / "chapter_groups.snbt").write_text(
+                '{\n\tchapter_groups: [{ id: "1000000000000001", title: "Main" }]\n}\n', encoding="utf-8"
+            )
+            (qdir / "start.snbt").write_text(
+                '{\n\tfilename: "start"\n\tgroup: "1000000000000001"\n\tid: "2000000000000001"\n\tquests: [\n\t\t{\n\t\t\tdependencies: ["9999999999999999"]\n\t\t\tid: "3000000000000001"\n\t\t}\n\t]\n}\n',
+                encoding="utf-8",
+            )
+            ok, errors, _ = validate_pack.run_validation(repo)
+            self.assertFalse(ok)
+            joined = "\n".join(errors)
+            self.assertIn("legacy BetterQuesting", joined)
+            self.assertIn("9999999999999999", joined)
+
 
 class SmokeHarnessTests(unittest.TestCase):
     def test_staging_deploy_verify_passes_and_records_manifest(self) -> None:
