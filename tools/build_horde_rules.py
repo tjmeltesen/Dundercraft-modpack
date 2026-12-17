@@ -32,6 +32,8 @@ def main():
         patched, vanilla, forge / "forge-1.20.1-47.4.28-universal.jar",
         libraries / "net/minecraftforge/javafmllanguage/1.20.1-47.4.28/javafmllanguage-1.20.1-47.4.28.jar",
         mods / "UndeadNights-2.3.0-Forge-mc1.20.1.jar",
+        mods / "simpleenemymod-1.20.1-0.1.7-beta.jar",
+        mods / "tacz-forge-1.20.1-1.2.0-hotfix2.jar",
         mods / "ftb-chunks-forge-2001.3.9.jar", mods / "ftb-library-forge-2001.2.13.jar",
     ]
     for dependency in dependencies:

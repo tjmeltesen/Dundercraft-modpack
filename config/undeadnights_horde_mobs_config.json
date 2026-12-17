@@ -108,6 +108,66 @@
           "countMax": "1"
         }
       ]
+    },
+    {
+      "hordeName": "RU Recon Raid",
+      "horde4": [
+        {
+          "mobId": "simpleenemymod:ruunit",
+          "countMin": "4",
+          "countMax": "5"
+        }
+      ]
+    },
+    {
+      "hordeName": "US Recon Raid",
+      "horde5": [
+        {
+          "mobId": "simpleenemymod:usunit",
+          "countMin": "4",
+          "countMax": "5"
+        }
+      ]
+    },
+    {
+      "hordeName": "RU Assault Company",
+      "horde6": [
+        {
+          "mobId": "simpleenemymod:ruunit",
+          "countMin": "8",
+          "countMax": "10"
+        }
+      ]
+    },
+    {
+      "hordeName": "US Strike Force",
+      "horde7": [
+        {
+          "mobId": "simpleenemymod:usunit",
+          "countMin": "8",
+          "countMax": "10"
+        }
+      ]
+    },
+    {
+      "hordeName": "RU Mechanized Army",
+      "horde8": [
+        {
+          "mobId": "simpleenemymod:ruunit",
+          "countMin": "14",
+          "countMax": "17"
+        }
+      ]
+    },
+    {
+      "hordeName": "US Expeditionary Army",
+      "horde9": [
+        {
+          "mobId": "simpleenemymod:usunit",
+          "countMin": "14",
+          "countMax": "17"
+        }
+      ]
     }
   ],
   "internalConfigVersion": 1

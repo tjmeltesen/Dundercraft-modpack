@@ -7,7 +7,9 @@
     "BreakBlockGoalMixin",
     "DemolitionZombieMixin",
     "HordeSpawnerMixin",
-    "SpawnLocationFinderMixin"
+    "MoveToAttackRangeGoalMixin",
+    "SpawnLocationFinderMixin",
+    "SpawnProcessMixin"
   ],
   "injectors": {"defaultRequire": 1}
 }

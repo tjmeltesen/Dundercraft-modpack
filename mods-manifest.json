@@ -97,9 +97,9 @@
     {
       "slug": "dundercraft-sem-rules",
       "file": "dundercraft-sem-rules-1.0.0.jar",
-      "sha512": "05e435fea1b024147e146a43a3b8f882df9d1b30678c4eb8b40fe7ce4a7d71cea225034154174c1bc3002d7bac3c01821988b9eb8211aa932c3c33ec6a964c8c",
-      "sha1": "e45bf78db83f12438b3424da4a6c47f1850a7539",
-      "size": 6359,
+      "sha512": "69ab0d468e8347d57047d580f2f0228576d3bfaed446dff553d0badc290a01fe3ed6f018c390c35830e8d879012dd3f4b62a445682e5c4d486d3e9243731d4b5",
+      "sha1": "d4b5f6fe002d85d548ecdb3982f4a58f6ceb66eb",
+      "size": 6144,
       "side": "server-only",
       "source": "local",
       "note": "Built from tools/sem-rules with tools/build_sem_rules.py"
@@ -117,9 +117,9 @@
     {
       "slug": "dundercraft-horde-rules",
       "file": "dundercraft-horde-rules-1.0.0.jar",
-      "sha512": "7973a4cb9691089ada2f38a70c027ae7eae0108621c9dcf20e664831a569fb8d4ad30fb958d813bb4a68379a6afeb86f64d781edea6cf393f5404e1dd1213289",
-      "sha1": "0da5afda1d9cf90b186997319e3f972d22febdd6",
-      "size": 44604,
+      "sha512": "79b22bbd1ef897e7b43a832043e752b6f39bf634247bd9c3966b507e86a16e15db23aed7b8bd3d972ca37cbe2d5d8fa284cc430f8604bc1fd4c677406da2e3ac",
+      "sha1": "39a7eb5bc776573d873fe4407c19d5f594d0d0f4",
+      "size": 68677,
       "side": "server-only",
       "source": "local",
       "note": "Built from tools/horde-rules with tools/build_horde_rules.py"

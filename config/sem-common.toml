@@ -42,26 +42,26 @@
 	maxShootDistance = 40.0
 	#Base bullet spread (lower = more accurate)
 	#Range: 0.0 ~ 10.0
-	baseSpread = 1.55
+	baseSpread = 6.5
 	#Spread increase per block of distance to target (accuracy penalty at range)
 	#Range: 0.0 ~ 1.0
-	spreadIncrease = 0.012
+	spreadIncrease = 0.18
 	#Maximum bullet spread limit
 	#Prevents accuracy penalties from increasing indefinitely at long range
 	#Range: 0.0 ~ 10.0
-	maxSpread = 1.7
+	maxSpread = 10.0
 	#Minimum shots per burst
 	#Range: 1 ~ 20
-	minBurst = 3
+	minBurst = 2
 	#Maximum shots per burst
 	#Range: 1 ~ 30
-	maxBurst = 5
+	maxBurst = 4
 	#Minimum cooldown between bursts (ticks)
 	#Range: 0 ~ 200
-	minBurstCooldown = 10
+	minBurstCooldown = 20
 	#Maximum cooldown between bursts (ticks)
 	#Range: 0 ~ 400
-	maxBurstCooldown = 15
+	maxBurstCooldown = 35
 
 [tactical_ai_phase_1]
 	#Allow NPCs to break navigation clutter such as grass, leaves and glass while following a path.
@@ -215,60 +215,60 @@
 	#--------------------------------------------------
 	#Global cooldown ticks between events. 20 ticks = 1 second. 4800 = 4 minutes
 	#Range: 100 ~ 72000
-	eventGlobalCooldownTicks = 4800
+	eventGlobalCooldownTicks = 24000
 	#Ticks between event evaluation attempts per player. 20 ticks = 1 second. Default: 1200 = 1 minute
 	#Range: 100 ~ 72000
-	eventTickWindow = 1200
+	eventTickWindow = 3600
 	#Base spawn chance for Patrol Event (per minute)
 	#Range: 0.01 ~ 1.0
-	patrolBaseChance = 0.1
+	patrolBaseChance = 0.01
 	#--------------------------------------------------
 	#Chance accumulation rate on failure for Patrol Event
 	#Range: 0.01 ~ 0.5
-	patrolFailureMultiplier = 0.15
+	patrolFailureMultiplier = 0.01
 	#--------------------------------------------------
 	#Minimum squad size for Patrol Event
 	#Range: 1 ~ 10
-	patrolMinSize = 3
+	patrolMinSize = 1
 	#Maximum squad size for Patrol Event
 	#Range: 1 ~ 20
-	patrolMaxSize = 4
+	patrolMaxSize = 2
 	#Base spawn chance for Combat Event (per minute)
 	#Range: 0.01 ~ 1.0
-	combatBaseChance = 0.08
+	combatBaseChance = 0.02
 	#--------------------------------------------------
 	#Chance accumulation rate on failure for Combat Event
 	#Range: 0.01 ~ 0.5
-	combatFailureMultiplier = 0.12
+	combatFailureMultiplier = 0.02
 	#--------------------------------------------------
 	#Minimum squad size for Combat Event (per faction)
 	#Range: 1 ~ 10
-	combatMinSize = 3
+	combatMinSize = 2
 	#Maximum squad size for Combat Event (per faction)
 	#Range: 1 ~ 20
-	combatMaxSize = 5
+	combatMaxSize = 3
 	#Base spawn chance for Cave Extraction Event (per minute)
 	#Range: 0.01 ~ 1.0
-	caveBaseChance = 0.02
+	caveBaseChance = 0.01
 	#--------------------------------------------------
 	#Chance accumulation rate on failure for Cave Extraction Event
 	#Range: 0.01 ~ 0.5
-	caveFailureMultiplier = 0.2
+	caveFailureMultiplier = 0.02
 	#--------------------------------------------------
 	#Minimum squad size for Cave Extraction Event
 	#Range: 1 ~ 10
-	caveMinSize = 2
+	caveMinSize = 1
 	#--------------------------------------------------
 	#Maximum squad size for Cave Extraction Event
 	#Range: 1 ~ 20
-	caveMaxSize = 4
+	caveMaxSize = 2
 
 [Drops]
 	#Enables or disables modified weapon drops for Units.
 	enableCustomDrops = true
 	#Probability that a Unit will drop its TACZ weapon upon death (0.0 to 1.0)
 	#Range: 0.0 ~ 1.0
-	gunDropChance = 1.0
+	gunDropChance = 0.08
 	#Probability that a Unit will drop extra ammo upon death (0.0 to 1.0).
 	#Range: 0.0 ~ 1.0
 	ammoDropChance = 0.5
