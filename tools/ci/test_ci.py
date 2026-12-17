@@ -198,6 +198,55 @@ class ValidatePackTests(unittest.TestCase):
 
 
 class SmokeHarnessTests(unittest.TestCase):
+    def test_staging_deploy_verify_passes_and_records_manifest(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repo = root / "repo"
+            server_dir = root / "work" / "server"
+            log_dir = root / "logs"
+            _build_valid_fixture(repo)
+            shutil.copy2(REPO_ROOT / "server" / "deploy_sync.py", repo / "server" / "deploy_sync.py")
+            shutil.copy2(REPO_ROOT / "server" / "deploy-oracle.sh", repo / "server" / "deploy-oracle.sh")
+
+            res = smoke_server.verify_staging_deploy(
+                repo=repo,
+                server_dir=server_dir,
+                log_dir=log_dir,
+                deploy_sha="a" * 40,
+                skip_downloads=True,
+            )
+            self.assertTrue(res["ok"], res)
+            self.assertEqual(res["deployed_mods"], 1)
+            self.assertEqual((server_dir / ".dundercraft-deployed-sha").read_text(encoding="utf-8").strip(), "a" * 40)
+            self.assertIn("enableVillageGarrison = true", (server_dir / "config" / "sem-common.toml").read_text(encoding="utf-8"))
+            self.assertTrue((log_dir / "deploy-verify.log").is_file())
+            self.assertTrue((log_dir / "deployed-manifest.json").is_file())
+
+    def test_staging_deploy_verify_fails_on_hash_mismatch_and_keeps_logs(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repo = root / "repo"
+            server_dir = root / "work" / "server"
+            log_dir = root / "logs"
+            _build_valid_fixture(repo)
+            shutil.copy2(REPO_ROOT / "server" / "deploy_sync.py", repo / "server" / "deploy_sync.py")
+            shutil.copy2(REPO_ROOT / "server" / "deploy-oracle.sh", repo / "server" / "deploy-oracle.sh")
+
+            manifest = json.loads((repo / "mods-manifest.json").read_text(encoding="utf-8"))
+            manifest["mods"][0]["sha512"] = "0" * 128
+            (repo / "mods-manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+            res = smoke_server.verify_staging_deploy(
+                repo=repo,
+                server_dir=server_dir,
+                log_dir=log_dir,
+                deploy_sha="b" * 40,
+                skip_downloads=True,
+            )
+            self.assertFalse(res["ok"])
+            self.assertTrue(res["error"])
+            self.assertIn("FAILED", (log_dir / "deploy-verify.log").read_text(encoding="utf-8"))
+
     def test_smoke_harness_boot_status_clean_stop(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
