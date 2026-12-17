@@ -77,9 +77,9 @@ Because `contributor-ci.yml` declares `permissions: contents: read` and accepts 
 ## Rollback and Handoff
 
 - **Rollback:** Revert the PR merge commit on `main` (or temporarily remove `Contributor CI Gate` from the `main` ruleset if an upstream CurseForge outage blocks runner downloads while `Pack Validation` remains green).
-- **Handoff:** Leave `CONTRIBUTING.md` links to item 18, production deploy wiring and `main` predeploy `workflow_call` integration to item 17, and GitHub Ruleset activation + PR merge to the repository owner.
+- **Handoff and Item 18 Launcher Reuse:** CI remains independently runnable against files already on `main` (`server/install-oracle.sh` and `server/sync-mods.sh`). Once item 18 merges `server/local.py` and `server/sync_pack.py` (`.local-server` directory with `setup`, `start`, `status`, `stop`, `sync`, `cmd`, `backup`, `reset`), `tools/ci/smoke_server.py` (`_install_server` and the boot/status/stop driver) can optionally delegate setup/lifecycle to `python3 server/local.py` while keeping `--cache-dir` and `--log-dir` artifact retention. Leave `CONTRIBUTING.md` links to item 18, `.github/workflows/deploy-oracle.yml` `workflow_call` wiring to item 17 / owner, and GitHub Ruleset activation + PR merge to the repository owner.
 
 ## Verification Evidence
 
-- Local `validate_pack.py` and `test_ci.py` (including intentional validation and smoke-failure tests): recorded on PR branch before opening PR.
-- Live GitHub Actions `pull_request` run (`Pack Validation`, `Forge Server Smoke`, `Contributor CI Gate`): updated in PR description once CI completes.
+- Local `validate_pack.py` and `test_ci.py` (6/6 tests including intentional validation and smoke-failure tests): pass on PR branch.
+- Live GitHub Actions PR #8 run (`49971635408`): `Pack Validation` (7s), `Forge Server Smoke` (3m3s cold cache, Forge boot `59.03s`, `list_ok=true`, `exit_code=0`, uploaded `forge-smoke-logs-49971635408-1`), and `Contributor CI Gate` (3s) all passed. Subsequent commit verifies full SLP `players` readiness check on cache-warmed runner.
