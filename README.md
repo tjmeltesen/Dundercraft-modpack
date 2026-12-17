@@ -32,7 +32,7 @@ You have time for one more supply run before dark. Do you search the next buildi
 
 The [v1.0.13 download][download] contains the released experience above. These additions are in testing.
 
-- **A quest book with equipment milestones.** Better Questing gives early survival and scavenging a set of goals (press **Grave Accent** `` ` `` or check **Options → Controls → Key Binds** for BetterQuesting; there is no physical quest book item), laying out milestones toward firearms and perimeter defenses, industrial equipment, and eventually AE2 storage. Sophisticated Backpacks give supply runs more carrying room.
+- **A quest book with equipment milestones.** FTB Quests guides early survival and physical weapon crafting (click the **Quests** icon in your inventory, check **Options → Controls → Key Binds → FTB Quests → Open Quests**, or craft a **Quest Book**), with direct JEI recipe lookup and milestones toward firearms, industry, and AE2 storage. Sophisticated Backpacks give supply runs more carrying room.
 - **Different threats as hordes progress.** Playtest wave lists add crawlers and runners early, spitters in later waves, and brutes as the sequence advances. The mix draws from Mutants and Zombies and Infectious.
 - **Build and defend a town.** [MCA Reborn][mca] gives villagers richer interactions and relationships, and fresh worlds start inside a walled Lost City village compound (`the_lost_city:villages_city`) with neighbors already nearby. Build homes and farms around your shelter, get to know your neighbors, and give your group a town to defend.
 - **Atmospheric audio and acoustics.** Sound Physics Remastered adds block-based sound attenuation and reverb, while Biome Music and Eerie Music swap in darker ambient and biome-aware tracks.
@@ -43,8 +43,8 @@ The [v1.0.13 download][download] contains the released experience above. These a
 | Mod | What it does | Runs on |
 | --- | --- | --- |
 | Advanced Wall Climber API | Dependency for Mutants and Zombies. | Client + server |
-| Better Questing | Pack quest book and progression milestones. | Client + server |
-| Better Questing Standard Expansion | Quest task and reward types. | Client + server |
+| FTB Quests | Pack quest book and progression milestones. | Client + server |
+| FTB XMod Compat | JEI recipe lookup and integration for FTB Quests. | Client + server |
 | Biome Music | Plays biome- and situation-aware background music (caves, night, water, dimensions). | Client only |
 | Cupboard | Utility library required by Biome Music. | Client only |
 | Dundercraft SEM Rules | Village guards and PMC weapon-drop changes. | Server only |
@@ -275,8 +275,6 @@ All 129 entries from the [v1.0.13 manifest][release-manifest], including depende
 | --- | --- | --- |
 | Architectury API | Lets mods share code across different mod loaders. | Client + server |
 | Balm | Provides shared cross-loader tools for mods such as Waystones. | Client + server |
-| Better Questing | Tiered quest book and progression tracker. | Client + server |
-| Better Questing - Standard Expansion | Standard tasks and rewards for Better Questing. | Client + server |
 | Cloth Config API | Provides configuration screens for other mods. | Client + server |
 | Controlling | Adds search and conflict detection to the key bindings menu. | Client only |
 | Entity Model Features | Lets resource packs change entity models and animations. | Client only |

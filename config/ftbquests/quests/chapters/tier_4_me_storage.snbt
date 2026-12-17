@@ -1,0 +1,303 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "tier_4_me_storage"
+	group: "1000000000000001"
+	icon: "ae2:drive"
+	id: "2000000000000005"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3000000000000027"]
+			description: [
+				"&lAE2 Foundations&r"
+				"Loot an AE2 meteorite for processor presses and Certus Quartz, then craft a &eCharger&r and &eInscriber&r. Drop Charged Certus Quartz, Nether Quartz, and Redstone into water to grow &eFluix Crystals&r."
+			]
+			icon: "ae2:inscriber"
+			id: "3000000000000028"
+			rewards: [
+				{
+					id: "5000000000000046"
+					type: "xp"
+					xp: 400
+				}
+			]
+			tasks: [
+				{
+					id: "400000000000004E"
+					item: "ae2:inscriber"
+					type: "item"
+				}
+				{
+					id: "400000000000004F"
+					item: "ae2:charger"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "4000000000000050"
+					item: "ae2:certus_quartz_crystal"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "4000000000000051"
+					item: "ae2:fluix_crystal"
+					type: "item"
+				}
+			]
+			title: "Meteor Quartz and Processors"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3000000000000028"]
+			description: [
+				"&lCore Storage Hardware&r"
+				"Craft an &eME Controller&r, &eME Drive&r, &eME Crafting Terminal&r, and a &e4k Item Storage Cell&r."
+			]
+			icon: "ae2:drive"
+			id: "3000000000000029"
+			rewards: [
+				{
+					id: "5000000000000047"
+					type: "xp"
+					xp: 500
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000052"
+					item: "ae2:controller"
+					type: "item"
+				}
+				{
+					id: "4000000000000053"
+					item: "ae2:drive"
+					type: "item"
+				}
+				{
+					id: "4000000000000054"
+					item: "ae2:crafting_terminal"
+					type: "item"
+				}
+				{
+					id: "4000000000000055"
+					item: "ae2:item_storage_cell_4k"
+					type: "item"
+				}
+			]
+			title: "Build the ME Network"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3000000000000029"]
+			description: [
+				"&lBring FE into AE2&r"
+				"Craft an &eEnergy Acceptor&r and &e4 Fluix ME Glass Cables&r. Feed FE from your workshop into the Acceptor and link it to your ME Drive and Terminal."
+			]
+			icon: "ae2:energy_acceptor"
+			id: "300000000000002A"
+			rewards: [
+				{
+					id: "5000000000000048"
+					type: "xp"
+					xp: 250
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000056"
+					item: "ae2:energy_acceptor"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "4000000000000057"
+					item: "ae2:fluix_glass_cable"
+					type: "item"
+				}
+			]
+			title: "Power Your ME Network"
+			x: 2.5d
+			y: 4.0d
+		}
+		{
+			dependencies: ["300000000000002A"]
+			description: [
+				"&lAutomate Loot Drop-Offs&r"
+				"Craft an &eME Import Bus&r, place it facing a drop-off chest, and wire it into your ME Network so scavenged items flow automatically into storage."
+			]
+			icon: "ae2:import_bus"
+			id: "300000000000002B"
+			rewards: [
+				{
+					id: "5000000000000049"
+					type: "xp"
+					xp: 250
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000058"
+					item: "ae2:import_bus"
+					type: "item"
+				}
+			]
+			title: "Import from a Chest"
+			x: 2.5d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3000000000000029"]
+			description: [
+				"&lChannels & Long Spans&r"
+				"Craft &e8 ME Conduits&r and &e2 ME Wire Connectors&r to route AE2 channels neatly alongside power and item lines."
+			]
+			icon: "enderio:me_conduit"
+			id: "300000000000002C"
+			rewards: [
+				{
+					id: "500000000000004A"
+					type: "xp"
+					xp: 500
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "4000000000000059"
+					item: "enderio:me_conduit"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "400000000000005A"
+					item: "more_immersive_wires:ae_connector"
+					type: "item"
+				}
+			]
+			title: "Route ME Connections"
+			x: -2.5d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3000000000000029"]
+			description: [
+				"&lPattern Processing&r"
+				"Craft &e2 Molecular Assemblers&r, &e2 Pattern Providers&r, &e2 Crafting Units&r, and &e16 Blank Patterns&r."
+			]
+			icon: "ae2:molecular_assembler"
+			id: "300000000000002D"
+			rewards: [
+				{
+					id: "500000000000004B"
+					type: "xp"
+					xp: 600
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "400000000000005B"
+					item: "ae2:molecular_assembler"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "400000000000005C"
+					item: "ae2:pattern_provider"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "400000000000005D"
+					item: "ae2:crafting_unit"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "400000000000005E"
+					item: "ae2:blank_pattern"
+					type: "item"
+				}
+			]
+			title: "Build Autocrafting Parts"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["300000000000002D"]
+			description: [
+				"&lAssemble a Crafting CPU&r"
+				"Craft &e1k Crafting Storage&r and connect it to your network. Encode a simple pattern in a Pattern Encoding Terminal, place it in a Pattern Provider beside a Molecular Assembler, and order a craft."
+			]
+			icon: "ae2:1k_crafting_storage"
+			id: "300000000000002E"
+			rewards: [
+				{
+					id: "500000000000004C"
+					type: "xp"
+					xp: 300
+				}
+			]
+			tasks: [
+				{
+					id: "400000000000005F"
+					item: "ae2:1k_crafting_storage"
+					type: "item"
+				}
+			]
+			title: "Run a Crafting Job"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"300000000000002C"
+				"300000000000002D"
+			]
+			description: [
+				"&lEndgame Base Mastery&r"
+				"Craft a &eWireless Crafting Terminal&r (link via a Wireless Access Point) and an &eM134 Guardian Rotary Turret&r at the Gun Smith Table."
+			]
+			icon: "turrettacz:m134_guardian_rotary_turret"
+			id: "300000000000002F"
+			rewards: [
+				{
+					id: "500000000000004D"
+					item: "ae2:item_storage_cell_16k"
+					type: "item"
+				}
+				{
+					id: "500000000000004E"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4000000000000060"
+					item: "ae2:wireless_crafting_terminal"
+					type: "item"
+				}
+				{
+					id: "4000000000000061"
+					item: "turrettacz:m134_guardian_rotary_turret"
+					type: "item"
+				}
+			]
+			title: "Wireless Storage & Base Defense"
+			x: -2.5d
+			y: 6.0d
+		}
+	]
+	subtitle: [
+		"Build a powered AE2 network and automate crafting."
+	]
+	title: "Tier 4: ME Storage"
+}

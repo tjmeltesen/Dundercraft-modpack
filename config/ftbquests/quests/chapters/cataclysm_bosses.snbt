@@ -1,0 +1,251 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "cataclysm_bosses"
+	group: "1000000000000003"
+	icon: "cataclysm:monstrous_eye"
+	id: "2000000000000009"
+	order_index: 8
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"&lSoul Black Smith (Nether)&r"
+				"Craft an &eEye of Monstrous&r to track the Soul Black Smith in the Nether, then defeat the &eNetherite Monstrosity&r."
+			]
+			icon: "cataclysm:monstrous_eye"
+			id: "3000000000000042"
+			rewards: [
+				{
+					count: 4
+					id: "5000000000000061"
+					item: "minecraft:netherite_ingot"
+					type: "item"
+				}
+				{
+					id: "5000000000000062"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			tasks: [
+				{
+					id: "400000000000007F"
+					item: "cataclysm:monstrous_eye"
+					type: "item"
+				}
+				{
+					entity: "cataclysm:netherite_monstrosity"
+					id: "4000000000000080"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Netherite Monstrosity"
+			x: -3.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&lBurning Arena (Nether)&r"
+				"Craft an &eEye of Flame&r to find the Burning Arena and defeat &eIgnis&r."
+			]
+			icon: "cataclysm:flame_eye"
+			id: "3000000000000043"
+			rewards: [
+				{
+					count: 2
+					id: "5000000000000063"
+					item: "cataclysm:ignitium_ingot"
+					type: "item"
+				}
+				{
+					id: "5000000000000064"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000081"
+					item: "cataclysm:flame_eye"
+					type: "item"
+				}
+				{
+					entity: "cataclysm:ignis"
+					id: "4000000000000082"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Ignis, Lord of the Arena"
+			x: -1.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&lAncient Factory (Overworld)&r"
+				"Follow an &eEye of Mech&r to the Ancient Factory and destroy &eThe Harbinger&r."
+			]
+			icon: "cataclysm:mech_eye"
+			id: "3000000000000044"
+			rewards: [
+				{
+					id: "5000000000000065"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000083"
+					item: "cataclysm:mech_eye"
+					type: "item"
+				}
+				{
+					entity: "cataclysm:the_harbinger"
+					id: "4000000000000084"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Harbinger"
+			x: 1.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&lRuined Citadel (The End)&r"
+				"Use an &eEye of Void&r to locate the Ruined Citadel in the End and defeat the &eEnder Guardian&r."
+			]
+			icon: "cataclysm:void_eye"
+			id: "3000000000000045"
+			rewards: [
+				{
+					id: "5000000000000066"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000085"
+					item: "cataclysm:void_eye"
+					type: "item"
+				}
+				{
+					entity: "cataclysm:ender_guardian"
+					id: "4000000000000086"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Ender Guardian"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&lSunken City (Ocean)&r"
+				"Dive into the Sunken City using an &eEye of Abyss&r and defeat &eThe Leviathan&r."
+			]
+			icon: "cataclysm:abyss_eye"
+			id: "3000000000000046"
+			rewards: [
+				{
+					id: "5000000000000067"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000087"
+					item: "cataclysm:abyss_eye"
+					type: "item"
+				}
+				{
+					entity: "cataclysm:the_leviathan"
+					id: "4000000000000088"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Leviathan"
+			x: -2.0d
+			y: 2.0d
+		}
+		{
+			description: [
+				"&lCursed Pyramid (Desert)&r"
+				"Use an &eEye of Desert&r to enter the Cursed Pyramid and fell the &eAncient Remnant&r."
+			]
+			icon: "cataclysm:desert_eye"
+			id: "3000000000000047"
+			rewards: [
+				{
+					id: "5000000000000068"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000089"
+					item: "cataclysm:desert_eye"
+					type: "item"
+				}
+				{
+					entity: "cataclysm:ancient_remnant"
+					id: "400000000000008A"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Ancient Remnant"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			description: [
+				"&lFrosted Prison (Cold Biome)&r"
+				"Follow an &eEye of Curse&r into the Frosted Prison and defeat &eMaledictus&r."
+			]
+			icon: "cataclysm:cursed_eye"
+			id: "3000000000000048"
+			rewards: [
+				{
+					count: 2
+					id: "5000000000000069"
+					item: "cataclysm:cursium_ingot"
+					type: "item"
+				}
+				{
+					id: "500000000000006A"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			tasks: [
+				{
+					id: "400000000000008B"
+					item: "cataclysm:cursed_eye"
+					type: "item"
+				}
+				{
+					entity: "cataclysm:maledictus"
+					id: "400000000000008C"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Maledictus"
+			x: 2.0d
+			y: 2.0d
+		}
+	]
+	subtitle: [
+		"Craft Cataclysm Eyes to locate dungeons and fell each guardian."
+	]
+	title: "Cataclysm Bosses"
+}

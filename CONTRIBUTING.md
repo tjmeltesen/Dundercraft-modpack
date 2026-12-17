@@ -9,7 +9,7 @@ Guide for human contributors and coding agents working on the Dundercraft modpac
 | Minecraft | `1.20.1` | `mods-manifest.json` (`minecraft`) |
 | Mod Loader | Forge `47.4.28` | `mods-manifest.json` (`forge_version`) |
 | Java Runtime | Java `17` (JDK 17 needed only when compiling tools/mods) | Auto-installed JRE via `server/local.py` and `client/install-prism.ps1` |
-| Current `.mrpack` `versionId` | `1.0.18` (latest README release tag: `v1.0.13`) | `client/build-mrpack.ps1` |
+| Current `.mrpack` `versionId` | `1.0.19` (latest README release tag: `v1.0.13`) | `client/build-mrpack.ps1` |
 | Client Launcher | Prism Launcher | `client/install-prism.ps1` |
 
 Common prerequisites (no owner-only paths, production credentials, or Oracle access required):
@@ -149,7 +149,7 @@ Replace `python` with `python3` on Linux. Override the server directory with `--
 - `resourcepacks/`: Source packs and the merged `Dundercraft-Required-Resources.zip`.
 - `server/`: Cross-platform local launcher (`local.py`), shared sync engine (`sync_pack.py`), bash sync wrapper (`sync-mods.sh`), Oracle host installer (`install-oracle.sh`), `server.properties`, `user_jvm_args.txt`, and `assetsync/`.
 - `client/`: Windows Prism installer (`install-prism.ps1`), `.mrpack` builder (`build-mrpack.ps1`), and resource pack merger (`build-required-resourcepack.ps1`).
-- `tools/`: Sources and build scripts for custom server-rule mods (`build_boss_rules.py`, `build_horde_rules.py`, `build_sem_rules.py`) and the Better Questing generator (`tools/gen/GenQuests.java`, `tools/gen/quests.json`, see [tools/gen/README.md](tools/gen/README.md)).
+- `tools/`: Sources and build scripts for custom server-rule mods (`build_boss_rules.py`, `build_horde_rules.py`, `build_sem_rules.py`) and CI pack validation/smoke scripts (`tools/ci/`).
 
 ## Changing and Verifying Mods, Configs, and Pack Assets
 
@@ -166,8 +166,8 @@ Replace `python` with `python3` on Linux. Override the server directory with `--
 2. **Configs and datapacks**:
    - Edit files in `config/`, `defaultconfigs/`, or `datapacks/`.
    - Stop the server if running, run `python server/local.py sync`, and boot the server to verify clean loading (`reset` first if testing fresh world generation or datapack defaults).
-3. **Better Questing questbook**:
-   - Edit `tools/gen/quests.json` and regenerate `config/betterquesting/data` using the JDK 17 instructions in [tools/gen/README.md](tools/gen/README.md). Commit both spec and generated files together, keep IDs stable, and keep `editmode` lowercase.
+3. **FTB Quests questbook**:
+   - Edit the SNBT quest files under `config/ftbquests/quests/` (`data.snbt`, `chapter_groups.snbt`, and `chapters/*.snbt`). Keep 16-hex object IDs unique, keep all `dependencies` pointing to valid quest IDs, and run `python tools/ci/validate_pack.py` to verify SNBT structure and IDs.
 4. **Required resource pack**:
    - Run `client/build-required-resourcepack.ps1` on Windows (writes forward-slash zip entries required by Minecraft), then update `Dundercraft-Required-Resources.zip` hashes/sizes in `mods-manifest.json` and stage in `server/assetsync/upload/`.
 5. **Client `.mrpack` packaging**:

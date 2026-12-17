@@ -15,6 +15,7 @@ import urllib.request
 from pathlib import Path
 
 LEGACY_REMOVALS = (
+    "config/betterquesting",
     "config/decursio_stages",
     "config/firstaid-common.toml",
     "defaultconfigs/firstaid-server.toml",

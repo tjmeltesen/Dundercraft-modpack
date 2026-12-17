@@ -35,7 +35,7 @@ def make_jar(path: Path, content: bytes) -> str:
 
 def build_fixture_repo(root: Path, mod_bytes: bytes = b"mod-v1") -> None:
     (root / "mods-local").mkdir(parents=True, exist_ok=True)
-    (root / "config" / "betterquesting").mkdir(parents=True, exist_ok=True)
+    (root / "config" / "ftbquests" / "quests").mkdir(parents=True, exist_ok=True)
     (root / "defaultconfigs").mkdir(parents=True, exist_ok=True)
     (root / "datapacks" / "pack1").mkdir(parents=True, exist_ok=True)
     (root / "resourcepacks").mkdir(parents=True, exist_ok=True)
@@ -52,7 +52,7 @@ def build_fixture_repo(root: Path, mod_bytes: bytes = b"mod-v1") -> None:
     (root / "config" / "sem-common.toml").write_text(
         "[general_settings]\n\tenableVillageGarrison = false\n", encoding="utf-8"
     )
-    (root / "config" / "betterquesting" / "settings.xbt").write_bytes(b"repo-xbt-v1")
+    (root / "config" / "ftbquests" / "quests" / "data.snbt").write_text("{ version: 13 }\n", encoding="utf-8")
     (root / "defaultconfigs" / "tacz-server.toml").write_text("dmg = 1.0\n", encoding="utf-8")
     (root / "datapacks" / "pack1" / "pack.mcmeta").write_text('{"pack":{"pack_format":15}}', encoding="utf-8")
     (root / "resourcepacks" / "Dundercraft-Required-Resources.zip").write_bytes(b"zip-v1")
@@ -60,7 +60,7 @@ def build_fixture_repo(root: Path, mod_bytes: bytes = b"mod-v1") -> None:
 
 def seed_live_server(repo: Path, server: Path, world: Path) -> None:
     (server / "mods").mkdir(parents=True, exist_ok=True)
-    (server / "config" / "betterquesting").mkdir(parents=True, exist_ok=True)
+    (server / "config" / "ftbquests" / "quests").mkdir(parents=True, exist_ok=True)
     (server / "defaultconfigs").mkdir(parents=True, exist_ok=True)
     (server / "datapacks-pending" / "pack1").mkdir(parents=True, exist_ok=True)
     (server / "server" / "assetsync" / "upload" / "packs").mkdir(parents=True, exist_ok=True)
@@ -71,8 +71,8 @@ def seed_live_server(repo: Path, server: Path, world: Path) -> None:
     (server / "config" / "sem-common.toml").write_text(
         "[general_settings]\n\tenableVillageGarrison = true\n", encoding="utf-8"
     )
-    # Simulate runtime mod re-serialization of .xbt without repo change.
-    (server / "config" / "betterquesting" / "settings.xbt").write_bytes(b"runtime-reformatted-xbt")
+    # Simulate runtime mod re-serialization of quest SNBT without repo change.
+    (server / "config" / "ftbquests" / "quests" / "data.snbt").write_text("{ version: 13, edited: true }\n", encoding="utf-8")
     shutil.copy2(repo / "defaultconfigs" / "tacz-server.toml", server / "defaultconfigs" / "tacz-server.toml")
     shutil.copy2(repo / "datapacks" / "pack1" / "pack.mcmeta", server / "datapacks-pending" / "pack1" / "pack.mcmeta")
     shutil.copy2(repo / "datapacks" / "pack1" / "pack.mcmeta", world / "datapacks" / "pack1" / "pack.mcmeta")
@@ -117,7 +117,7 @@ class DeploySyncTests(unittest.TestCase):
             plan = json.loads(res.stdout)
             self.assertFalse(plan["changed"])
             run_helper("record-noop", "--stage-dir", str(stage), "--server-dir", str(server), "--sha", "a" * 40)
-            self.assertEqual((server / "config" / "betterquesting" / "settings.xbt").read_bytes(), b"runtime-reformatted-xbt")
+            self.assertEqual((server / "config" / "ftbquests" / "quests" / "data.snbt").read_text(encoding="utf-8"), "{ version: 13, edited: true }\n")
             self.assertEqual((server / "server.properties").read_text(encoding="utf-8"), "motd=Oracle Live\nwhite-list=true\n")
             self.assertEqual((world / "region" / "r.0.0.mca").read_bytes(), b"world-chunk-data")
 
@@ -177,8 +177,8 @@ class DeploySyncTests(unittest.TestCase):
             self.assertIn("enableVillageGarrison = true", (server / "config" / "sem-common.toml").read_text(encoding="utf-8"))
             self.assertFalse((world / "datapacks" / "pack1" / "pack.mcmeta").exists())
             self.assertTrue((world / "datapacks" / "pack2" / "pack.mcmeta").is_file())
-            # Unchanged runtime-reformatted .xbt preserved; host-local & world untouched.
-            self.assertEqual((server / "config" / "betterquesting" / "settings.xbt").read_bytes(), b"runtime-reformatted-xbt")
+            # Unchanged runtime-reformatted SNBT preserved; host-local & world untouched.
+            self.assertEqual((server / "config" / "ftbquests" / "quests" / "data.snbt").read_text(encoding="utf-8"), "{ version: 13, edited: true }\n")
             self.assertEqual((server / "server.properties").read_text(encoding="utf-8"), "motd=Oracle Live\nwhite-list=true\n")
             self.assertEqual((server / "whitelist.json").read_text(encoding="utf-8"), '[{"name":"Billydog1234"}]')
             self.assertEqual((world / "region" / "r.0.0.mca").read_bytes(), b"world-chunk-data")

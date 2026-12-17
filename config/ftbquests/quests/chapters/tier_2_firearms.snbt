@@ -1,0 +1,280 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "tier_2_firearms"
+	group: "1000000000000001"
+	icon: "tacz:gun_smith_table"
+	id: "2000000000000003"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3000000000000014"]
+			description: [
+				"&lFirearms Workbench&r"
+				"Craft the TaCZ &eGun Smith Table&r using 3 Logs, 4 Iron Ingots, and 1 Iron Block. Click the item to inspect its recipe in JEI."
+			]
+			icon: "tacz:gun_smith_table"
+			id: "3000000000000015"
+			rewards: [
+				{
+					id: "5000000000000031"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000022"
+					item: "tacz:gun_smith_table"
+					type: "item"
+				}
+			]
+			title: "Craft the Gun Smith Table"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3000000000000015"]
+			description: [
+				"&lSidearm & Ammunition&r"
+				"At the Gun Smith Table, craft a &eGlock 17&r. Craft &e9mm&r rounds at the Ammo Assembly Table using Copper Ingots and Gunpowder."
+				""
+				"Carry the Glock 17 and at least 16 rounds of 9mm."
+			]
+			icon: { Count: 1b, id: "tacz:modern_kinetic_gun", tag: { GunId: "tacz:glock_17" } }
+			id: "3000000000000016"
+			rewards: [
+				{
+					id: "5000000000000032"
+					type: "xp"
+					xp: 200
+				}
+				{
+					count: 16
+					id: "5000000000000033"
+					item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:9mm" } }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000023"
+					item: { Count: 1b, id: "tacz:modern_kinetic_gun", tag: { GunId: "tacz:glock_17" } }
+					match_nbt: "true"
+					type: "item"
+					weak_nbt_match: true
+				}
+				{
+					count: 16L
+					id: "4000000000000024"
+					item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:9mm" } }
+					match_nbt: "true"
+					type: "item"
+					weak_nbt_match: true
+				}
+			]
+			title: "First TaCZ Loadout"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3000000000000016"]
+			description: [
+				"&lTest Reload & Fire Modes&r"
+				"Craft a &eHumanoid Target&r and place it in front of a solid backstop away from villagers and teammates. Check your &eReload&r and &eFire Select&r keybinds in Controls."
+			]
+			icon: "tacz:target"
+			id: "3000000000000017"
+			rewards: [
+				{
+					id: "5000000000000034"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000025"
+					item: "tacz:target"
+					type: "item"
+				}
+			]
+			title: "Build a Practice Range"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3000000000000015"]
+			description: [
+				"&lOrganize Your Armory&r"
+				"Craft &eAmmo Storage&r and a &eGun Display Case&r to keep magazines and spare firearms sorted beside your workbench."
+			]
+			icon: "tacz:ammo_storage"
+			id: "3000000000000018"
+			rewards: [
+				{
+					id: "5000000000000035"
+					type: "xp"
+					xp: 200
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000026"
+					item: "tacz:ammo_storage"
+					type: "item"
+				}
+				{
+					id: "4000000000000027"
+					item: "tacz:gun_display_case"
+					type: "item"
+				}
+			]
+			title: "Ammo Storage and Display"
+			x: -2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3000000000000015"]
+			description: [
+				"&lAutomated & NPC Defense&r"
+				"Craft a &eDual 5.56 Turret&r (requires 3 Blaze Rods) at the Gun Smith Table and a &eRecruit Table&r from Simple Enemy."
+				""
+				"Keep turrets and recruit stations clear of friendly MCA villagers and give turrets clear lines of fire."
+			]
+			icon: "turrettacz:turret_556_dual"
+			id: "3000000000000019"
+			rewards: [
+				{
+					id: "5000000000000036"
+					type: "xp"
+					xp: 250
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000028"
+					item: "turrettacz:turret_556_dual"
+					type: "item"
+				}
+				{
+					id: "4000000000000029"
+					item: "simpleenemymod:recruit_table"
+					type: "item"
+				}
+			]
+			title: "Turret and Recruit Table"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3000000000000015"]
+			description: [
+				"&lUrban Salvage&r"
+				"Enter a &eLost City&r structure in the Overworld. Mark an exit route on JourneyMap and watch for armed Simple Enemy patrols."
+			]
+			icon: "the_lost_city:secret_paper"
+			id: "300000000000001A"
+			rewards: [
+				{
+					id: "5000000000000037"
+					type: "xp"
+					xp: 250
+				}
+			]
+			tasks: [
+				{
+					id: "400000000000002A"
+					structure: "the_lost_city:city"
+					type: "structure"
+				}
+			]
+			title: "Scout a Lost City"
+			x: -2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3000000000000015"]
+			description: [
+				"&lPower Turrets & Industry&r"
+				"Venture into a Nether Fortress and collect &e6 Blaze Rods&r for turret crafting and upcoming industrial machines."
+			]
+			icon: "minecraft:blaze_rod"
+			id: "300000000000001B"
+			rewards: [
+				{
+					id: "5000000000000038"
+					type: "xp"
+					xp: 250
+				}
+			]
+			tasks: [
+				{
+					count: 6L
+					id: "400000000000002B"
+					item: "minecraft:blaze_rod"
+					type: "item"
+				}
+			]
+			title: "Nether Blaze Rods"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"3000000000000018"
+				"3000000000000019"
+				"300000000000001A"
+				"300000000000001B"
+			]
+			description: [
+				"&lTier 2 Milestone -> Tier 3: Industry&r"
+				"Carry &e8 Iron Blocks&r, &e8 Copper Blocks&r, and &e4 Redstone Blocks&r to unlock Tier 3: Industry and claim your Engineer's Manual."
+			]
+			icon: "minecraft:redstone_block"
+			id: "300000000000001C"
+			rewards: [
+				{
+					id: "5000000000000039"
+					item: "immersiveengineering:manual"
+					type: "item"
+				}
+				{
+					id: "500000000000003A"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					count: 8L
+					id: "400000000000002C"
+					item: "minecraft:iron_block"
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "400000000000002D"
+					item: "minecraft:copper_block"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "400000000000002E"
+					item: "minecraft:redstone_block"
+					type: "item"
+				}
+			]
+			title: "Unlock Industry"
+			x: -1.0d
+			y: 6.0d
+		}
+	]
+	subtitle: [
+		"Craft TaCZ firearms, set up turrets and recruits, and build toward industry."
+	]
+	title: "Tier 2: Firearms"
+}

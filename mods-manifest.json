@@ -717,6 +717,26 @@
       "source": "curseforge-cdn"
     },
     {
+      "slug": "ftb-quests",
+      "file": "ftb-quests-forge-2001.4.22.jar",
+      "url": "https://edge.forgecdn.net/files/8078/538/ftb-quests-forge-2001.4.22.jar",
+      "sha512": "7ffec667d4bb73e33e1815655361c93a7564d9040af937b26035bfa3cc26f6125962f173c623eb71cf949b0b0a49181a0459648007b3054e97150bd72fcc0bf8",
+      "sha1": "70f3bd771ab3b5921ce1ff5f14166fab694ca1aa",
+      "size": 1255469,
+      "side": "both",
+      "source": "curseforge-cdn"
+    },
+    {
+      "slug": "ftb-xmod-compat",
+      "file": "ftb-xmod-compat-forge-2.1.3.jar",
+      "url": "https://edge.forgecdn.net/files/6402/486/ftb-xmod-compat-forge-2.1.3.jar",
+      "sha512": "4eb5aba1aff66721d19e54ceb40863684d0caab0735a9dcc04df86804ffcc19454f88ff89eb000db166aae2c1ef53ddbdadf61a62814db227638a8e86d37f2b9",
+      "sha1": "0584f628d2bc6a612d79dee368324357ebae1423",
+      "size": 129725,
+      "side": "both",
+      "source": "curseforge-cdn"
+    },
+    {
       "slug": "ftb-backups-2",
       "file": "ftbbackups2-forge-1.20-1.0.23.jar",
       "url": "https://edge.forgecdn.net/files/4834/403/ftbbackups2-forge-1.20-1.0.23.jar",
@@ -1396,30 +1416,6 @@
       "size": 1350084,
       "side": "both",
       "source": "modrinth"
-    },
-    {
-      "slug": "better-questing",
-      "file": "BetterQuesting-Forge-1.20.1-4.0.71.jar",
-      "url": "https://edge.forgecdn.net/files/6266/824/BetterQuesting-Forge-1.20.1-4.0.71.jar",
-      "sha512": "2742c3c65f7598a19869905ecea369c575461d48d95e14d3f53da247da3c3d2d943d8c613f7f09fa55703376ee32b8c3ba61940b3962370b36faa289b77bbc58",
-      "sha1": "abdbe25edd5d5ac51394e8de05a909dea015d0b2",
-      "size": 1849278,
-      "side": "both",
-      "source": "curseforge",
-      "project_id": 238856,
-      "file_id": 6266824
-    },
-    {
-      "slug": "better-questing-standard-expansion",
-      "file": "StandardExpansion-Forge-1.20.1-4.0.36.jar",
-      "url": "https://edge.forgecdn.net/files/6266/840/StandardExpansion-Forge-1.20.1-4.0.36.jar",
-      "sha512": "816cc9583a226f448d3279355ace97d4800ca3262380f02ea24def65ff820d9ed4e76d1ef5a7eba6efcc409f83b4dbd7d882fc4fe436c99ce803b65fe81ddd30",
-      "sha1": "553fc88e954c5233e9ca1fd53464305c11542a72",
-      "size": 469282,
-      "side": "both",
-      "source": "curseforge",
-      "project_id": 238857,
-      "file_id": 6266840
     },
     {
       "slug": "sound-physics-remastered",

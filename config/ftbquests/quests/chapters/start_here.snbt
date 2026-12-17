@@ -1,0 +1,249 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "start_here"
+	group: "1000000000000001"
+	icon: "ftbquests:book"
+	id: "2000000000000001"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"&lOpen FTB Quests Anytime&r"
+				"Click the &eQuests&r icon in the top-left of your inventory, press your &eOpen Quests&r keybind (see &7Options > Controls > Key Binds > FTB Quests&r), or right-click a crafted &eQuest Book&r."
+				""
+				"&lComplete Your First Quest&r"
+				"Click the &aCheckmark&r task on the left, then claim your rations and XP on the right."
+			]
+			icon: "ftbquests:book"
+			id: "3000000000000001"
+			rewards: [
+				{
+					id: "5000000000000001"
+					type: "xp"
+					xp: 50
+				}
+				{
+					count: 16
+					id: "5000000000000002"
+					item: "minecraft:cooked_beef"
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4000000000000001"
+					title: "Open FTB Quests"
+					type: "checkmark"
+				}
+			]
+			title: "Open the Quest Book"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3000000000000001"]
+			description: [
+				"&lClick Items Directly&r"
+				"With FTB XMod Compat installed, click any task or reward item in this book to view its recipe in JEI."
+				""
+				"&lJEI Shortcuts&r"
+				"In your inventory (&eE&r), search the right-side panel: hover an item and press &eR&r for Recipes, &eU&r for Uses, or &eCtrl+O&r to toggle JEI."
+			]
+			icon: "minecraft:crafting_table"
+			id: "3000000000000002"
+			rewards: [
+				{
+					id: "5000000000000003"
+					type: "xp"
+					xp: 50
+				}
+				{
+					count: 8
+					id: "5000000000000004"
+					item: "minecraft:torch"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000002"
+					title: "Tested JEI recipe lookup"
+					type: "checkmark"
+				}
+			]
+			title: "Find Recipes and Uses"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3000000000000001"]
+			description: [
+				"&lPrepare Before Sunset&r"
+				"Night brings Zombie Awareness mobs that track light, sound, and blood scent. Build an enclosed shelter with a door and a second exit, place a bed to set spawn, and light the perimeter."
+				""
+				"Craft a &eStone Pickaxe&r, a &eFurnace&r, and &e8 Torches&r."
+			]
+			icon: "minecraft:furnace"
+			id: "3000000000000003"
+			rewards: [
+				{
+					id: "5000000000000005"
+					type: "xp"
+					xp: 50
+				}
+				{
+					count: 8
+					id: "5000000000000006"
+					item: "minecraft:coal"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000003"
+					item: "minecraft:stone_pickaxe"
+					type: "item"
+				}
+				{
+					id: "4000000000000004"
+					item: "minecraft:furnace"
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "4000000000000005"
+					item: "minecraft:torch"
+					type: "item"
+				}
+			]
+			title: "First-Night Shelter"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3000000000000003"]
+			description: [
+				"&lSpartan Weaponry Foundations&r"
+				"Firearms wait until Tier 2, so physical weapons keep you alive early on. Most Spartan Weaponry arms start with a &eSimple Handle&r or &eSimple Pole&r."
+				""
+				"Later, wrap them with &eLeather&r, &eString&r, or &eWool&r to craft full Handles and Poles for stronger iron and copper weapons."
+			]
+			icon: "spartanweaponry:simple_handle"
+			id: "3000000000000004"
+			rewards: [
+				{
+					id: "5000000000000007"
+					type: "xp"
+					xp: 75
+				}
+				{
+					count: 4
+					id: "5000000000000008"
+					item: "minecraft:leather"
+					type: "item"
+				}
+				{
+					count: 4
+					id: "5000000000000009"
+					item: "minecraft:string"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "4000000000000006"
+					item: "spartanweaponry:simple_handle"
+					type: "item"
+				}
+				{
+					id: "4000000000000007"
+					item: "spartanweaponry:simple_pole"
+					type: "item"
+				}
+			]
+			title: "Handles and Poles"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3000000000000004"]
+			description: [
+				"&lUpgrade Past Vanilla Swords&r"
+				"Craft a &eStone Longsword&r. It hits harder and reaches farther than a standard stone sword."
+				""
+				"&lShield Pairing&r"
+				"Two-handed weapons trade offhand blocking for reach and damage. Keep the reward &eShield&r on your hotbar for skeletons or pair it with one-handed weapons like Daggers and Sabers."
+			]
+			icon: "spartanweaponry:stone_longsword"
+			id: "3000000000000005"
+			rewards: [
+				{
+					id: "500000000000000A"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "500000000000000B"
+					item: "minecraft:shield"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000008"
+					item: "spartanweaponry:stone_longsword"
+					type: "item"
+				}
+			]
+			title: "First Stone Blade"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"3000000000000002"
+				"3000000000000005"
+			]
+			description: [
+				"&lFour Main Tiers&r"
+				"Progress through &eTier 1: Survival&r -> &eTier 2: Firearms&r -> &eTier 3: Industry&r -> &eTier 4: ME Storage&r. Item locks are off — nothing stops you from crafting ahead if you have the materials."
+				""
+				"&lGetting Help&r"
+				"Press &eF3+H&r to show item IDs in tooltips. Press &eT&r to ask teammates or server staff in chat with your tier and quest title."
+			]
+			icon: "minecraft:compass"
+			id: "3000000000000006"
+			rewards: [
+				{
+					id: "500000000000000C"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "500000000000000D"
+					item: "minecraft:compass"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000009"
+					title: "Ready for Tier 1"
+					type: "checkmark"
+				}
+			]
+			title: "Follow the Tier Milestones"
+			x: 2.0d
+			y: 6.0d
+		}
+	]
+	subtitle: [
+		"Open the book, craft your first physical weapon, and learn JEI."
+	]
+	title: "Start Here"
+}

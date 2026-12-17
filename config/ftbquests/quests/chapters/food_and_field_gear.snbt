@@ -1,0 +1,170 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "food_and_field_gear"
+	group: "1000000000000002"
+	icon: "farmersdelight:cooking_pot"
+	id: "2000000000000006"
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"&lFarmer's Delight Setup&r"
+				"Craft a &eCooking Pot&r, &eStove&r, and &eCutting Board&r. Place the pot directly atop a lit Stove and use the Cutting Board to prep ingredients."
+			]
+			icon: "farmersdelight:cooking_pot"
+			id: "3000000000000030"
+			rewards: [
+				{
+					id: "500000000000004F"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000062"
+					item: "farmersdelight:cooking_pot"
+					type: "item"
+				}
+				{
+					id: "4000000000000063"
+					item: "farmersdelight:stove"
+					type: "item"
+				}
+				{
+					id: "4000000000000064"
+					item: "farmersdelight:cutting_board"
+					type: "item"
+				}
+			]
+			title: "Build a Field Kitchen"
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3000000000000030"]
+			description: [
+				"&lHigh-Saturation Rations&r"
+				"Cook &e4 Steak and Potatoes&r and &e2 Roast Chicken&r in your Cooking Pot. Carry hearty meals so your saturation holds during boss fights and expeditions."
+			]
+			icon: "farmersdelight:steak_and_potatoes"
+			id: "3000000000000031"
+			rewards: [
+				{
+					id: "5000000000000050"
+					type: "xp"
+					xp: 200
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "4000000000000065"
+					item: "farmersdelight:steak_and_potatoes"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "4000000000000066"
+					item: "farmersdelight:roast_chicken"
+					type: "item"
+				}
+			]
+			title: "Cook Meals for a Long Trip"
+			x: -2.0d
+			y: 2.0d
+		}
+		{
+			description: [
+				"&lStorm Early Warning&r"
+				"Craft a &eTornado Sensor&r and &eTornado Siren&r. Place them near your base so Weather2 warns you before severe storms pick up loose blocks."
+			]
+			icon: "weather2:tornado_siren"
+			id: "3000000000000032"
+			rewards: [
+				{
+					id: "5000000000000051"
+					type: "xp"
+					xp: 200
+				}
+			]
+			tasks: [
+				{
+					id: "4000000000000067"
+					item: "weather2:tornado_sensor"
+					type: "item"
+				}
+				{
+					id: "4000000000000068"
+					item: "weather2:tornado_siren"
+					type: "item"
+				}
+			]
+			title: "Set Up Tornado Alerts"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&lFast Travel Network&r"
+				"Obtain &e2 Waystones&r. Activate one at your home shelter and another at a fortified outpost or mining hub."
+			]
+			icon: "waystones:waystone"
+			id: "3000000000000033"
+			rewards: [
+				{
+					id: "5000000000000052"
+					type: "xp"
+					xp: 200
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "4000000000000069"
+					item: "waystones:waystone"
+					type: "item"
+				}
+			]
+			title: "Link Two Waystones"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"&lMaximum Carry Capacity&r"
+				"Obtain both a &eDiamond Backpack&r and a &eNetherite Backpack&r (keep a spare Diamond Backpack if upgrading consumes yours)."
+			]
+			icon: "sophisticatedbackpacks:netherite_backpack"
+			id: "3000000000000034"
+			rewards: [
+				{
+					id: "5000000000000053"
+					type: "xp"
+					xp: 500
+				}
+			]
+			tasks: [
+				{
+					id: "400000000000006A"
+					item: "sophisticatedbackpacks:diamond_backpack"
+					type: "item"
+				}
+				{
+					id: "400000000000006B"
+					item: "sophisticatedbackpacks:netherite_backpack"
+					type: "item"
+				}
+			]
+			title: "Upgrade to Netherite Backpacks"
+			x: 4.0d
+			y: 0.0d
+		}
+	]
+	subtitle: [
+		"Cook hearty meals, set storm alerts, and upgrade field logistics."
+	]
+	title: "Food and Field Gear"
+}
