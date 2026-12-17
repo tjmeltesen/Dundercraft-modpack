@@ -24,6 +24,8 @@ permissions:
   contents: read
 
 jobs:
+  # Optional follow-up (item 19): add an upstream reusable CI job here (`uses: ./.github/workflows/contributor-ci.yml`)
+  # without `environment: production` or secrets, then set `needs: ci` on `deploy`.
   deploy:
     runs-on: ubuntu-latest
     environment: production
