@@ -1,0 +1,7 @@
+{
+	teleportation: {
+		tpa: {
+			cooldown: 60
+		}
+	}
+}
