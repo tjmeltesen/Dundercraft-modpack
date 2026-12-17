@@ -31,13 +31,16 @@ jobs:
           python-version: "3.12"
 
       - name: Check shell script syntax
-        run: bash -n server/install-oracle.sh server/sync-mods.sh tools/ci/smoke_server.sh
+        run: bash -n server/deploy-oracle.sh server/install-oracle.sh server/sync-mods.sh tools/ci/smoke_server.sh
 
       - name: Validate manifest, hashes, packaging, and configs
         run: python tools/ci/validate_pack.py --log-dir artifacts/validation
 
       - name: Run CI self-tests (including intentional failures)
         run: python -m unittest discover -s tools/ci -p "test_*.py" -v
+
+      - name: Run deployment sync and rollback tests
+        run: python -m unittest discover -s server/tests -p "test_*.py" -v
 
       - name: Upload validation logs
         if: always()
@@ -47,11 +50,12 @@ jobs:
           path: artifacts/validation
           retention-days: 14
 
-  smoke:
-    name: Forge Server Smoke
+  staging:
+    name: Staging Deployment
     needs: validate
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    environment: staging
     steps:
       - name: Checkout repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -68,8 +72,8 @@ jobs:
           java-version: "17"
 
       # Trustworthy caching: Forge runtime and mod jars are cached separately from
-      # world/config state, and server/sync-mods.sh re-verifies every jar's SHA-512
-      # against mods-manifest.json before launch.
+      # world/config state, and server/sync-mods.sh + deploy_sync.py re-verify every
+      # jar's SHA-512 against mods-manifest.json before launch.
       - name: Cache Forge runtime libraries
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
@@ -84,10 +88,10 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-server-mods-
 
-      - name: Run isolated headless Forge boot, status, and shutdown test
-        run: bash tools/ci/smoke_server.sh --cache-dir "$HOME/.cache/dundercraft-ci" --log-dir artifacts/smoke --timeout 360
+      - name: Deploy candidate payload to disposable staging target and verify Forge readiness
+        run: bash tools/ci/smoke_server.sh --work-dir "$RUNNER_TEMP/dundercraft-staging" --cache-dir "$HOME/.cache/dundercraft-ci" --log-dir artifacts/smoke --sha "${{ github.sha }}" --timeout 360
 
-      - name: Upload smoke test logs and crash reports
+      - name: Upload staging deploy and smoke diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -98,7 +102,7 @@ jobs:
   gate:
     name: Contributor CI Gate
     if: always()
-    needs: [validate, smoke]
+    needs: [validate, staging]
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -106,8 +110,8 @@ jobs:
         shell: bash
         run: |
           echo "Pack Validation: ${{ needs.validate.result }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "Forge Server Smoke: ${{ needs.smoke.result }}" >> "$GITHUB_STEP_SUMMARY"
-          if [[ "${{ needs.validate.result }}" != "success" || "${{ needs.smoke.result }}" != "success" ]]; then
-            echo "Contributor CI Gate failed (validate=${{ needs.validate.result }}, smoke=${{ needs.smoke.result }})" >&2
+          echo "Staging Deployment: ${{ needs.staging.result }}" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "${{ needs.validate.result }}" != "success" || "${{ needs.staging.result }}" != "success" ]]; then
+            echo "Contributor CI Gate failed (validate=${{ needs.validate.result }}, staging=${{ needs.staging.result }})" >&2
             exit 1
           fi
