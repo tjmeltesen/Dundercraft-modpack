@@ -281,7 +281,8 @@ def run_smoke(
             proc.stdin.write("list\n")
             proc.stdin.flush()
 
-            list_deadline = time.monotonic() + 15.0
+            # VillageSpawn relocates spawn on first load; allow up to 45s for Lost Cities chunk gen before 'list' runs.
+            list_deadline = time.monotonic() + 45.0
             while time.monotonic() < list_deadline:
                 try:
                     line = line_queue.get(timeout=0.5)
