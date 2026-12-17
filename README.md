@@ -113,6 +113,8 @@ Players connect to your server address on port 25565 by default. Run `assetsync 
 
 For a server tracking `main`, clone the repository without the tag flag and run the same installer. After stopping that server, run `~/dundercraft-server/update.sh` to pull changes and resync. For a release-tag checkout, switch to the desired release tag and rerun `server/install-oracle.sh`. Keep the clients on the same revision.
 
+On the production Oracle server, pushes to `main` deploy automatically through [`.github/workflows/deploy-oracle.yml`](.github/workflows/deploy-oracle.yml) (with a `workflow_dispatch` manual trigger and `server/deploy-oracle.sh` / `server/sync-mods.sh` retained as manual fallbacks).
+
 ## Mods in v1.0.13
 
 All 129 entries from the [v1.0.13 manifest][release-manifest], including dependencies. The manifest has exact versions, download sources, and hashes.

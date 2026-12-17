@@ -1,0 +1,42 @@
+﻿name: AI change request
+description: Propose a focused change for maintainers to review.
+title: '[AI Change]: '
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or goal
+      description: What problem should this change solve, or what goal should it achieve?
+      placeholder: Describe the current situation and desired outcome.
+    validations:
+      required: true
+  - type: textarea
+    id: requested-changes
+    attributes:
+      label: Requested changes
+      description: What should change?
+      placeholder: List the requested behavior or implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: How can maintainers tell the change is complete?
+      placeholder: List observable outcomes.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and constraints
+      description: Include relevant background, dependencies, or limits.
+    validations:
+      required: false
+  - type: textarea
+    id: test-notes
+    attributes:
+      label: Test notes
+      description: Add useful validation or reproduction notes.
+    validations:
+      required: false

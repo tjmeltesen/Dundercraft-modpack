@@ -1,0 +1,32 @@
+name: Deploy Script Checks
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/deploy-oracle.yml"
+      - ".github/workflows/deploy-checks.yml"
+      - "server/**"
+      - "mods-manifest.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check deploy script syntax
+        run: |
+          bash -n server/deploy-oracle.sh
+          bash -n server/install-oracle.sh
+          bash -n server/sync-mods.sh
+
+      # Manifest and shell checks here can be shared with or replaced by item 19's PR validation once published.
+      - name: Run deployment unit and rollback tests
+        run: |
+          python3 server/deploy_sync.py validate-manifest --repo-dir .
+          python3 -m unittest discover -s server/tests -v
