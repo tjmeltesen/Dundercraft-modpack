@@ -314,6 +314,35 @@ esac
             self.assertEqual(state_file.read_text(encoding="utf-8").strip(), "running|healthy")
             self.assertTrue(list(backups.glob("dundercraft-pre-3333333-*/state.tar.gz.sha256")))
 
+    def test_ftb_defaultconfigs_sync_to_server_and_world_serverconfig(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repo, server, world = root / "repo", root / "server", root / "world"
+            build_fixture_repo(repo)
+            (repo / "defaultconfigs" / "ftbessentials-server.snbt").write_text("cooldown: 60\n", encoding="utf-8")
+            (repo / "defaultconfigs" / "ftbranks").mkdir(parents=True, exist_ok=True)
+            (repo / "defaultconfigs" / "ftbranks" / "ranks.snbt").write_text("ftbessentials.tpa.cooldown: 0\n", encoding="utf-8")
+            seed_live_server(repo, server, world)
+
+            stage = root / "stage"
+            plan = json.loads(
+                run_helper(
+                    "plan-and-stage",
+                    "--repo-dir", str(repo),
+                    "--server-dir", str(server),
+                    "--world-dir", str(world),
+                    "--stage-dir", str(stage),
+                ).stdout
+            )
+            self.assertTrue(plan["changed"])
+            run_helper("apply", "--stage-dir", str(stage), "--server-dir", str(server), "--world-dir", str(world), "--sha", "4" * 40)
+            run_helper("verify-live", "--repo-dir", str(repo), "--server-dir", str(server), "--world-dir", str(world))
+
+            self.assertEqual((server / "defaultconfigs" / "ftbessentials-server.snbt").read_text(encoding="utf-8"), "cooldown: 60\n")
+            self.assertEqual((world / "serverconfig" / "ftbessentials.snbt").read_text(encoding="utf-8"), "cooldown: 60\n")
+            self.assertEqual((server / "defaultconfigs" / "ftbranks" / "ranks.snbt").read_text(encoding="utf-8"), "ftbessentials.tpa.cooldown: 0\n")
+            self.assertEqual((world / "serverconfig" / "ftbranks" / "ranks.snbt").read_text(encoding="utf-8"), "ftbessentials.tpa.cooldown: 0\n")
+
 
 if __name__ == "__main__":
     unittest.main()

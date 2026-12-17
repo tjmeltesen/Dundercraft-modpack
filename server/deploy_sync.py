@@ -243,8 +243,11 @@ def cmd_plan_and_stage(args: argparse.Namespace) -> int:
                 elif sha256_file(live_path) != digest:
                     copy_list.append(rel)
             elif group == "defaultconfigs":
-                live_path = server_dir / "defaultconfigs" / rel
-                if not live_path.is_file() or sha256_file(live_path) != digest:
+                world_rel = "ftbessentials.snbt" if rel == "ftbessentials-server.snbt" else rel
+                checks = [(server_dir / "defaultconfigs" / rel)]
+                if world_dir and world_dir.is_dir() and rel in ("ftbessentials-server.snbt", "ftbranks/ranks.snbt"):
+                    checks.append(world_dir / "serverconfig" / world_rel)
+                if any((not dest.is_file()) or sha256_file(dest) != digest for dest in checks):
                     copy_list.append(rel)
             else:
                 if any((not (root / rel).is_file()) or sha256_file(root / rel) != digest for root in datapack_roots):
@@ -361,10 +364,14 @@ def cmd_apply(args: argparse.Namespace) -> int:
                     print(f"Removed stale {group} file from {root}: {rel}")
             for rel in actions["copy"]:
                 src = stage_dir / group / rel
-                dest = root / rel
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(src, dest)
-                print(f"Synced {group} -> {root}: {rel}")
+                dests = [root / rel]
+                if group == "defaultconfigs" and world_dir and world_dir.is_dir() and rel in ("ftbessentials-server.snbt", "ftbranks/ranks.snbt"):
+                    world_rel = "ftbessentials.snbt" if rel == "ftbessentials-server.snbt" else rel
+                    dests.append(world_dir / "serverconfig" / world_rel)
+                for dest in dests:
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(src, dest)
+                    print(f"Synced {group} -> {dest.parent}: {dest.name}")
 
     if plan["assetsync_changed"]:
         packs_dir = server_dir / "server/assetsync/upload/packs"
@@ -405,6 +412,11 @@ def cmd_verify_live(args: argparse.Namespace) -> int:
                 dest = root / rel
                 if not dest.is_file() or sha256_file(dest) != digest:
                     raise RuntimeError(f"Live {group} mismatch at {dest}")
+                if group == "defaultconfigs" and world_dir and world_dir.is_dir() and rel in ("ftbessentials-server.snbt", "ftbranks/ranks.snbt"):
+                    world_rel = "ftbessentials.snbt" if rel == "ftbessentials-server.snbt" else rel
+                    world_dest = world_dir / "serverconfig" / world_rel
+                    if not world_dest.is_file() or sha256_file(world_dest) != digest:
+                        raise RuntimeError(f"Live {group} mismatch at {world_dest}")
 
     for rel in collect_group_files(repo_dir, "config"):
         if not (server_dir / "config" / rel).is_file():
