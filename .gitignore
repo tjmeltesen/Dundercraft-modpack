@@ -13,3 +13,5 @@ tools/*.jar
 tools/*.json
 tools/*.txt
 tools/*.javap.txt
+__pycache__/
+*.pyc
