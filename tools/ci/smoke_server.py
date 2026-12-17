@@ -180,6 +180,168 @@ def _terminate_proc(proc: subprocess.Popen[str]) -> None:
             pass
 
 
+def _resolve_git_sha(repo: Path) -> str:
+    proc = subprocess.run(
+        ["git", "-C", str(repo), "rev-parse", "HEAD"],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
+    )
+    return proc.stdout.strip() if proc.returncode == 0 else ""
+
+
+def _run_logged_cmd(cmd: list[str], cwd: Path, log_chunks: list[str], deploy_log: Path, label: str) -> None:
+    proc = subprocess.run(
+        cmd,
+        cwd=cwd,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    log_chunks.append(proc.stdout)
+    if proc.returncode != 0:
+        raise RuntimeError(f"{label} failed with exit {proc.returncode}; see {deploy_log}")
+
+
+def verify_staging_deploy(
+    repo: Path,
+    server_dir: Path,
+    log_dir: Path,
+    deploy_sha: str = "",
+    skip_downloads: bool = False,
+) -> dict:
+    """Verify staged server payload using production deploy_oracle/deploy_sync logic."""
+    log_dir.mkdir(parents=True, exist_ok=True)
+    deploy_log = log_dir / "deploy-verify.log"
+    world_dir = server_dir / "world"
+    world_dir.mkdir(parents=True, exist_ok=True)
+    backups_dir = server_dir.parent / "backups"
+    backups_dir.mkdir(parents=True, exist_ok=True)
+    stage_dir = server_dir.parent / "stage"
+
+    result: dict = {
+        "ok": False,
+        "deploy_sha": deploy_sha,
+        "deployed_mods": 0,
+        "error": None,
+    }
+
+    deploy_sh = repo / "server" / "deploy-oracle.sh"
+    deploy_py = repo / "server" / "deploy_sync.py"
+    log_chunks: list[str] = []
+    sha_args = ["--sha", deploy_sha] if deploy_sha else []
+
+    try:
+        if os.name == "posix" and deploy_sh.is_file():
+            cmd = [
+                "bash",
+                str(deploy_sh),
+                "--repo-dir",
+                str(repo),
+                "--server-dir",
+                str(server_dir),
+                "--world-dir",
+                str(world_dir),
+                "--backup-root",
+                str(backups_dir),
+                "--no-docker",
+                *sha_args,
+                *(["--skip-downloads"] if skip_downloads else []),
+            ]
+            _run_logged_cmd(cmd, repo, log_chunks, deploy_log, "deploy-oracle.sh --no-docker")
+        else:
+            _run_logged_cmd(
+                [sys.executable, str(deploy_py), "validate-manifest", "--repo-dir", str(repo)],
+                repo,
+                log_chunks,
+                deploy_log,
+                "deploy_sync.py validate-manifest",
+            )
+            _run_logged_cmd(
+                [
+                    sys.executable,
+                    str(deploy_py),
+                    "plan-and-stage",
+                    "--repo-dir",
+                    str(repo),
+                    "--server-dir",
+                    str(server_dir),
+                    "--world-dir",
+                    str(world_dir),
+                    "--stage-dir",
+                    str(stage_dir),
+                    *(["--skip-downloads"] if skip_downloads else []),
+                ],
+                repo,
+                log_chunks,
+                deploy_log,
+                "deploy_sync.py plan-and-stage",
+            )
+            plan = json.loads((stage_dir / "plan.json").read_text(encoding="utf-8"))
+            subcmd = "apply" if plan.get("changed") else "record-noop"
+            apply_cmd = [
+                sys.executable,
+                str(deploy_py),
+                subcmd,
+                "--stage-dir",
+                str(stage_dir),
+                "--server-dir",
+                str(server_dir),
+                *(["--world-dir", str(world_dir)] if subcmd == "apply" else []),
+                *sha_args,
+            ]
+            _run_logged_cmd(apply_cmd, repo, log_chunks, deploy_log, f"deploy_sync.py {subcmd}")
+            _run_logged_cmd(
+                [
+                    sys.executable,
+                    str(deploy_py),
+                    "verify-live",
+                    "--repo-dir",
+                    str(repo),
+                    "--server-dir",
+                    str(server_dir),
+                    "--world-dir",
+                    str(world_dir),
+                ],
+                repo,
+                log_chunks,
+                deploy_log,
+                "deploy_sync.py verify-live",
+            )
+
+        deployed_manifest_path = server_dir / ".dundercraft-deployed-manifest.json"
+        if not deployed_manifest_path.is_file():
+            raise RuntimeError(f"Missing deployed manifest marker: {deployed_manifest_path}")
+        deployed_manifest = json.loads(deployed_manifest_path.read_text(encoding="utf-8"))
+        repo_manifest = json.loads((repo / "mods-manifest.json").read_text(encoding="utf-8"))
+        expected_mods = sum(1 for m in repo_manifest.get("mods", []) if m.get("side") in ("both", "server-only"))
+        actual_mods = len(deployed_manifest.get("mods") or {})
+        if actual_mods != expected_mods:
+            raise RuntimeError(f"Deployed manifest mod count {actual_mods} != expected {expected_mods}")
+        shutil.copy2(deployed_manifest_path, log_dir / "deployed-manifest.json")
+
+        sha_marker = server_dir / ".dundercraft-deployed-sha"
+        recorded_sha = sha_marker.read_text(encoding="utf-8").strip() if sha_marker.is_file() else ""
+        if deploy_sha and recorded_sha != deploy_sha:
+            raise RuntimeError(f"Deployed SHA marker {recorded_sha!r} != expected {deploy_sha!r}")
+
+        result["deploy_sha"] = recorded_sha or deploy_sha
+        result["deployed_mods"] = actual_mods
+        result["ok"] = True
+        log_chunks.append(
+            f"Staging deploy verification OK: mods={actual_mods}, sha={result['deploy_sha'] or 'none'}\n"
+        )
+    except Exception as exc:
+        result["error"] = str(exc)
+        log_chunks.append(f"Staging deploy verification FAILED: {exc}\n")
+    finally:
+        deploy_log.write_text("".join(log_chunks), encoding="utf-8")
+
+    return result
+
+
 def run_smoke(
     repo: Path,
     work_dir: Path,
@@ -189,6 +351,7 @@ def run_smoke(
     shutdown_timeout: int,
     cache_dir: Path | None = None,
     server_cmd: list[str] | None = None,
+    deploy_sha: str = "",
 ) -> dict:
     log_dir.mkdir(parents=True, exist_ok=True)
     server_dir = work_dir / "server"
@@ -196,6 +359,9 @@ def run_smoke(
 
     status: dict = {
         "ok": False,
+        "deploy_ok": server_cmd is not None,
+        "deploy_sha": deploy_sha,
+        "deployed_mods": 0,
         "port": port,
         "boot_seconds": None,
         "slp": None,
@@ -205,7 +371,18 @@ def run_smoke(
     }
 
     if server_cmd is None:
-        _install_server(repo, server_dir, log_dir, cache_dir)
+        try:
+            _install_server(repo, server_dir, log_dir, cache_dir)
+            deploy_res = verify_staging_deploy(repo, server_dir, log_dir, deploy_sha=deploy_sha)
+            status["deploy_ok"] = deploy_res["ok"]
+            status["deploy_sha"] = deploy_res["deploy_sha"]
+            status["deployed_mods"] = deploy_res["deployed_mods"]
+            if not deploy_res["ok"]:
+                raise RuntimeError(deploy_res["error"] or "Staging deploy verification failed")
+        except Exception as exc:
+            status["error"] = str(exc)
+            (log_dir / "status.json").write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
+            return status
         _patch_server_properties(server_dir / "server.properties", port)
         cmd = ["bash", str(server_dir / "start.sh")]
     else:
@@ -334,21 +511,23 @@ def main() -> int:
     parser.add_argument("--port", type=int, default=25565)
     parser.add_argument("--timeout", type=int, default=360)
     parser.add_argument("--shutdown-timeout", type=int, default=60)
+    parser.add_argument("--sha", default="", help="Candidate commit SHA recorded in staging deploy markers")
     parser.add_argument("--server-cmd", help="Optional override command for smoke harness self-tests")
     args = parser.parse_args()
 
     repo = args.repo.resolve()
+    deploy_sha = args.sha or _resolve_git_sha(repo)
     server_cmd = shlex.split(args.server_cmd) if args.server_cmd else None
 
     if args.work_dir:
         work_dir = args.work_dir.resolve()
         log_dir = (args.log_dir or (work_dir / "logs")).resolve()
-        res = run_smoke(repo, work_dir, log_dir, args.port, args.timeout, args.shutdown_timeout, args.cache_dir, server_cmd)
+        res = run_smoke(repo, work_dir, log_dir, args.port, args.timeout, args.shutdown_timeout, args.cache_dir, server_cmd, deploy_sha)
     else:
         with tempfile.TemporaryDirectory(prefix="dundercraft-smoke-") as tmp:
             work_dir = Path(tmp)
             log_dir = (args.log_dir or (Path.cwd() / "artifacts" / "smoke")).resolve()
-            res = run_smoke(repo, work_dir, log_dir, args.port, args.timeout, args.shutdown_timeout, args.cache_dir, server_cmd)
+            res = run_smoke(repo, work_dir, log_dir, args.port, args.timeout, args.shutdown_timeout, args.cache_dir, server_cmd, deploy_sha)
 
     print(json.dumps(res, indent=2))
     return 0 if res["ok"] else 1
