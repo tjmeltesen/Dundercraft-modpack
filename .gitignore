@@ -3,6 +3,9 @@
 !resourcepacks/*.zip
 !server/assetsync/upload/packs/*.zip
 tmp/
+.local-server/
+__pycache__/
+*.py[cod]
 .DS_Store
 tools/bq-jars/
 tools/bq-extract/
