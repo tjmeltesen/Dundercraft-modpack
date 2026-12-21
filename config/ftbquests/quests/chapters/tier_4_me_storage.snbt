@@ -153,7 +153,7 @@
 		{
 			dependencies: ["3000000000000029"]
 			description: [
-				"&lChannels & Long Spans&r"
+				"&lChannels \\& Long Spans&r"
 				"Craft &e8 ME Conduits&r and &e2 ME Wire Connectors&r to route AE2 channels neatly alongside power and item lines."
 			]
 			icon: "enderio:me_conduit"
@@ -291,7 +291,7 @@
 					type: "item"
 				}
 			]
-			title: "Wireless Storage & Base Defense"
+			title: "Wireless Storage \\& Base Defense"
 			x: -2.5d
 			y: 6.0d
 		}

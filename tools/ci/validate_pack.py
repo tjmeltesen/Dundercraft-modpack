@@ -314,6 +314,8 @@ def validate_ftb_quests(repo: Path, errors: list[str]) -> None:
     groups_text = groups_file.read_text(encoding="utf-8-sig")
     _check_snbt_balanced("config/ftbquests/quests/data.snbt", data_text, errors)
     _check_snbt_balanced("config/ftbquests/quests/chapter_groups.snbt", groups_text, errors)
+    if re.search(r"(?<!\\)&\s", groups_text):
+        errors.append("config/ftbquests/quests/chapter_groups.snbt: unescaped '&' before whitespace (use '\\\\&')")
     if not re.search(r"^\s*version:\s*13\b", data_text, re.MULTILINE):
         errors.append("config/ftbquests/quests/data.snbt: expected version: 13")
 
@@ -335,6 +337,8 @@ def validate_ftb_quests(repo: Path, errors: list[str]) -> None:
         text = ch_path.read_text(encoding="utf-8-sig")
         if not _check_snbt_balanced(rel, text, errors):
             continue
+        if re.search(r"(?<!\\)&\s", text):
+            errors.append(f"{rel}: unescaped '&' before whitespace (use '\\\\&')")
         fn_m = re.search(r'^\tfilename:\s*"([^"]+)"', text, re.MULTILINE)
         if not fn_m or fn_m.group(1) != ch_path.stem:
             errors.append(f"{rel}: filename field must match '{ch_path.stem}'")

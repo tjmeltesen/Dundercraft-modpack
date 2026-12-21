@@ -37,7 +37,7 @@
 		{
 			dependencies: ["3000000000000015"]
 			description: [
-				"&lSidearm & Ammunition&r"
+				"&lSidearm \\& Ammunition&r"
 				"At the Gun Smith Table, craft a &eGlock 17&r. Craft &e9mm&r rounds at the Ammo Assembly Table using Copper Ingots and Gunpowder."
 				""
 				"Carry the Glock 17 and at least 16 rounds of 9mm."
@@ -81,7 +81,7 @@
 		{
 			dependencies: ["3000000000000016"]
 			description: [
-				"&lTest Reload & Fire Modes&r"
+				"&lTest Reload \\& Fire Modes&r"
 				"Craft a &eHumanoid Target&r and place it in front of a solid backstop away from villagers and teammates. Check your &eReload&r and &eFire Select&r keybinds in Controls."
 			]
 			icon: "tacz:target"
@@ -138,7 +138,7 @@
 		{
 			dependencies: ["3000000000000015"]
 			description: [
-				"&lAutomated & NPC Defense&r"
+				"&lAutomated \\& NPC Defense&r"
 				"Craft a &eDual 5.56 Turret&r (requires 3 Blaze Rods) at the Gun Smith Table and a &eRecruit Table&r from Simple Enemy."
 				""
 				"Keep turrets and recruit stations clear of friendly MCA villagers and give turrets clear lines of fire."
@@ -197,7 +197,7 @@
 		{
 			dependencies: ["3000000000000015"]
 			description: [
-				"&lPower Turrets & Industry&r"
+				"&lPower Turrets \\& Industry&r"
 				"Venture into a Nether Fortress and collect &e6 Blaze Rods&r for turret crafting and upcoming industrial machines."
 			]
 			icon: "minecraft:blaze_rod"

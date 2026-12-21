@@ -205,7 +205,7 @@ class ValidatePackTests(unittest.TestCase):
             qdir.mkdir(parents=True)
             (repo / "config" / "ftbquests" / "quests" / "data.snbt").write_text("{\n\tversion: 13\n}\n", encoding="utf-8")
             (repo / "config" / "ftbquests" / "quests" / "chapter_groups.snbt").write_text(
-                '{\n\tchapter_groups: [{ id: "1000000000000001", title: "Main" }]\n}\n', encoding="utf-8"
+                '{\n\tchapter_groups: [{ id: "1000000000000001", title: "Main & More" }]\n}\n', encoding="utf-8"
             )
             (qdir / "start.snbt").write_text(
                 '{\n\tfilename: "start"\n\tgroup: "1000000000000001"\n\tid: "2000000000000001"\n\tquests: [\n\t\t{\n\t\t\tdependencies: ["9999999999999999"]\n\t\t\tid: "3000000000000001"\n\t\t}\n\t]\n}\n',
@@ -216,6 +216,7 @@ class ValidatePackTests(unittest.TestCase):
             joined = "\n".join(errors)
             self.assertIn("legacy BetterQuesting", joined)
             self.assertIn("9999999999999999", joined)
+            self.assertIn("unescaped '&' before whitespace", joined)
 
 
 class SmokeHarnessTests(unittest.TestCase):
