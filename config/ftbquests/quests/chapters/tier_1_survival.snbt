@@ -49,7 +49,7 @@
 					type: "item"
 				}
 			]
-			title: "Metal & Munitions"
+			title: "Metal \\& Munitions"
 			x: 0.0d
 			y: 0.0d
 		}
@@ -166,7 +166,7 @@
 					type: "item"
 				}
 			]
-			title: "Heavy Crossbow & Bolts"
+			title: "Heavy Crossbow \\& Bolts"
 			x: 2.0d
 			y: 2.0d
 		}
@@ -228,7 +228,7 @@
 				"300000000000000B"
 			]
 			description: [
-				"&lStep Up to Iron Blades & Polearms&r"
+				"&lStep Up to Iron Blades \\& Polearms&r"
 				"Craft a &eSimply Swords Iron Longsword&r (check the item tooltip or &7simplyswords&r in JEI). Simply Swords weapons feature distinct attack speeds, sweeps, and combat styles."
 				""
 				"Claim a &eSpartan Weaponry Iron Halberd&r and &eDynamite&r for clearing dense zombie waves."
@@ -463,7 +463,7 @@
 		{
 			dependencies: ["3000000000000011"]
 			description: [
-				"&lRegister Rooms & Rank Up&r"
+				"&lRegister Rooms \\& Rank Up&r"
 				"Craft &eConstruction work&r from a Book and a Blueprint. Read the room requirements, then use a Blueprint inside a closed room with a door and bed and click &eAdd Room&r."
 				""
 				"Keep Horde Night battles outside the compound walls."

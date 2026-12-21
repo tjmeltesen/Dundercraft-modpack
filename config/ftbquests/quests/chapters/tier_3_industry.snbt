@@ -41,14 +41,14 @@
 					type: "item"
 				}
 			]
-			title: "Engineer's Tools & Treated Wood"
+			title: "Engineer's Tools \\& Treated Wood"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["300000000000001D"]
 			description: [
-				"&lCoal Coke & Creosote Oil&r"
+				"&lCoal Coke \\& Creosote Oil&r"
 				"Craft &e27 Coke Bricks&r, build a 3x3x3 solid cube, and right-click the center of one face with the Engineer's Hammer. Smelt coal for Coal Coke and Creosote Oil."
 			]
 			icon: "immersiveengineering:cokebrick"
@@ -243,7 +243,7 @@
 				"3000000000000020"
 			]
 			description: [
-				"&lAlloys & Conduits&r"
+				"&lAlloys \\& Conduits&r"
 				"Build an &eAlloy Smelter&r, &eSAG Mill&r, &e8 Energy Conduits&r, &e8 Item Conduits&r, and smelt &e4 Vibrant Alloy Ingots&r."
 			]
 			icon: "enderio:alloy_smelter"
